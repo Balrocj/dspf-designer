@@ -27,6 +27,11 @@ export function moveField(options) {
     const oldRow = field.row;
     const oldCol = field.col;
 
+    if (newRow === oldRow && newCol === oldCol) {
+        selectField(field);
+        return;
+    }
+
     Logger.debug(`Moving field ${field.name} from (${oldRow},${oldCol}) to (${newRow},${newCol}) in record: ${currentRecord || 'ALL'}`);
 
     field.row = newRow;

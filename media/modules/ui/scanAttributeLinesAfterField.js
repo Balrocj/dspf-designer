@@ -1,3 +1,7 @@
+import { isFieldDefinitionLine } from '../utils/ddsLine.js';
+import { startsDdsElement } from '../utils/ddsSource.js';
+import { joinContinuationLines } from './fieldReferences.js';
+
 // Shared attribute/color scanner to unify Designer and Preview parsing
 export function scanAttributeLinesAfterField({
     options,
@@ -13,9 +17,9 @@ export function scanAttributeLinesAfterField({
         field,
         contextLabel = 'PARSER',
         includeChecks = false,
-        preserveOriginalSpacing = false,
+        continuationLines = 0, // lines after startIndex that belong to the text of a constant
         stopOnFieldKeywordsRegex = null,
-        attributeRegex = attributeContentRegex || /COLOR\(|DSPATR\(|EDTCDE\(|EDTWRD\(|EDTMSK\(|DFTVAL\(|DFT\(|VALUES\(|CNTFLD\(|MSGID\(|REFFLD\(|TEXT\(|ERRMSG\(/,
+        attributeRegex = attributeContentRegex || /COLOR\(|DSPATR\(|EDTCDE\(|EDTWRD\(|EDTMSK\(|DFTVAL\(|DFT\(|VALUES\(|CNTFLD\(|(?<![A-Z])MSGID\(|REFFLD\(|TEXT\(|ERRMSG\(/,
     } = options;
 
     if (!Array.isArray(field.keywordOrder)) {
@@ -78,7 +82,7 @@ export function scanAttributeLinesAfterField({
                 continuationTrimmed.startsWith('*') ||
                 continuationTrimmed.startsWith('-');
             const continuationHasFieldName = /^[A-Z][A-Z0-9_]{0,9}\s+\d+[A-Z]?/i.test(continuationContentAfter18);
-            const continuationIsRecordDef = continuationTrimmed.match(/^A\s+R\s+\w+/);
+            const continuationIsRecordDef = continuationTrimmed.match(/^A\s+R\s+[\w@#$]+/);
             const continuationIsBlank = continuationTrimmed === '' || continuationTrimmed === 'A';
 
             if (continuationIsComment || continuationHasFieldName || continuationIsRecordDef || continuationIsBlank) {
@@ -127,7 +131,7 @@ export function scanAttributeLinesAfterField({
             return null;
         }
 
-        const msgidStart = lineText.search(/MSGID\(/i);
+        const msgidStart = lineText.search(/(?<![A-Z])MSGID\(/i);
         if (msgidStart < 0) {
             return null;
         }
@@ -159,7 +163,7 @@ export function scanAttributeLinesAfterField({
                 continuationTrimmed.startsWith('*') ||
                 continuationTrimmed.startsWith('-');
             const continuationHasFieldName = /^[A-Z][A-Z0-9_]{0,9}\s+\d+[A-Z]?/i.test(continuationContentAfter18);
-            const continuationIsRecordDef = continuationTrimmed.match(/^A\s+R\s+\w+/);
+            const continuationIsRecordDef = continuationTrimmed.match(/^A\s+R\s+[\w@#$]+/);
             const continuationIsBlank = continuationTrimmed === '' || continuationTrimmed === 'A';
 
             if (continuationIsComment || continuationHasFieldName || continuationIsRecordDef || continuationIsBlank) {
@@ -292,7 +296,7 @@ export function scanAttributeLinesAfterField({
                 continuationTrimmed.startsWith('*') ||
                 continuationTrimmed.startsWith('-');
             const continuationHasFieldName = /^[A-Z][A-Z0-9_]{0,9}\s+\d+[A-Z]?/i.test(continuationContentAfter18);
-            const continuationIsRecordDef = continuationTrimmed.match(/^A\s+R\s+\w+/);
+            const continuationIsRecordDef = continuationTrimmed.match(/^A\s+R\s+[\w@#$]+/);
             const continuationIsBlank = continuationTrimmed === '' || continuationTrimmed === 'A';
 
             if (continuationIsComment || continuationHasFieldName || continuationIsRecordDef || continuationIsBlank) {
@@ -393,7 +397,7 @@ export function scanAttributeLinesAfterField({
                 continuationTrimmed.startsWith('*') ||
                 continuationTrimmed.startsWith('-');
             const continuationHasFieldName = /^[A-Z][A-Z0-9_]{0,9}\s+\d+[A-Z]?/i.test(continuationContentAfter18);
-            const continuationIsRecordDef = continuationTrimmed.match(/^A\s+R\s+\w+/);
+            const continuationIsRecordDef = continuationTrimmed.match(/^A\s+R\s+[\w@#$]+/);
             const continuationIsBlank = continuationTrimmed === '' || continuationTrimmed === 'A';
 
             if (continuationIsComment || continuationHasFieldName || continuationIsRecordDef || continuationIsBlank) {
@@ -457,7 +461,7 @@ export function scanAttributeLinesAfterField({
         return true;
     };
 
-    let lineOffset = 1;
+    let lineOffset = 1 + continuationLines;
 
     // Some DDS files define REFFLD inline on the field line and continue it
     // on the next line(s) with '+' continuation markers.
@@ -465,7 +469,7 @@ export function scanAttributeLinesAfterField({
     const inlineReffld = parseReffldFromLine(baseLine, 0);
     if (inlineReffld && inlineReffld.rawLines.length > 0) {
         addKeywordOrder('REFFLD');
-        const normalizedRaw = inlineReffld.rawLines.join(' ').replace(/\s+/g, ' ').trim();
+        const normalizedRaw = joinContinuationLines(inlineReffld.rawLines);
         field.reffld = {
             raw: normalizedRaw,
             rawLines: inlineReffld.rawLines
@@ -482,11 +486,6 @@ export function scanAttributeLinesAfterField({
         parseAndAssignMsgid(inlineMsgid.rawLines, 0);
         if (inlineMsgid.consumedOffset >= 1) {
             lineOffset = Math.max(lineOffset, inlineMsgid.consumedOffset + 1);
-        } else if (inlineMsgid.rawLines.length > 0 && inlineMsgid.rawLines[0] && !inlineMsgid.rawLines[0].includes(')')) {
-            // SAFETY: If inline MSGID doesn't close on same line but we don't have consumedOffset,
-            // still try to advance lineOffset to skip the continuation
-            lineOffset = Math.max(lineOffset, 2);
-            Logger.parse(`[SAFETY] Advancing lineOffset for inline MSGID without close: ${inlineMsgid.rawLines[0]}`);
         }
     }
 
@@ -538,9 +537,9 @@ export function scanAttributeLinesAfterField({
                                     indicatorAreaContent.length > 0 &&
                                     contentAfterColumn18 === '';
 
-        const hasFieldName = /^[A-Z_][A-Z0-9_]{0,9}\s+\d+[A-Z]?/i.test(contentAfterColumn18);
+        const hasFieldName = startsDdsElement(nextLine) || isFieldDefinitionLine(nextLine) || /^[A-Z_][A-Z0-9_]{0,9}\s+\d+[A-Z]?/i.test(contentAfterColumn18);
         const hasConstant = nextTrimmed.match(/\d+\s+\d+'/);
-        const isRecordDef = nextTrimmed.match(/^A\s+R\s+\w+/);
+        const isRecordDef = nextTrimmed.match(/^A\s+R\s+[\w@#$]+/);
         const isBlank = nextTrimmed === '' || nextTrimmed === 'A';
         // Check for keywords (DATE, TIME, SYSNAME, USER) - must stop before processing another field's keyword
         const hasKeyword = /\d{1,2}\s+\d{1,2}(DATE|TIME|SYSNAME|USER)/.test(nextTrimmed);
@@ -704,15 +703,6 @@ export function scanAttributeLinesAfterField({
                 field.colors.push(color);
             }
 
-            if (preserveOriginalSpacing) {
-                field.originalColorLines = field.originalColorLines || {};
-                // Store all lines for this color (for regeneration)
-                if (!field.originalColorLines[color]) {
-                    field.originalColorLines[color] = [];
-                }
-                field.originalColorLines[color].push(nextLine);
-            }
-
             // Store indicators using unified structure
             const indicatorData = buildIndicatorGroups();
             if (indicatorData) {
@@ -726,8 +716,8 @@ export function scanAttributeLinesAfterField({
 
                 if (shouldAccumulate) {
                     field.colorIndicators[color].groups.push(...indicatorData.groups);
-                    // Update isOr flag if any group is OR
-                    field.colorIndicators[color].isOr = field.colorIndicators[color].isOr || indicatorData.isOr;
+                    // Specified under several conditions: any of them is enough
+                    field.colorIndicators[color].isOr = true;
                     Logger.debug(`[${contextLabel}] COLOR ${color}: Accumulated ${indicatorData.groups.length} more group(s), total=${field.colorIndicators[color].groups.length}`);
                 } else {
                     field.colorIndicators[color] = indicatorData;
@@ -749,29 +739,11 @@ export function scanAttributeLinesAfterField({
             const attrNames = Object.keys(attrResult.attrs).filter(attrName => attrResult.attrs[attrName]);
             field.dspatrGroups = field.dspatrGroups || [];
             field.dspatrGroups.push({
-                attributes: attrNames,
-                originalLine: preserveOriginalSpacing ? nextLine : null
+                attributes: attrNames
             });
-
-            if (preserveOriginalSpacing) {
-                field.originalAttrLines = field.originalAttrLines || {};
-            }
 
             if (attrResult.isGroupedFormat) {
                 field.hasGroupedDspatr = true;
-                if (preserveOriginalSpacing) {
-                    field.groupedDspatrLine = nextLine;
-                }
-            }
-
-            for (const [attrName, attrValue] of Object.entries(attrResult.attrs)) {
-                if (attrValue && preserveOriginalSpacing) {
-                    // Store all lines for this attribute
-                    if (!field.originalAttrLines[attrName]) {
-                        field.originalAttrLines[attrName] = [];
-                    }
-                    field.originalAttrLines[attrName].push(nextLine);
-                }
             }
 
             // Store indicators using unified structure
@@ -789,8 +761,8 @@ export function scanAttributeLinesAfterField({
 
                         if (shouldAccumulate) {
                             field.attributeIndicators[attrName].groups.push(...indicatorData.groups);
-                            // Update isOr flag if any group is OR
-                            field.attributeIndicators[attrName].isOr = field.attributeIndicators[attrName].isOr || indicatorData.isOr;
+                            // Specified under several conditions: any of them is enough
+                            field.attributeIndicators[attrName].isOr = true;
                             Logger.debug(`[${contextLabel}] DSPATR ${attrName}: Accumulated ${indicatorData.groups.length} more group(s), total=${field.attributeIndicators[attrName].groups.length}`);
                         } else {
                             field.attributeIndicators[attrName] = indicatorData;
@@ -925,7 +897,7 @@ export function scanAttributeLinesAfterField({
         const parsedReffld = parseReffldFromLine(nextLine, lineOffset);
         if (parsedReffld && parsedReffld.rawLines.length > 0) {
             addKeywordOrder('REFFLD');
-            const rawReffld = parsedReffld.rawLines.join(' ').replace(/\s+/g, ' ').trim();
+            const rawReffld = joinContinuationLines(parsedReffld.rawLines);
             if (rawReffld.length > 0) {
                 field.reffld = {
                     raw: rawReffld,
@@ -954,7 +926,7 @@ export function scanAttributeLinesAfterField({
                         continuationTrimmed.startsWith('A*') ||
                         continuationTrimmed.startsWith('*');
                     const continuationHasFieldName = /\b[A-Z][A-Z0-9_]{0,9}\s+\d+[A-Z]?/i.test(continuationTrimmed);
-                    const continuationIsRecordDef = continuationTrimmed.match(/^A\s+R\s+\w+/);
+                    const continuationIsRecordDef = continuationTrimmed.match(/^A\s+R\s+[\w@#$]+/);
 
                     if (continuationIsComment || continuationHasFieldName || continuationIsRecordDef) {
                         break;
@@ -1004,13 +976,6 @@ export function scanAttributeLinesAfterField({
                 codes.forEach(code => {
                     field.checkOptions[code] = true;
                 });
-
-                if (preserveOriginalSpacing) {
-                    field.originalCheckLines = field.originalCheckLines || {};
-                    codes.forEach(code => {
-                        field.originalCheckLines[code] = nextLine;
-                    });
-                }
 
                 // For ME and ER codes, store indicators using unified structure (same as COLOR)
                 codes.forEach(code => {

@@ -2,6 +2,32 @@
 
 All notable changes to the "dspf-designer" extension will be documented in this file.
 
+## [Unreleased]
+### ✨ Added
+- Fields defined by reference (`R` with `REFFLD` or `REF`) are shown with the type, length and decimals of the referenced database field. The definition is read from the PF and LF sources of the local project, using the dependency list of OBI (Object Builder for i) if there is one, or from the IBM i that `Code for IBM i` is connected to, using its library list for `*LIBL`. The DDS source is not changed.
+- If the definition of a referenced field is not found, or sources with the same name define it differently, the designer asks for its location. The answer is remembered and can be changed with `Choose location...` in the properties of the field. With a connection, the object in a library or in `*LIBL` can be used instead of the source.
+
+### 🐛 Fixed
+- A field that is dragged moves by the distance the mouse has moved. Before, its left edge jumped to the mouse pointer.
+- Moving or editing a reference field no longer writes the `R` in the wrong column, adds a `0` or removes the reference fields that follow it.
+- Applying changes to a reference field no longer removes its `EDTCDE`, `EDTWRD` or `EDTMSK`.
+- Keywords such as `COLOR` and `EDTCDE` are no longer also applied to the reference fields before the field they belong to.
+- Reference fields with a name of 10 characters are shown.
+- The file name of a `REFFLD` that is continued with `-` on the next line is read correctly.
+- Moving a field only changes its position, and applying changes only writes what was changed. Before, all lines of the field were written anew, which could:
+  - remove keywords the designer does not know, such as `DUP` or `OVRATR`, and all but the last condition of an `AO` group;
+  - remove a conditioned `SFLDSP` or `SFLNXTCHG` before the first text of a subfile control record;
+  - remove the line before the field, or leave its old line in the source as a duplicate;
+  - overwrite another text at the same position that is shown under a different condition.
+- `DATE`, `TIME`, `USER` and `SYSNAME` are written in the correct columns. Lines written one column too far right by earlier versions are corrected when they are moved or changed.
+- `Apply Changes` no longer changes the type `Y` of a numeric field to `S` or blank, removes a blank from `VALUES`, removes `CHECK`, or adds a `MSGID` to a field with `ERRMSGID`.
+- The length of a numeric field without a type is written in the correct columns.
+- `MSGCON` texts are recognized. Their `COLOR` and `DSPATR` no longer affect the field before them.
+- Texts with `COLOR` or `DSPATR` on the same line are shown, and conditions without blanks between them, such as `27N29`, are read.
+- A position such as `+5` is only converted to a column if the length of the element before it is known for certain. After reference fields, a wrong column was saved.
+- A new field is no longer inserted between another field and its conditions or before the keywords of the record.
+- Records whose names start alike (`FMT1`, `FMT10`, `FMT1$`) are told apart, and names with `@`, `#` or `$` are read completely.
+
 ## [2.9.0] 2026-11-08
 ### ✨ Added
 - Record format creation wizard created:

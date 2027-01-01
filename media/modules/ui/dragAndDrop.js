@@ -5,6 +5,7 @@ export function setupDragAndDrop({
     getCurrentDisplaySize,
     getCurrentZoom,
     getWindowDimensions,
+    getFields,
     moveField,
     createField
 }) {
@@ -33,6 +34,33 @@ export function setupDragAndDrop({
             Logger.debug('Drag ended for:', this.dataset.type);
         });
     });
+
+    // Position of the mouse in the canvas, in pixels without zoom.
+    const getCanvasPoint = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const zoom = getCurrentZoom ? getCurrentZoom() : 1;
+        return { x: (e.clientX - rect.left) / zoom, y: (e.clientY - rect.top) / zoom };
+    };
+
+    // Where an existing field was grabbed.
+    let grabPoint = null;
+    canvas.addEventListener('dragstart', function(e) {
+        grabPoint = getCanvasPoint(e);
+    });
+
+    // A field is moved by the distance the mouse has moved, wherever it was grabbed.
+    const moveByDragDistance = (fieldId, e) => {
+        const field = getFields().find(f => f.id === fieldId);
+        if (!field || !grabPoint) {
+            return;
+        }
+        const point = getCanvasPoint(e);
+        const distance = ScreenCoordinates.sizeFromPixels(point.y - grabPoint.y, point.x - grabPoint.x);
+        const screen = ScreenCoordinates.getScreenDimensions(getCurrentDisplaySize());
+        const limit = (value, max) => Math.min(Math.max(1, value), max);
+        grabPoint = null;
+        moveField(fieldId, limit(field.row + distance.rows, screen.rows), limit(field.col + distance.cols, screen.cols));
+    };
 
     canvas.addEventListener('dragover', function(e) {
         e.preventDefault();
@@ -104,7 +132,7 @@ export function setupDragAndDrop({
             const dropData = JSON.parse(data);
             if (dropData.type === 'existing-field') {
                 Logger.debug('Moving existing field:', dropData.fieldId);
-                moveField(dropData.fieldId, row, col);
+                moveByDragDistance(dropData.fieldId, e);
             } else {
                 createField(data, row, col);
             }

@@ -308,11 +308,11 @@ function run() {
             const doc = getCurrentDocument();
 
             assert.ok(
-                /SCRBNK\s+R\s+\d+\s+B/i.test(doc),
+                /SCRBNK\s+R\s+B/i.test(doc),
                 `Old-style reference field should preserve usage B (not O). Got:\n${doc}`
             );
             assert.ok(
-                !/SCRBNK\s+R\s+\d+\s+O/i.test(doc),
+                !/SCRBNK\s+R\s+(?:\d+\s+)?O/i.test(doc),
                 `Old-style reference field must not downgrade usage to O. Got:\n${doc}`
             );
             assert.ok(

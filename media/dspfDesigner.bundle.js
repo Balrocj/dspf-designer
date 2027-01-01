@@ -28,74 +28,80 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _modules_ui_sourceView_js__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(19);
 /* harmony import */ var _modules_ui_moveField_js__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(36);
 /* harmony import */ var _modules_ui_applyWindowDimensions_js__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(37);
-/* harmony import */ var _modules_ui_showScreenProperties_js__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(38);
-/* harmony import */ var _modules_ui_saveDocument_js__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(39);
-/* harmony import */ var _modules_ui_setViewZoom_js__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(40);
-/* harmony import */ var _modules_ui_switchToView_js__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(41);
-/* harmony import */ var _modules_ui_indicatorButtons_js__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(42);
-/* harmony import */ var _modules_ui_showFieldProperties_js__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(43);
-/* harmony import */ var _modules_ui_applyFieldProperties_js__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(44);
-/* harmony import */ var _modules_ui_propertiesTabs_js__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(45);
-/* harmony import */ var _modules_ui_subfileControl_js__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(46);
-/* harmony import */ var _modules_ui_functionKeys_js__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(47);
-/* harmony import */ var _modules_ui_deleteConfirmation_js__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(48);
-/* harmony import */ var _modules_ui_previewView_js__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(49);
-/* harmony import */ var _modules_ui_updateReadOnlyMode_js__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(50);
-/* harmony import */ var _modules_ui_selectField_js__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(51);
-/* harmony import */ var _modules_ui_deselectAllFields_js__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(52);
-/* harmony import */ var _modules_ui_editField_js__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(53);
-/* harmony import */ var _modules_ui_scrollToRecordInSource_js__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(54);
-/* harmony import */ var _modules_ui_recordNavigation_js__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(55);
-/* harmony import */ var _modules_ui_createField_js__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(56);
-/* harmony import */ var _modules_ui_generateUniqueFieldName_js__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(57);
-/* harmony import */ var _modules_ui_applyAttributeClasses_js__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(58);
-/* harmony import */ var _modules_ui_computeFieldDisplay_js__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(59);
-/* harmony import */ var _modules_ui_setFieldContent_js__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(60);
-/* harmony import */ var _modules_ui_setupFieldElement_js__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(61);
-/* harmony import */ var _modules_ui_renderField_js__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(62);
-/* harmony import */ var _modules_ui_renderWindowField_js__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(63);
-/* harmony import */ var _modules_ui_getFieldCharForDisplay_js__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(64);
-/* harmony import */ var _modules_ui_getFieldDisplayText_js__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(65);
-/* harmony import */ var _modules_ui_generateWindowFieldHtml_js__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(66);
-/* harmony import */ var _modules_ui_generateId_js__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(67);
-/* harmony import */ var _modules_ui_getDefaultLength_js__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(68);
-/* harmony import */ var _modules_ui_getKeywordDisplay_js__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(69);
-/* harmony import */ var _modules_ui_extractAttributes_js__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(70);
-/* harmony import */ var _modules_ui_renderAttributeRows_js__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(71);
-/* harmony import */ var _modules_ui_getAttributeCheckboxMap_js__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(72);
-/* harmony import */ var _modules_ui_formatIndicatorLabel_js__WEBPACK_IMPORTED_MODULE_58__ = __webpack_require__(73);
-/* harmony import */ var _modules_ui_setIndicatorButtonState_js__WEBPACK_IMPORTED_MODULE_59__ = __webpack_require__(74);
-/* harmony import */ var _modules_ui_applyColorChanges_js__WEBPACK_IMPORTED_MODULE_60__ = __webpack_require__(75);
-/* harmony import */ var _modules_ui_getRecordType_js__WEBPACK_IMPORTED_MODULE_61__ = __webpack_require__(76);
-/* harmony import */ var _modules_ui_extractRowColFromParts_js__WEBPACK_IMPORTED_MODULE_62__ = __webpack_require__(77);
-/* harmony import */ var _modules_ui_parseDdsTypeSpecification_js__WEBPACK_IMPORTED_MODULE_63__ = __webpack_require__(78);
-/* harmony import */ var _modules_ui_parseUsageAndDecimals_js__WEBPACK_IMPORTED_MODULE_64__ = __webpack_require__(79);
-/* harmony import */ var _modules_ui_extractFloatPrecision_js__WEBPACK_IMPORTED_MODULE_65__ = __webpack_require__(80);
-/* harmony import */ var _modules_ui_extractShiftCode_js__WEBPACK_IMPORTED_MODULE_66__ = __webpack_require__(81);
-/* harmony import */ var _modules_ui_parseWindowDimensionsFromLine_js__WEBPACK_IMPORTED_MODULE_67__ = __webpack_require__(82);
-/* harmony import */ var _modules_ui_processMultiLineContinuation_js__WEBPACK_IMPORTED_MODULE_68__ = __webpack_require__(83);
-/* harmony import */ var _modules_ui_scanIndicatorsBackward_js__WEBPACK_IMPORTED_MODULE_69__ = __webpack_require__(84);
-/* harmony import */ var _modules_ui_scanAttributeLinesAfterField_js__WEBPACK_IMPORTED_MODULE_70__ = __webpack_require__(85);
-/* harmony import */ var _modules_ui_showNotification_js__WEBPACK_IMPORTED_MODULE_71__ = __webpack_require__(86);
-/* harmony import */ var _modules_ui_updateDocumentInEditor_js__WEBPACK_IMPORTED_MODULE_72__ = __webpack_require__(87);
-/* harmony import */ var _modules_ui_buildVariableTypeAndUsage_js__WEBPACK_IMPORTED_MODULE_73__ = __webpack_require__(88);
-/* harmony import */ var _modules_ui_generateConstantFieldLines_js__WEBPACK_IMPORTED_MODULE_74__ = __webpack_require__(89);
-/* harmony import */ var _modules_ui_generateFieldDspatrLines_js__WEBPACK_IMPORTED_MODULE_75__ = __webpack_require__(90);
-/* harmony import */ var _modules_ui_generateFieldColorLines_js__WEBPACK_IMPORTED_MODULE_76__ = __webpack_require__(91);
-/* harmony import */ var _modules_ui_generateFieldCheckLines_js__WEBPACK_IMPORTED_MODULE_77__ = __webpack_require__(92);
-/* harmony import */ var _modules_ui_generateFieldEdtcdeLines_js__WEBPACK_IMPORTED_MODULE_78__ = __webpack_require__(93);
-/* harmony import */ var _modules_ui_generateFieldEditKeywordsLines_js__WEBPACK_IMPORTED_MODULE_79__ = __webpack_require__(94);
-/* harmony import */ var _modules_ui_generateFieldValuesLines_js__WEBPACK_IMPORTED_MODULE_80__ = __webpack_require__(95);
-/* harmony import */ var _modules_ui_generateFieldDftLines_js__WEBPACK_IMPORTED_MODULE_81__ = __webpack_require__(96);
-/* harmony import */ var _modules_ui_generateFieldDftvalLines_js__WEBPACK_IMPORTED_MODULE_82__ = __webpack_require__(97);
-/* harmony import */ var _modules_ui_generateFieldCntfldLines_js__WEBPACK_IMPORTED_MODULE_83__ = __webpack_require__(98);
-/* harmony import */ var _modules_ui_generateFieldErrmsgLines_js__WEBPACK_IMPORTED_MODULE_84__ = __webpack_require__(99);
-/* harmony import */ var _modules_ui_generateFieldMsgidLines_js__WEBPACK_IMPORTED_MODULE_85__ = __webpack_require__(100);
-/* harmony import */ var _modules_ui_generateFieldReffldLines_js__WEBPACK_IMPORTED_MODULE_86__ = __webpack_require__(101);
-/* harmony import */ var _modules_ui_generateFieldTextLines_js__WEBPACK_IMPORTED_MODULE_87__ = __webpack_require__(102);
-/* harmony import */ var _modules_ui_generateDdsLineWithIndicators_js__WEBPACK_IMPORTED_MODULE_88__ = __webpack_require__(103);
-/* harmony import */ var _modules_ui_applyIndicatorChangesToField_js__WEBPACK_IMPORTED_MODULE_89__ = __webpack_require__(104);
+/* harmony import */ var _modules_ui_showScreenProperties_js__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(39);
+/* harmony import */ var _modules_ui_saveDocument_js__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(40);
+/* harmony import */ var _modules_ui_setViewZoom_js__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(41);
+/* harmony import */ var _modules_ui_switchToView_js__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(42);
+/* harmony import */ var _modules_ui_indicatorButtons_js__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(43);
+/* harmony import */ var _modules_ui_showFieldProperties_js__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(44);
+/* harmony import */ var _modules_ui_applyFieldProperties_js__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(45);
+/* harmony import */ var _modules_ui_propertiesTabs_js__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(46);
+/* harmony import */ var _modules_ui_subfileControl_js__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(47);
+/* harmony import */ var _modules_ui_functionKeys_js__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(48);
+/* harmony import */ var _modules_ui_deleteConfirmation_js__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(49);
+/* harmony import */ var _modules_ui_previewView_js__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(50);
+/* harmony import */ var _modules_ui_updateReadOnlyMode_js__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(51);
+/* harmony import */ var _modules_ui_selectField_js__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(52);
+/* harmony import */ var _modules_ui_deselectAllFields_js__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(53);
+/* harmony import */ var _modules_ui_editField_js__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(54);
+/* harmony import */ var _modules_ui_scrollToRecordInSource_js__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(55);
+/* harmony import */ var _modules_ui_recordNavigation_js__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(56);
+/* harmony import */ var _modules_ui_createField_js__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(57);
+/* harmony import */ var _modules_ui_generateUniqueFieldName_js__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(58);
+/* harmony import */ var _modules_ui_applyAttributeClasses_js__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(59);
+/* harmony import */ var _modules_ui_computeFieldDisplay_js__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(60);
+/* harmony import */ var _modules_ui_setFieldContent_js__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(61);
+/* harmony import */ var _modules_ui_setupFieldElement_js__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(62);
+/* harmony import */ var _modules_ui_renderField_js__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(63);
+/* harmony import */ var _modules_ui_renderWindowField_js__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(64);
+/* harmony import */ var _modules_ui_getFieldCharForDisplay_js__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(65);
+/* harmony import */ var _modules_ui_getFieldDisplayText_js__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(66);
+/* harmony import */ var _modules_ui_generateWindowFieldHtml_js__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(67);
+/* harmony import */ var _modules_ui_generateId_js__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(68);
+/* harmony import */ var _modules_ui_getDefaultLength_js__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(69);
+/* harmony import */ var _modules_ui_getKeywordDisplay_js__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(70);
+/* harmony import */ var _modules_ui_extractAttributes_js__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(71);
+/* harmony import */ var _modules_ui_renderAttributeRows_js__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(72);
+/* harmony import */ var _modules_ui_getAttributeCheckboxMap_js__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(73);
+/* harmony import */ var _modules_ui_formatIndicatorLabel_js__WEBPACK_IMPORTED_MODULE_58__ = __webpack_require__(74);
+/* harmony import */ var _modules_ui_setIndicatorButtonState_js__WEBPACK_IMPORTED_MODULE_59__ = __webpack_require__(75);
+/* harmony import */ var _modules_ui_applyColorChanges_js__WEBPACK_IMPORTED_MODULE_60__ = __webpack_require__(76);
+/* harmony import */ var _modules_ui_getRecordType_js__WEBPACK_IMPORTED_MODULE_61__ = __webpack_require__(77);
+/* harmony import */ var _modules_ui_extractRowColFromParts_js__WEBPACK_IMPORTED_MODULE_62__ = __webpack_require__(78);
+/* harmony import */ var _modules_ui_parseDdsTypeSpecification_js__WEBPACK_IMPORTED_MODULE_63__ = __webpack_require__(79);
+/* harmony import */ var _modules_ui_parseUsageAndDecimals_js__WEBPACK_IMPORTED_MODULE_64__ = __webpack_require__(80);
+/* harmony import */ var _modules_ui_extractFloatPrecision_js__WEBPACK_IMPORTED_MODULE_65__ = __webpack_require__(81);
+/* harmony import */ var _modules_ui_extractShiftCode_js__WEBPACK_IMPORTED_MODULE_66__ = __webpack_require__(82);
+/* harmony import */ var _modules_ui_parseWindowDimensionsFromLine_js__WEBPACK_IMPORTED_MODULE_67__ = __webpack_require__(83);
+/* harmony import */ var _modules_ui_processMultiLineContinuation_js__WEBPACK_IMPORTED_MODULE_68__ = __webpack_require__(84);
+/* harmony import */ var _modules_ui_scanIndicatorsBackward_js__WEBPACK_IMPORTED_MODULE_69__ = __webpack_require__(85);
+/* harmony import */ var _modules_ui_scanAttributeLinesAfterField_js__WEBPACK_IMPORTED_MODULE_70__ = __webpack_require__(86);
+/* harmony import */ var _modules_utils_ddsSource_js__WEBPACK_IMPORTED_MODULE_71__ = __webpack_require__(87);
+/* harmony import */ var _modules_ui_showNotification_js__WEBPACK_IMPORTED_MODULE_72__ = __webpack_require__(89);
+/* harmony import */ var _modules_ui_updateDocumentInEditor_js__WEBPACK_IMPORTED_MODULE_73__ = __webpack_require__(90);
+/* harmony import */ var _modules_ui_buildVariableTypeAndUsage_js__WEBPACK_IMPORTED_MODULE_74__ = __webpack_require__(91);
+/* harmony import */ var _modules_ui_generateConstantFieldLines_js__WEBPACK_IMPORTED_MODULE_75__ = __webpack_require__(92);
+/* harmony import */ var _modules_ui_generateFieldDspatrLines_js__WEBPACK_IMPORTED_MODULE_76__ = __webpack_require__(93);
+/* harmony import */ var _modules_ui_generateFieldColorLines_js__WEBPACK_IMPORTED_MODULE_77__ = __webpack_require__(94);
+/* harmony import */ var _modules_ui_generateFieldCheckLines_js__WEBPACK_IMPORTED_MODULE_78__ = __webpack_require__(95);
+/* harmony import */ var _modules_ui_generateFieldEdtcdeLines_js__WEBPACK_IMPORTED_MODULE_79__ = __webpack_require__(96);
+/* harmony import */ var _modules_ui_generateFieldEditKeywordsLines_js__WEBPACK_IMPORTED_MODULE_80__ = __webpack_require__(97);
+/* harmony import */ var _modules_ui_generateFieldValuesLines_js__WEBPACK_IMPORTED_MODULE_81__ = __webpack_require__(98);
+/* harmony import */ var _modules_ui_generateFieldDftLines_js__WEBPACK_IMPORTED_MODULE_82__ = __webpack_require__(99);
+/* harmony import */ var _modules_ui_generateFieldDftvalLines_js__WEBPACK_IMPORTED_MODULE_83__ = __webpack_require__(100);
+/* harmony import */ var _modules_ui_generateFieldCntfldLines_js__WEBPACK_IMPORTED_MODULE_84__ = __webpack_require__(101);
+/* harmony import */ var _modules_ui_generateFieldErrmsgLines_js__WEBPACK_IMPORTED_MODULE_85__ = __webpack_require__(102);
+/* harmony import */ var _modules_ui_generateFieldMsgidLines_js__WEBPACK_IMPORTED_MODULE_86__ = __webpack_require__(103);
+/* harmony import */ var _modules_ui_generateFieldReffldLines_js__WEBPACK_IMPORTED_MODULE_87__ = __webpack_require__(104);
+/* harmony import */ var _modules_utils_ddsLine_js__WEBPACK_IMPORTED_MODULE_88__ = __webpack_require__(38);
+/* harmony import */ var _modules_ui_fieldReferences_js__WEBPACK_IMPORTED_MODULE_89__ = __webpack_require__(88);
+/* harmony import */ var _modules_ui_generateFieldTextLines_js__WEBPACK_IMPORTED_MODULE_90__ = __webpack_require__(105);
+/* harmony import */ var _modules_ui_generateDdsLineWithIndicators_js__WEBPACK_IMPORTED_MODULE_91__ = __webpack_require__(106);
+/* harmony import */ var _modules_ui_applyIndicatorChangesToField_js__WEBPACK_IMPORTED_MODULE_92__ = __webpack_require__(107);
 /* module decorator */ module = __webpack_require__.hmd(module);
+
+
+
 
 
 
@@ -214,6 +220,10 @@ __webpack_require__.r(__webpack_exports__);
     let currentZoom = Number.isFinite(initialConfig.zoom) ? initialConfig.zoom : 1;
     let hasUserDefinedZoom = Number.isFinite(initialConfig.zoom);
     let fileMetadata = { ref: null }; // File-level metadata (REF keyword, etc.)
+    const fieldReferences = (0,_modules_ui_fieldReferences_js__WEBPACK_IMPORTED_MODULE_89__.createFieldReferences)({
+        postMessage: (message) => vscode.postMessage(message),
+        getFileRef: () => fileMetadata.ref
+    });
     let indicatorSimulationEnabled = false; // Preview-only indicator simulation (SDA-like)
     let activePreviewIndicators = new Set();
     let indicatorSimulationShortcutBound = false;
@@ -311,6 +321,7 @@ __webpack_require__.r(__webpack_exports__);
                 getCurrentDisplaySize: () => currentDisplaySize,
                 getCurrentZoom: () => currentZoom,
                 getWindowDimensions,
+                getFields: () => fields,
                 moveField,
                 createField
             });
@@ -787,7 +798,7 @@ __webpack_require__.r(__webpack_exports__);
     // Shared: compute display text, width, color and classes for a field (Designer/Preview)
     function computeFieldDisplay(field, mode = 'designer') {
         return (0,_modules_ui_computeFieldDisplay_js__WEBPACK_IMPORTED_MODULE_44__.computeFieldDisplay)({
-            field,
+            field: fieldReferences.getDisplayField(field),
             mode,
             ColorUtils: _modules_utils_colorUtils_js__WEBPACK_IMPORTED_MODULE_0__.ColorUtils,
             ScreenCoordinates: _modules_utils_screenCoordinates_js__WEBPACK_IMPORTED_MODULE_1__.ScreenCoordinates,
@@ -843,7 +854,8 @@ __webpack_require__.r(__webpack_exports__);
             ScreenCoordinates: _modules_utils_screenCoordinates_js__WEBPACK_IMPORTED_MODULE_1__.ScreenCoordinates,
             getCurrentDisplaySize: () => currentDisplaySize,
             setupFieldElement,
-            getFieldDisplayText
+            getFieldDisplayText,
+            getDisplayField: fieldReferences.getDisplayField
         });
     }
     
@@ -856,7 +868,8 @@ __webpack_require__.r(__webpack_exports__);
             ScreenCoordinates: _modules_utils_screenCoordinates_js__WEBPACK_IMPORTED_MODULE_1__.ScreenCoordinates,
             getCurrentDisplaySize: () => currentDisplaySize,
             setupFieldElement,
-            getFieldDisplayText
+            getFieldDisplayText,
+            getDisplayField: fieldReferences.getDisplayField
         });
     }
     
@@ -880,8 +893,7 @@ __webpack_require__.r(__webpack_exports__);
                 field: targetField,
                 Logger: _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger,
                 getCurrentDocument: () => currentDocument,
-                getCurrentRecord: () => currentRecord,
-                parseDspfForPreview,
+                readFieldFromSource,
                 getFields: () => fields,
                 updateFieldAtIndex: (index, updatedField) => { fields[index] = updatedField; }
             }),
@@ -958,7 +970,8 @@ __webpack_require__.r(__webpack_exports__);
             setIndicatorButtonState,
             indicatorConfigurations,
             applyFieldProperties,
-            deleteField
+            deleteField,
+            referenceInfo: fieldReferences.describe(field)
         });
     }
     
@@ -1075,7 +1088,7 @@ __webpack_require__.r(__webpack_exports__);
             }
 
             // Track record boundaries using explicit record definitions only
-            const recordMatch = trimmedLine.match(/^.{0,5}A\s+R\s+(\w+)/);
+            const recordMatch = trimmedLine.match(/^.{0,5}A\s+R\s+([\w@#$]+)/);
             if (recordMatch) {
                 const foundRecord = recordMatch[1];
 
@@ -1439,6 +1452,7 @@ __webpack_require__.r(__webpack_exports__);
             Logger: _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger,
             ScreenCoordinates: _modules_utils_screenCoordinates_js__WEBPACK_IMPORTED_MODULE_1__.ScreenCoordinates,
             parseDspfForPreview,
+            getDisplayField: fieldReferences.getDisplayField,
             generateWindowFieldHtml,
             generateFieldHtml,
             setupPreviewDisplaySizeListeners: _modules_ui_previewDisplaySizeListeners_js__WEBPACK_IMPORTED_MODULE_16__.setupPreviewDisplaySizeListeners,
@@ -1542,8 +1556,8 @@ __webpack_require__.r(__webpack_exports__);
             }
             
 			// Check for record definition line
-			if (trimmedLine.match(/^.{0,5}A\s+R\s+\w+/)) {
-				const match = trimmedLine.match(/R\s+(\w+)/);
+			if (trimmedLine.match(/^.{0,5}A\s+R\s+[\w@#$]+/)) {
+				const match = trimmedLine.match(/R\s+([\w@#$]+)/);
 				if (match) {
 					currentRecordName = match[1];
 					// If no target record specified, use the first non-subfile record found
@@ -1663,7 +1677,8 @@ __webpack_require__.r(__webpack_exports__);
                         startIndex: index,
                         field,
                         contextLabel: 'PREVIEW',
-                        attributeRegex: /COLOR\(|DSPATR\(|EDTCDE\(|EDTWRD\(|EDTMSK\(|DFTVAL\(|DFT\(|VALUES\(|CNTFLD\(|ERRMSG\(|MSGID\(|REFFLD\(/
+                        continuationLines: skipNextLines,
+                        attributeRegex: /COLOR\(|DSPATR\(|EDTCDE\(|EDTWRD\(|EDTMSK\(|DFTVAL\(|DFT\(|VALUES\(|CNTFLD\(|ERRMSG\(|(?<![A-Z])MSGID\(|REFFLD\(/
                     });
                     
                     _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.debug(`Parsed preview field: ${field.name} (${field.type}) at ${field.row},${field.col} for record ${currentRecordName}`);
@@ -1700,8 +1715,8 @@ __webpack_require__.r(__webpack_exports__);
                     }
                     
                     // Check for record definition start
-                    if (trimmedLine.match(/^.{0,5}A\s+R\s+\w+/)) {
-                        const match = trimmedLine.match(/R\s+(\w+)/);
+                    if (trimmedLine.match(/^.{0,5}A\s+R\s+[\w@#$]+/)) {
+                        const match = trimmedLine.match(/R\s+([\w@#$]+)/);
                         if (match) {
                             companionRecordName = match[1];
                             inCompanionRecord = (subfileRel.companionRecord === companionRecordName);
@@ -1747,8 +1762,9 @@ __webpack_require__.r(__webpack_exports__);
                                 startIndex: index,
                                 field,
                                 contextLabel: 'PREVIEW-COMPANION',
+                                continuationLines: skipNextLines,
                                 includeDftval: true,
-                                attributeRegex: /COLOR\(|DSPATR\(|EDTCDE\(|EDTWRD\(|EDTMSK\(|DFTVAL\(|DFT\(|VALUES\(|CNTFLD\(|ERRMSG\(|MSGID\(|REFFLD\(/,
+                                attributeRegex: /COLOR\(|DSPATR\(|EDTCDE\(|EDTWRD\(|EDTMSK\(|DFTVAL\(|DFT\(|VALUES\(|CNTFLD\(|ERRMSG\(|(?<![A-Z])MSGID\(|REFFLD\(/,
                                 stopOnFieldKeywordsRegex: /(PSHBTN(FLD|CHC)|RANGE\()/
 
                             });
@@ -1885,59 +1901,51 @@ __webpack_require__.r(__webpack_exports__);
     // extractColorWithIndicator removed - COLOR now uses unified indicator system in scanAttributeLinesAfterField
     // extractCheckOptions and applyCheckOptionsFromCodes removed - CHECK now uses unified indicator system like COLOR/DFTVAL
 
-    // When opening a document in edit mode, convert any relative +NN coordinates to absolute
-    // values so that the edit pipeline (findFieldBlockInDds, updateFieldInDds, etc.) can locate
-    // and update fields reliably by their absolute row/col.
+    // When opening a document in edit mode, convert relative +NN coordinates to absolute values.
+    // They count from the end of the element before. If its length on the screen is not certain
+    // (referenced or edited fields), the coordinates stay relative: a guess would end up in the source.
     // Returns { content: string, modified: boolean }.
     function resolveRelativeCoordinatesInDocument(content) {
         const lines = content.split('\n');
-        const posContext = { previousPosition: null };
         let modified = false;
+        let previous = null; // { row, end }; end is null if unknown
 
-        for (let i = 0; i < lines.length; i++) {
-            const line = lines[i];
-            const trimmed = line.trim();
-
-            if (!trimmed || trimmed.startsWith('A*')) { continue; }
-
-            // Reset position context at each record boundary
-            if (/^.{0,5}A\s+R\s+\w+/.test(trimmed)) {
-                posContext.previousPosition = null;
-                continue;
+        (0,_modules_utils_ddsSource_js__WEBPACK_IMPORTED_MODULE_71__.readDdsElements)(lines).forEach(element => {
+            if (element.isRecord) {
+                previous = null;
+                return;
+            }
+            if (!element.position) {
+                return;
             }
 
-            if (line.length <= 5 || line[5] !== 'A') { continue; }
-
-            // DDS columnar format: coordinates live in fixed columns.
-            // We only inspect the coordinate region to avoid false positives in keyword args.
-            const coordArea = line.length > 38 ? line.substring(38, 46) : '';
-            const hasRelativeToken = /\+\d{1,3}/.test(coordArea);
-
-            if (!hasRelativeToken) {
-                // No relative token in coord area: parse to keep posContext current
-                parseFieldLineForDesigner(line, posContext);
-                continue;
+            let { row, col } = element.position;
+            if (element.position.isRelative) {
+                row = row === null && previous ? previous.row : row;
+                col = previous && previous.end !== null ? previous.end + col : null;
+                if (row !== null && col !== null) {
+                    const newLines = (0,_modules_utils_ddsSource_js__WEBPACK_IMPORTED_MODULE_71__.changeElement)({ lines, element, position: { row, col } });
+                    lines[element.main.index] = newLines[element.main.index - element.start];
+                    modified = true;
+                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.parse(`Resolved relative coordinate on line ${element.main.index + 1}: ${row},${col}`);
+                }
             }
-
-            // Parse with context to resolve absolute coordinates
-            const field = parseFieldLineForDesigner(line, posContext);
-            if (!field) { continue; }
-
-            // Write absolute coordinates into the fixed DDS coordinate slot to keep
-            // all fields aligned in the same column layout.
-            // Fixed slot used elsewhere in parser: line.substring(39, 44)
-            const paddedLine = line.length < 44 ? line.padEnd(44, ' ') : line;
-            const fixedCoords = field.row.toString().padStart(2, ' ') + field.col.toString().padStart(3, ' ');
-            const newLine = paddedLine.substring(0, 39) + fixedCoords + paddedLine.substring(44);
-
-            if (newLine !== line) {
-                lines[i] = newLine;
-                modified = true;
-                _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.parse(`Resolved relative coordinate on line ${i + 1}: "${trimmed.substring(0, 60)}"`);
-            }
-        }
+            const length = getLengthOnScreen(lines, element);
+            previous = { row, end: col !== null && length !== null ? col + length : null };
+        });
 
         return { content: lines.join('\n'), modified };
+    }
+
+    // Length of an element on the screen, or null if the source does not tell for certain.
+    function getLengthOnScreen(lines, element) {
+        if (element.kind !== 'field') {
+            return (0,_modules_utils_ddsSource_js__WEBPACK_IMPORTED_MODULE_71__.getConstantLength)(element);
+        }
+        const context = { previousPosition: { row: 0, col: 0, length: 0 } };
+        const field = parseDesignerField(lines, element.main.index, null, context);
+        const definition = field && fieldReferences.getDisplayField(field);
+        return definition && definition.dataType === 'character' && definition.length > 0 ? definition.length : null;
     }
 
     // Generate HTML for a single field
@@ -1972,7 +1980,7 @@ __webpack_require__.r(__webpack_exports__);
         // Visual copies render with same opacity as original
         
         // Calculate line wrapping for character fields that exceed screen width
-        const segments = _modules_utils_screenCoordinates_js__WEBPACK_IMPORTED_MODULE_1__.ScreenCoordinates.calculateFieldWrapping(field, currentDisplaySize);
+        const segments = _modules_utils_screenCoordinates_js__WEBPACK_IMPORTED_MODULE_1__.ScreenCoordinates.calculateFieldWrapping(fieldReferences.getDisplayField(field), currentDisplaySize);
         
         if (segments.length === 1) {
             // Single line field - render normally
@@ -2020,159 +2028,27 @@ __webpack_require__.r(__webpack_exports__);
     // Add a single field to DDS without regenerating everything
     function addFieldToDds(field) {
         const lines = currentDocument.split('\n');
-        const ddsLine = generateDdsLine(field);
-        captureDesignerHistorySnapshot('add-field');
-        
-        // Find the current record boundaries - CRITICAL for WINDOW records
-        let recordStartIndex = -1;
-        let recordEndIndex = lines.length;
-        let inTargetRecord = false;
-        
-        for (let i = 0; i < lines.length; i++) {
-            const trimmedLine = lines[i].trim();
-            
-            // Check for record definition: A          R RECORDNAME
-            if (trimmedLine.match(/^.{0,5}A\s+R\s+(\w+)/)) {
-                const match = trimmedLine.match(/^.{0,5}A\s+R\s+(\w+)/);
-                if (match) {
-                    const recordName = match[1];
-                    
-                    // If we find our target record, mark the start
-                    if (recordName === currentRecord) {
-                        recordStartIndex = i;
-                        inTargetRecord = true;
-                        _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Found record ${currentRecord} at line ${i + 1}`);
-                    }
-                    // If we were in the target record and found a new one, mark the end
-                    else if (inTargetRecord) {
-                        recordEndIndex = i;
-                        _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Record ${currentRecord} ends at line ${recordEndIndex + 1}, next record is ${recordName}`);
-                        break;
-                    }
-                }
-            }
-        }
-        
-        if (recordStartIndex === -1) {
+        const range = (0,_modules_utils_ddsSource_js__WEBPACK_IMPORTED_MODULE_71__.findRecordRange)(lines, currentRecord);
+        if (!range) {
             _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.error(`Record ${currentRecord} not found`);
             return;
         }
-        
-        _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Record boundaries: ${recordStartIndex + 1} to ${recordEndIndex}`);
-        
-        // Find the correct position to insert within the current record
-        let insertIndex = recordStartIndex + 1; // Default to first line after record header
-        
-        // Search within the record boundaries for where to insert by row/col ordering
-        for (let i = recordEndIndex - 1; i > recordStartIndex; i--) {
-            const line = lines[i];
-            const trimmedLine = line.trim();
-            
-            // Skip empty lines and comments
-            if (!trimmedLine || trimmedLine.startsWith('A*')) {
-                continue;
-            }
-            
-            // Skip attribute-only lines (EDTCDE, COLOR, DSPATR, etc. without row/col)
-            // Check if line has attributes starting from column 44 (index 43)
-            const contentAfter44 = line.length > 43 ? line.substring(43) : '';
-            const isAttributeLine = trimmedLine.startsWith('A ') && _modules_core_ddsConstants_js__WEBPACK_IMPORTED_MODULE_7__.attributeContentRegex.test(contentAfter44);
-            
-            if (isAttributeLine) {
-                continue;
-            }
-            
-            // Skip multiline constant continuation lines (no row/col, but has quotes)
-            // These are A-lines with text in quotes but no row/col position
-            const isContinuationLine = trimmedLine.startsWith('A') && trimmedLine.includes("'") && !trimmedLine.match(/^A\s+\d+\s+\d+/);
-            if (isContinuationLine) {
-                _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Skipping continuation line during search at line ${i + 1}`);
-                continue;
-            }
-            
-            // Parse existing field position (check from column 38 onwards for row/col coordinates)
-            const contentAfter38 = line.length > 38 ? line.substring(38) : '';
-            const posMatch = contentAfter38.match(/^\s*(\d+)\s+(\d+)/);
-            if (posMatch) {
-                const existingRow = parseInt(posMatch[1]);
-                const existingCol = parseInt(posMatch[2]);
-                
-                // If new field should come after this one, insert after it
-                if (field.row > existingRow || (field.row === existingRow && field.col > existingCol)) {
-                    // Insert after this field AND any attribute/continuation lines that follow it
-                    insertIndex = i + 1;
-                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`New field row=${field.row} col=${field.col} comes after existing field at row=${existingRow} col=${existingCol}`);
-                    
-                    // Skip any attribute lines, comments, unknown keywords, and continuation lines that follow this field
-                    while (insertIndex < recordEndIndex) {
-                        const nextLine = lines[insertIndex];
-                        const nextLineTrim = nextLine.trim();
-                        
-                        // Check for comments
-                        const isComment = (nextLine.length > 6 && nextLine[5] === 'A' && nextLine[6] === '*') || 
-                                         nextLineTrim.startsWith('A*') || 
-                                         nextLineTrim.startsWith('*') || 
-                                         nextLineTrim.startsWith('-');
-                        
-                        if (isComment) {
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Skipping comment line at ${insertIndex + 1}`);
-                            insertIndex++;
-                            continue;
-                        }
-                        
-                        // Stop on blank lines
-                        if (!nextLineTrim || nextLineTrim === 'A') {
-                            break;
-                        }
-                        
-                        const nextLineContentAfter44 = nextLine.length > 43 ? nextLine.substring(43) : '';
-                        const isNextAttr = nextLineTrim.startsWith('A ') && _modules_core_ddsConstants_js__WEBPACK_IMPORTED_MODULE_7__.attributeContentRegex.test(nextLineContentAfter44);
-                        
-                        // Check if next line is a multiline constant continuation (A-line with quotes, no row/col)
-                        const isNextContinuation = nextLineTrim.startsWith('A') && nextLineTrim.includes("'") && !nextLineTrim.match(/^A\s+\d+\s+\d+/);
-                        
-                        // Check if next line has only indicators (no coordinates, no keywords)
-                        // Format: "A  06 43" or "AO 03" with nothing after column 18
-                        const contentAfter18 = nextLine.length > 18 ? nextLine.substring(18).trim() : '';
-                        const contentAfter38ForCoords = nextLine.length > 38 ? nextLine.substring(38) : '';
-                        const hasCoordinatesInPosition = /^\s*\d+\s+\d+/.test(contentAfter38ForCoords);
-                        const isIndicatorOnlyLine = nextLineTrim.startsWith('A') && 
-                                                    !hasCoordinatesInPosition && 
-                                                    contentAfter18 === '' &&
-                                                    nextLineTrim.length > 1;
-                        
-                        // Check if line has unknown keywords (content after column 44 that's not a known attribute)
-                        const contentAfter43 = nextLine.length > 43 ? nextLine.substring(43).trim() : '';
-                        const hasUnknownKeyword = contentAfter43.length > 0 && !_modules_core_ddsConstants_js__WEBPACK_IMPORTED_MODULE_7__.attributeContentRegex.test(contentAfter44);
-                        
-                        if (isNextAttr) {
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Skipping attribute line at ${insertIndex + 1}`);
-                            insertIndex++;
-                        } else if (isNextContinuation) {
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Skipping continuation line at ${insertIndex + 1}: ${nextLineTrim.substring(0, 50)}...`);
-                            insertIndex++;
-                        } else if (isIndicatorOnlyLine) {
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Skipping indicator-only line at ${insertIndex + 1}`);
-                            insertIndex++;
-                        } else if (hasUnknownKeyword) {
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Skipping unknown keyword line at ${insertIndex + 1}: ${contentAfter43.substring(0, 30)}...`);
-                            insertIndex++;
-                        } else {
-                            break;
-                        }
-                    }
-                    break;
-                } else {
-                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`New field row=${field.row} col=${field.col} comes before existing field at row=${existingRow} col=${existingCol}`);
-                }
-            }
+
+        // Before the first element that comes later on the screen, otherwise at the end of the record.
+        const elements = (0,_modules_utils_ddsSource_js__WEBPACK_IMPORTED_MODULE_71__.readDdsElements)(lines, range.start, range.end);
+        const previous = elements.filter(({ position }) => position && !position.isRelative
+            && (position.row < field.row || (position.row === field.row && position.col <= field.col))).pop();
+        const next = elements.find(({ position }) => position);
+        let insertIndex = elements[elements.length - 1].end + 1;
+        if (previous) {
+            insertIndex = previous.end + 1;
+        } else if (next) {
+            insertIndex = next.start;
         }
-        
-        _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Inserting field ${field.name} at line ${insertIndex + 1} within record boundaries ${recordStartIndex + 1}-${recordEndIndex}`);
-        
-        // Insert the new line(s) - ddsLine may contain multiple lines for long constants
-        const linesToInsert = ddsLine.split('\n');
-        lines.splice(insertIndex, 0, ...linesToInsert);
+
+        captureDesignerHistorySnapshot('add-field');
+        const cr = lines[range.start].endsWith('\r') ? '\r' : '';
+        lines.splice(insertIndex, 0, ...generateDdsLine(field).split('\n').map(line => line + cr));
         currentDocument = lines.join('\n');
         
         _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`✅ Added field ${field.name} to record ${currentRecord} at line ${insertIndex + 1}`);
@@ -2233,1104 +2109,140 @@ __webpack_require__.r(__webpack_exports__);
         };
     }
     
-    // Remove a field from DDS. After update with updateFieldInDds.
-    function findFieldBlockInDds(field, recordStartLine, recordEndLine) {
+    // The source element that a field was read from, with its lines: { range, elements, element }.
+    function findSourceElement(lines, field) {
+        const recordName = field.recordName || currentRecord;
+        const range = (recordName && (0,_modules_utils_ddsSource_js__WEBPACK_IMPORTED_MODULE_71__.findRecordRange)(lines, recordName)) || { start: 0, end: lines.length };
+        const elements = (0,_modules_utils_ddsSource_js__WEBPACK_IMPORTED_MODULE_71__.readDdsElements)(lines, range.start, range.end);
+        const kind = field.type === 'keyword' || field.isKeyword ? 'keyword' : (field.type === 'constant' ? 'constant' : 'field');
+        const isAtPosition = (element) => element.position
+            && !element.position.isRelative
+            && element.position.row === field.row
+            && element.position.col === field.col;
+
+        let candidates = elements.filter(element => element.kind === kind && (
+            kind === 'field' ? element.name === field.name
+                : kind === 'keyword' ? element.main.keywords[0].name === field.name
+                    : true));
+        const isSame = (element) => isAtPosition(element) || (kind === 'field' && candidates.length === 1);
+        const isRelative = (element) => element.position && element.position.isRelative;
+        candidates = candidates.filter(element => isSame(element) || isRelative(element));
+
+        // Several texts can be at the same position, each shown under its own condition.
+        const score = (element) => {
+            const source = parseSourceElement(lines, element, field);
+            return (isSame(element) ? 1 : 0)
+                + (kind === 'constant' && source && source.value === field.value ? 8 : 0)
+                + (element.main.index === field.sourceLine ? 4 : 0)
+                + (source && JSON.stringify(source.indicators) === JSON.stringify(field.indicators) ? 2 : 0);
+        };
+        const best = candidates
+            .map(element => ({ element, score: candidates.length > 1 || isRelative(element) ? score(element) : 1 }))
+            .reduce((found, entry) => entry.score > (found ? found.score : 0) ? entry : found, null);
+        return { range, elements, element: best ? best.element : null };
+    }
+
+    // The field as the designer reads it from the source, without changes that are not written yet.
+    function parseSourceElement(lines, element, field) {
+        // A position like +5 needs the element before it. Only the rest of the field is used here.
+        const context = { previousPosition: { row: field.row, col: 0, length: 0 } };
+        return parseDesignerField(lines, element.main.index, field.recordName || currentRecord, context);
+    }
+
+    // The current state of a field in the source, or null if it is not there (any more).
+    function readFieldFromSource(field) {
         const lines = currentDocument.split('\n');
-        const targetRecord = field.recordName || currentRecord;
-        
-        _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`findFieldBlockInDds: searching for field ${field.name} (row=${field.row}, col=${field.col}, type=${field.type}) in record ${targetRecord}`);
-        
-        // Find record boundaries if not provided
-        if (recordStartLine === undefined || recordEndLine === undefined) {
-            recordStartLine = -1;
-            recordEndLine = lines.length;
-            
-            if (targetRecord) {
-                for (let i = 0; i < lines.length; i++) {
-                    const line = lines[i];
-                    const recordMatch = line.match(/^.{0,5}A\s+R\s+(\w+)/);
-                    if (recordMatch && recordMatch[1] === targetRecord) {
-                        recordStartLine = i;
-                    }
-                    if (recordStartLine >= 0 && i > recordStartLine && line.match(/^.{0,5}A\s+R\s+\w+/)) {
-                        recordEndLine = i;
-                        break;
-                    }
-                }
-            }
-        }
-        
-        const startSearch = recordStartLine >= 0 ? recordStartLine : 0;
-        let endSearch = recordEndLine;
-        
-        // Find the field's main line
-        let fieldLineIndex = -1;
-        
-        if (field.type === 'keyword' || field.isKeyword) {
-            const rowStr = field.row.toString();
-            const colStr = field.col.toString();
-            
-            for (let i = startSearch; i < endSearch; i++) {
-                const line = lines[i];
-                // Match keywords with OR without indicators (columns 7-18 can have indicators or spaces)
-                // Format: "     A  03                            19 11DATE" or "     AO 05                            19 11DATE"
-                // We look for the position+keyword pattern regardless of what's in columns 7-18
-                // Extract content after column 18 (position starts around column 39)
-                const contentAfter18 = line.substring(18);
-                const parsedKeyword = parseKeywordPosition(contentAfter18);
-                
-                if (parsedKeyword && parsedKeyword.keyword === field.name && 
-                    parsedKeyword.row === rowStr && parsedKeyword.col === colStr) {
-                    fieldLineIndex = i;
-                    break;
-                }
-            }
-        } else if (field.type === 'constant') {
-            const rowStr = field.row.toString();
-            const colStr = field.col.toString();
-            
-            for (let i = startSearch; i < endSearch; i++) {
-                const line = lines[i];
-                // Search in content after column 18 to handle indicators in columns 7-18
-                // Format: "     A  03                            19 11'TEXT'" (spaced)
-                // Format: "     A                                      1911'TEXT'" (compact)
-                const contentAfter18 = line.substring(18);
-                const constMatch = contentAfter18.match(/(\d{1,2})\s+(\d{1,3})'/) ||
-                                    contentAfter18.match(/^(\d{1,2})(\d{3})'/);
-                
-                if (constMatch && constMatch[1] === rowStr && constMatch[2] === colStr) {
-                    fieldLineIndex = i;
-                    break;
-                }
-            }
-        } else {
-            // Regular field
-            const rowStr = field.row.toString();
-            const colStr = field.col.toString();
-            
-            for (let i = startSearch; i < endSearch; i++) {
-                const line = lines[i];
-                const isConstantLine = line.match(/\d+\s+\d+'/);
-                if (line.includes(field.name) && line.includes(rowStr) && line.includes(colStr) && !isConstantLine) {
-                    fieldLineIndex = i;
-                    break;
-                }
-            }
-        }
-        
-        if (fieldLineIndex === -1) {
-            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`  ❌ Field ${field.name} NOT FOUND at coordinates (${field.row}, ${field.col})`);
+        const { element } = findSourceElement(lines, field);
+        const source = element && parseSourceElement(lines, element, field);
+        if (!source) {
             return null;
         }
-        
-        _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`  ✅ Found field at line ${fieldLineIndex + 1}`);
-        
-        // Scan BACKWARD for indicator-only lines before the field
-        // USE SAME LOGIC AS scanIndicatorsBackward for consistency
-        let blockStartIndex = fieldLineIndex;
-        let j = fieldLineIndex - 1;
-        
-        while (j >= startSearch) {
-            const prevLine = lines[j];
-            const prevTrim = prevLine.trim();
-            
-            // Stop on blank lines or non-A lines
-            if (prevTrim === '' || prevTrim === 'A' || !prevTrim.startsWith('A')) {
-                break;
-            }
-            
-            // Check if this is a different field/record/constant definition
-            const hasConstant = prevTrim.match(/\d+\s+\d+'/);
-            const isRecordDef = prevTrim.match(/^.{0,5}A\s+R\s+\w+/);
-            const hasFieldName = prevLine.length >= 28 && /^[A-Z_][A-Z0-9_]*$/i.test(prevLine.substring(18, 28).trim());
-            
-            if (isRecordDef || hasConstant || hasFieldName) {
-                // This is a different field - stop
-                break;
-            }
-
-            // Check for attribute keywords or comments that might be part of previous field
-            // Attributes are positioned from column 44 onwards (index 43)
-            const prevContentAfter44 = prevLine.length > 43 ? prevLine.substring(43).trim() : '';
-            const hasAttribute = prevContentAfter44.length > 0 && /^[A-Z]+\s*\(/.test(prevContentAfter44);
-            const isComment = (prevLine.length > 6 && prevLine[5] === 'A' && prevLine[6] === '*') || prevTrim.startsWith('A*');
-            
-            if (hasAttribute || isComment) {
-                // This belongs to a previous field - stop
-                break;
-            }
-
-
-            // Check if this is an indicator-only line
-            // USE SAME LOGIC AS scanIndicatorsBackward for consistency
-            const prevContentAfter18 = prevLine.substring(18).trim();
-            const hasFieldNameAfter18 = /^[A-Z][A-Z0-9_]{2,}\s+\d+/i.test(prevContentAfter18);
-            const indicatorAreaContent = prevLine.substring(6, 18).trim();
-            const hasIndicatorPattern = /^O?\s*[N\d\s]+$/.test(indicatorAreaContent);
-            const isIndicatorOnlyLine = !hasFieldNameAfter18 && hasIndicatorPattern && indicatorAreaContent.length > 0;
-            
-            if (isIndicatorOnlyLine) {
-                // Include this indicator line in the block
-                blockStartIndex = j;
-                j--;
-                continue;
-            }
-            
-            // Unrecognized line - stop
-            break;
+        // The position can be relative in the source.
+        source.row = field.row;
+        source.col = field.col;
+        if (field.isBackgroundRecord) {
+            source.isBackgroundRecord = true;
         }
-        
-        if (blockStartIndex < fieldLineIndex) {
-            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`  ⬆️ Found ${fieldLineIndex - blockStartIndex} indicator line(s) before field`);
-        }
-        
-        // Now find all associated lines (including comments and unknown keywords)
-        let blockEndIndex = fieldLineIndex;
-        let i = fieldLineIndex + 1;
-        
-        while (i < lines.length && i < endSearch) {
-            const nextLine = lines[i];
-            const nextTrim = nextLine.trim();
-            const parsedNextKeyword = parseKeywordPosition(nextLine.substring(18));
-            
-            // Check for comments
-            const isComment = (nextLine.length > 6 && nextLine[5] === 'A' && nextLine[6] === '*') || 
-                             nextTrim.startsWith('A*') || 
-                             nextTrim.startsWith('*') || 
-                             nextTrim.startsWith('-');
-            
-            if (isComment) {
-                blockEndIndex = i;
-                i++;
-                continue;
-            }
-            
-            // Stop on blank lines
-            if (nextTrim === '' || nextTrim === 'A') {
-                break;
-            }
-            
-            // If it doesn't start with 'A', stop
-            if (!nextTrim.startsWith('A')) {
-                break;
-            }
-            
-            // Check if line has a field/constant/record definition
-            const hasConstant = nextTrim.match(/\d+\s+\d+'/);
-            const isRecordDef = nextTrim.match(/^.{0,5}A\s+R\s+\w+/);
-            
-            if (isRecordDef || hasConstant || parsedNextKeyword) {
-                break;
-            }
-            
-            // Check if this line has a field name in columns 19-28 (DDS field name area)
-            // Field names are alphanumeric and typically followed by type specification
-            const fieldNameArea = nextLine.length >= 28 ? nextLine.substring(18, 28).trim() : '';
-            const hasFieldName = fieldNameArea.length > 0 && /^[A-Z_][A-Z0-9_]*$/i.test(fieldNameArea);
-            
-            // If there's a field name AND it's followed by type spec or coordinates, it's a new field
-            if (hasFieldName) {
-                const contentAfter28 = nextLine.length > 28 ? nextLine.substring(28).trim() : '';
-                // Check for type spec pattern (like "10A", "2F 0", etc.) or coordinates
-                const hasTypeOrCoordinates = /^\d+[A-Z]?/.test(contentAfter28) || /^\d+\s+[IOB]?\s*\d+\s+\d+/.test(contentAfter28);
-                if (hasTypeOrCoordinates) {
-                    // This is a new field definition - stop scanning
-                    break;
-                }
-            }
-            
-            // Check for indicator-only lines (lines with indicators but no keyword)
-            // These are lines like "A  01 02 03" or "AO 50" with nothing in columns 19-80
-            const contentAfter18 = nextLine.substring(18).trim();
-            const hasOnlyIndicators = /^A[O\s]\s*[N\d\s]+$/.test(nextTrim) && contentAfter18 === '';
-            
-            if (hasOnlyIndicators) {
-                // This is an indicator-only line - include it in the block
-                blockEndIndex = i;
-                i++;
-                continue;
-            }
-            
-            // Check for content at column 44+ (attributes, unknown keywords)
-            const contentAfter43 = nextLine.length > 43 ? nextLine.substring(43).trim() : '';
-            
-            // Check for known attribute keywords (DSPATR, COLOR, CHECK, DFTVAL, etc.)
-            const knownKeywordMatch = contentAfter43.match(/^([A-Z0-9_]+)\s*\(/i);
-            const hasKnownKeyword = knownKeywordMatch
-                ? _modules_core_ddsConstants_js__WEBPACK_IMPORTED_MODULE_7__.ATTRIBUTE_KEYWORDS_SET.has(knownKeywordMatch[1].toUpperCase())
-                : false;
-            
-            if (contentAfter43.length > 0 || hasKnownKeyword) {
-                // This is an attribute or keyword line - include it in the block
-                blockEndIndex = i;
-                i++;
-                continue;
-            }
-            
-            // Unrecognized line type - stop
-            break;
-        }
-        
-        _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`  Block found: lines ${blockStartIndex + 1} to ${blockEndIndex + 1} (${blockEndIndex - blockStartIndex + 1} lines total)`);
-        
-        return {
-            startLine: blockStartIndex,
-            endLine: blockEndIndex,
-            count: blockEndIndex - blockStartIndex + 1
-        };
+        return source;
+    }
+
+    // What generateDdsLine() writes for a field, split into its parts.
+    function generateSourceElement(field) {
+        const lines = generateDdsLine(field).split('\n').filter(line => line.length > 0);
+        return { lines, element: (0,_modules_utils_ddsSource_js__WEBPACK_IMPORTED_MODULE_71__.readDdsElements)(lines)[0] };
     }
 
     // Borra el campo del archivo source
     function removeFieldFromDds(field) {
         const lines = currentDocument.split('\n');
-        captureDesignerHistorySnapshot('remove-field');
-        
-        // Use the field's recordName if available, otherwise fall back to currentRecord
-        const targetRecord = field.recordName || currentRecord;
-        
-        _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.debug('Searching for field to remove:', field, 'in record:', targetRecord);
-        
-        // Find record boundaries first
-        let recordStartLine = -1;
-        let recordEndLine = lines.length;
-        
-        if (targetRecord) {
-            for (let i = 0; i < lines.length; i++) {
-                const line = lines[i];
-                //Primero busca el número de línea del record que contiene el campo
-                const recordMatch = line.match(/^.{0,5}A\s+R\s+(\w+)/);
-                if (recordMatch && recordMatch[1] === targetRecord) {
-                    recordStartLine = i;
-                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.parse('Found record start at line', i + 1);
-                }
-                // Check if we found a different record after finding ours
-                if (recordStartLine >= 0 && i > recordStartLine && line.match(/^.{0,5}A\s+R\s+\w+/)) {
-                    recordEndLine = i;
-                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.parse('Found record end at line', i);
-                    break;
-                }
-            }
-        }
-        
-        const startSearch = recordStartLine >= 0 ? recordStartLine : 0;
-        let endSearch = recordEndLine;
-        
-        if (field.type === 'keyword' || field.isKeyword) {
-            // For keywords: match by name AND position
-            const rowStr = field.row.toString();
-            const colStr = field.col.toString();
-            
-            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.debug(`Looking for keyword "${field.name}" at row=${rowStr} col=${colStr}`);
-            
-            for (let i = startSearch; i < endSearch; i++) {
-                const line = lines[i];
-                // Match keywords with OR without indicators (SAME AS findFieldBlockInDds)
-                // Format: "     A  03                            19 11DATE" or "     AO 05                            19 11DATE"
-                // Extract content after column 18 (position starts around column 39)
-                const contentAfter18 = line.substring(18);
-                const parsedKeyword = parseKeywordPosition(contentAfter18);
-                
-                if (parsedKeyword && parsedKeyword.keyword === field.name && 
-                    parsedKeyword.row === rowStr && parsedKeyword.col === colStr) {
-                    
-                    // SCAN BACKWARD for indicator-only lines before keyword (SAME AS VARIABLES)
-                    let indicatorLinesToRemove = [];
-                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds('Scanning backward for indicator-only lines before keyword...');
-                    
-                    for (let j = i - 1; j >= startSearch; j--) {
-                        const prevLine = lines[j];
-                        const prevTrim = prevLine.trim();
-                        
-                        // Skip blank lines
-                        if (prevTrim === '' || prevTrim === 'A') {
-                            continue;
-                        }
-                        
-                        // Skip comments
-                        const isComment = (prevLine.length > 6 && prevLine[5] === 'A' && prevLine[6] === '*') || 
-                                         prevTrim.startsWith('A*') || 
-                                         prevTrim.startsWith('*');
-                        if (isComment) {
-                            continue;
-                        }
-                        
-                        // Check if this is an indicator-only line (no keyword/field name, just indicators)
-                        // Format: "A  11 42 54" or "AON03 51 43" or "AO 17"
-                        // BUT NOT: "AO 02 43     FLD002" or "A  03                            19 11DATE"
-                        
-                        // Check if line has a keyword or field name
-                        const hasKeywordOrField = /DATE|TIME|SYSNAME|USER/.test(prevLine) || 
-                                                 (prevLine.length > 15 && /[A-Z_][A-Z0-9_]+/.test(prevLine.substring(15)));
-                        
-                        if (hasKeywordOrField) {
-                            // This line has a field/keyword definition, stop scanning
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`  Stopped at line ${j}: has field/keyword`);
-                            break;
-                        }
-                        
-                        // Now check if it's an indicator-only line
-                        const indicatorMatch = prevTrim.match(/^A\s*(O|N\d{2}|AND|\s)*\s*(?:N?\d{2}\s*)*$/);
-                        
-                        if (indicatorMatch) {
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`  Found indicator line at ${j}: "${prevTrim}"`);
-                            indicatorLinesToRemove.push(j);
-                        } else {
-                            // Not an indicator line, stop scanning backward
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`  Stopped at line ${j}: not an indicator line`);
-                            break;
-                        }
-                    }
-                    
-                    // Remove indicator lines (they're already in reverse order from the backward scan)
-                    let keywordLineIndex = i; // Track where the keyword line is
-                    if (indicatorLinesToRemove.length > 0) {
-                        // DON'T reverse - array is already bottom-to-top
-                        for (const idx of indicatorLinesToRemove) {
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`  Removing indicator line at index ${idx}`);
-                            lines.splice(idx, 1);
-                            keywordLineIndex--; // Adjust keyword line index since we removed lines before it
-                            endSearch--; // Adjust end boundary
-                        }
-                        _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Removed ${indicatorLinesToRemove.length} indicator line(s) before keyword`);
-                    }
-                    
-                    let linesToRemove = 1;
-                    
-                    // Special handling for DATE keyword
-                    if (field.name === 'DATE') {
-                        // Check if next line is EDTCDE (at adjusted index)
-                        if (keywordLineIndex + 1 < lines.length && lines[keywordLineIndex + 1].match(/EDTCDE\(/)) {
-                            linesToRemove = 2; // Remove DATE + EDTCDE
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.debug('Removing EDTCDE line for DATE keyword');
-                            
-                            // Check if line after EDTCDE has COLOR
-                            if (keywordLineIndex + 2 < lines.length && lines[keywordLineIndex + 2].match(/COLOR\(/)) {
-                                linesToRemove = 3; // Remove DATE + EDTCDE + COLOR
-                                _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds('Removing COLOR line after EDTCDE');
-                            }
-                        }
-                    } else {
-                        // For other keywords, check if next line has COLOR
-                        if (keywordLineIndex + 1 < lines.length && lines[keywordLineIndex + 1].match(/COLOR\(/)) {
-                            linesToRemove = 2; // Remove keyword + COLOR line
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.debug('Removing COLOR line');
-                        }
-                    }
-                    
-                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Removing ${linesToRemove} keyword line(s) starting at adjusted index ${keywordLineIndex}`);
-                    lines.splice(keywordLineIndex, linesToRemove);
-                    let removedCount = linesToRemove + indicatorLinesToRemove.length;
-                    endSearch--; // Adjust end boundary after removing keyword
-                    
-                    // Set i to the adjusted position for comment/keyword cleanup
-                    i = keywordLineIndex;
-                    
-                    // Remove comments and unknown keywords after the keyword (same as variables)
-                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Starting comment/keyword cleanup at index ${i}, endSearch=${endSearch}, lines.length=${lines.length}`);
-                    while (i < lines.length && i < endSearch) {
-                        const nextLine = lines[i];
-                        const nextTrim = nextLine.trim();
-                        const parsedNextKeyword = parseKeywordPosition(nextLine.substring(18));
-                        
-                        _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`  Checking line ${i}: "${nextTrim}"`);
-                        
-                        // Check for comments
-                        const isComment = (nextLine.length > 6 && nextLine[5] === 'A' && nextLine[6] === '*') || 
-                                         nextTrim.startsWith('A*') || 
-                                         nextTrim.startsWith('*') || 
-                                         nextTrim.startsWith('-');
-                        
-                        if (isComment) {
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`   Removing comment line: ${nextTrim.substring(0, 60)}...`);
-                            lines.splice(i, 1);
-                            removedCount++;
-                            endSearch--;
-                            continue;
-                        }
-                        
-                        // Stop on blank lines
-                        if (nextTrim === '' || nextTrim === 'A') {
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`   Stopping: blank line`);
-                            break;
-                        }
-                        
-                        // If it doesn't start with 'A', stop
-                        if (!nextTrim.startsWith('A')) {
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`   Stopping: doesn't start with A`);
-                            break;
-                        }
-                        
-                        // Check if line has a field/constant/record definition
-                        const hasConstant = nextTrim.match(/\d+\s+\d+'/);
-                        const isRecordDef = nextTrim.match(/^.{0,5}A\s+R\s+\w+/);
-                        
-                        if (isRecordDef || hasConstant || parsedNextKeyword) {
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`   Stopping: found record def or constant`);
-                            break;
-                        }
-                        
-                        // Check for coordinates (new field)
-                        const coordinateArea = nextLine.length > 39 ? nextLine.substring(39).trim() : '';
-                        const hasCoordinates = /^\d{1,2}\s\d{1,2}/.test(coordinateArea) || /^\d{1,2}\s\d\D/.test(coordinateArea);
-                        _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`   Coordinates check: "${coordinateArea.substring(0, 10)}", hasCoordinates=${hasCoordinates}`);
-                        if (hasCoordinates) {
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`   Stopping: found new field with coordinates`);
-                            break;
-                        }
-                        
-                        // Check for content at column 44+ (attributes, unknown keywords)
-                        const contentAfter43 = nextLine.length > 43 ? nextLine.substring(43).trim() : '';
-                        
-                        _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`   contentAfter43: "${contentAfter43}", length: ${contentAfter43.length}`);
-                        
-                        if (contentAfter43.length > 0) {
-                            // Unknown keyword or attribute - remove it
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`   Removing unknown keyword/attribute line: ${nextTrim.substring(0, 60)}...`);
-                            lines.splice(i, 1);
-                            removedCount++;
-                            endSearch--;
-                            continue;
-                        }
-                        
-                        // If we get here, it's something we don't recognize, stop
-                        _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`   Stopping: unrecognized line type`);
-                        break;
-                    }
-                    
-                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Removed keyword ${field.name} and ${removedCount - linesToRemove} associated line(s)`);
-                    break;
-                }
-            }
-        } else if (field.type === 'constant') {
-            // For constants: search by row + col in content after column 18 (to handle indicators)
-            const rowStr = field.row.toString();
-            const colStr = field.col.toString();
-            const valuePrefix = field.value.substring(0, Math.min(10, field.value.length));
-            
-            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.debug(`Looking for constant at row=${rowStr} col=${colStr} starting with "${valuePrefix}"`);
-            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.debug(`Searching within record boundaries: lines ${startSearch + 1} to ${endSearch}`);
-            
-            let constantLineIndex = -1;
-            let linesToRemove = 0;
-            
-            // Find the constant line
-            for (let i = startSearch; i < endSearch; i++) {
-                const line = lines[i];
-                
-                // Search in content after column 18
-                const contentAfter18 = line.substring(18);
-                const constMatch = contentAfter18.match(/(\d{1,2})\s+(\d{1,3})'/) ||
-                                    contentAfter18.match(/^(\d{1,2})(\d{3})'/);
-                
-                if (constMatch && constMatch[1] === rowStr && constMatch[2] === colStr) {
-                    // Verify value prefix after first quote
-                    const quoteIndex = line.indexOf("'");
-                    if (quoteIndex > 0) {
-                        const lineValue = line.substring(quoteIndex + 1);
-                        if (lineValue.startsWith(valuePrefix)) {
-                            constantLineIndex = i;
-                            linesToRemove = 1;
-                            
-                            // Multi-line: first line ends with '-'/'+' before closing quote
-                            if (line.match(/'[^']*[-+]\s*$/)) {
-                                let j = constantLineIndex + 1;
-                                while (j < endSearch) {
-                                    const cont = lines[j];
-                                    const contTrim = cont.trim();
-                                    // Stop at record header or new element
-                                    const isRecordHeader = /^.{0,5}A\s+R\s+\w+/.test(contTrim);
-                                    const isNewConstant = /\d+\s+\d+'/.test(contTrim);
-                                    const isNewField = /\b[A-Z][A-Z0-9_]{2,}\s+\d+[A-Z]/i.test(contTrim);
-                                    if (isRecordHeader || isNewConstant || isNewField) {break;}
-                                    
-                                    // Continuation line: 'A' start, has quote, no row/col
-                                    const isContinuation = contTrim.startsWith('A') && contTrim.includes("'") && !contTrim.match(/\d+\s+\d+'/);
-                                    if (!isContinuation) {break;}
-                                    
-                                    linesToRemove++;
-                                    j++;
-                                }
-                            }
-                            
-                            // Now scan backward for indicator-only lines before the constant
-                            const indicatorLinesToRemove = [];
-                            if (constantLineIndex > startSearch) {
-                                for (let k = constantLineIndex - 1; k >= startSearch; k--) {
-                                    const prevLine = lines[k];
-                                    const prevTrimmed = prevLine.trim();
-                                    
-                                    // Check if it's an indicator-only line
-                                    // Format: "     A  03" or "     AO 05" (no position, no field name, no keyword)
-                                    if (prevTrimmed.length < 10) {break;}
-                                    if (!prevTrimmed.startsWith('A')) {break;}
-                                    
-                                    // Check if line has indicators in columns 7-18
-                                    const hasIndicators = /^A(?:O)?\s*(?:N?\d{2}\s*)+$/.test(prevTrimmed);
-                                    if (!hasIndicators) {break;}
-                                    
-                                    // Check that there's NO position or field content after column 18
-                                    const contentAfter18 = prevLine.length > 18 ? prevLine.substring(18).trim() : '';
-                                    if (contentAfter18.length > 0) {break;}
-                                    
-                                    indicatorLinesToRemove.unshift(k); // Add to front to maintain order
-                                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.debug(`Found indicator-only line before constant at line ${k + 1}: ${prevTrimmed}`);
-                                }
-                            }
-                            
-                            // Remove indicator lines first (in reverse order to avoid index shift)
-                            indicatorLinesToRemove.forEach(idx => {
-                                _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Removing indicator line at index ${idx}`);
-                                lines.splice(idx, 1);
-                                constantLineIndex--; // Adjust constant index
-                            });
-                            
-                            // Now remove the constant lines at adjusted index
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Removing ${linesToRemove} constant line(s) starting at adjusted index ${constantLineIndex}`);
-                            lines.splice(constantLineIndex, linesToRemove);
-                            let removedCount = linesToRemove + indicatorLinesToRemove.length;
-                            endSearch--; // Adjust end boundary after removing constant
-                            
-                            // Set cleanupIndex to the adjusted position for comment/keyword cleanup
-                            let cleanupIndex = constantLineIndex;
-                            
-                            // Remove comments and unknown keywords after the constant (same as variables)
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Starting comment/keyword cleanup at index ${cleanupIndex}, endSearch=${endSearch}, lines.length=${lines.length}`);
-                            while (cleanupIndex < lines.length && cleanupIndex < endSearch) {
-                                const nextLine = lines[cleanupIndex];
-                                const nextTrim = nextLine.trim();
-                                
-                                _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`  Checking line ${cleanupIndex}: "${nextTrim}"`);
-                                
-                                // Check for comments
-                                const isComment = (nextLine.length > 6 && nextLine[5] === 'A' && nextLine[6] === '*') || 
-                                                 nextTrim.startsWith('A*') || 
-                                                 nextTrim.startsWith('*') || 
-                                                 nextTrim.startsWith('-');
-                                
-                                if (isComment) {
-                                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`   Removing comment line: ${nextTrim.substring(0, 60)}...`);
-                                    lines.splice(cleanupIndex, 1);
-                                    removedCount++;
-                                    endSearch--;
-                                    continue;
-                                }
-                                
-                                // Stop on blank lines
-                                if (nextTrim === '' || nextTrim === 'A') {
-                                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`   Stopping: blank line`);
-                                    break;
-                                }
-                                
-                                // If it doesn't start with 'A', stop
-                                if (!nextTrim.startsWith('A')) {
-                                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`   Stopping: doesn't start with A`);
-                                    break;
-                                }
-                                
-                                // Check if line has a field/constant/record definition
-                                const hasConstant = nextTrim.match(/\d+\s+\d+'/);
-                                const isRecordDef = nextTrim.match(/^.{0,5}A\s+R\s+\w+/);
-                                
-                                if (isRecordDef || hasConstant) {
-                                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`   Stopping: found record def or constant`);
-                                    break;
-                                }
-                                
-                                // Check for coordinates (new field)
-                                const coordinateArea = nextLine.length > 39 ? nextLine.substring(39).trim() : '';
-                                const hasCoordinates = /^\d{1,2}\s\d{1,2}/.test(coordinateArea) || /^\d{1,2}\s\d\D/.test(coordinateArea);
-                                _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`   Coordinates check: "${coordinateArea.substring(0, 10)}", hasCoordinates=${hasCoordinates}`);
-                                if (hasCoordinates) {
-                                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`   Stopping: found new field with coordinates`);
-                                    break;
-                                }
-                                
-                                // Check for content at column 44+ (attributes, unknown keywords)
-                                const contentAfter43 = nextLine.length > 43 ? nextLine.substring(43).trim() : '';
-                                
-                                _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`   contentAfter43: "${contentAfter43}", length: ${contentAfter43.length}`);
-                                
-                                if (contentAfter43.length > 0) {
-                                    // Unknown keyword or attribute - remove it
-                                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`   Removing unknown keyword/attribute line: ${nextTrim.substring(0, 60)}...`);
-                                    lines.splice(cleanupIndex, 1);
-                                    removedCount++;
-                                    endSearch--;
-                                    continue;
-                                }
-                                
-                                // If we get here, it's something we don't recognize, stop
-                                _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`   Stopping: unrecognized line type`);
-                                break;
-                            }
-                            
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Removed constant and ${removedCount - linesToRemove} associated line(s)`);
-                            break;
-                        }
-                    }
-                }
-            }
-            
-            if (constantLineIndex === -1) {
-                _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.error('Constant line not found in DDS');
-            }
-            
-        } else {
-            // For variables: search by field name + row + col
-            const rowStr = field.row.toString();
-            const colStr = field.col.toString();
-            
-            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.debug(`Looking for field "${field.name}" at row=${rowStr} col=${colStr}`);
-            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.debug(`Searching within record boundaries: lines ${startSearch + 1} to ${endSearch}`);
-            
-            for (let i = startSearch; i < endSearch; i++) {
-                const line = lines[i];
-                
-                // Match field name and position (must not be a constant line)
-                // Some field lines may include inline attributes like VALUES('A' 'B') which contain quotes.
-                // We should detect true constants (quote immediately after col) and avoid treating them as fields,
-                // but still match field lines that include quotes later (attributes).
-                _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.debug(`Checking line ${i + 1}: includesName=${line.includes(field.name)}, includesRow=${line.includes(rowStr)}, includesCol=${line.includes(colStr)}, hasQuote=${line.includes("'")}`);
-                const isConstantLine = line.match(/\d+\s+\d+'/); // true constant (quotes immediately after col)
-                // Use includes for row/col to allow non-contiguous formatting (e.g., '2Y 0B 22 32')
-                if (line.includes(field.name) && line.includes(rowStr) && line.includes(colStr) && !isConstantLine) {
-                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds('Found field line at index', i, ':', line);
-                    
-                    // SCAN BACKWARD for indicator-only lines before this field
-                    let indicatorLinesToRemove = [];
-                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds('Scanning backward for indicator-only lines...');
-                    
-                    for (let j = i - 1; j >= startSearch; j--) {
-                        const prevLine = lines[j];
-                        const prevTrim = prevLine.trim();
-                        
-                        // Skip blank lines
-                        if (prevTrim === '' || prevTrim === 'A') {
-                            continue;
-                        }
-                        
-                        // Skip comments
-                        const isComment = (prevLine.length > 6 && prevLine[5] === 'A' && prevLine[6] === '*') || 
-                                         prevTrim.startsWith('A*') || 
-                                         prevTrim.startsWith('*');
-                        if (isComment) {
-                            continue;
-                        }
-                        
-                        // Check if this is an indicator-only line (no field name, just indicators)
-                        // Format: "A  11 42 54" or "AON03 51 43" or "AO 17"
-                        // BUT NOT: "AO 02 43     FLD002" (has field name after indicators)
-                        
-                        // First check if line has a field name (letters after column 15)
-                        const hasFieldName = prevLine.length > 15 && /[A-Z_][A-Z0-9_]+/.test(prevLine.substring(15));
-                        
-                        if (hasFieldName) {
-                            // This line has a field definition, stop scanning
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`  Stopped at line ${j}: has field name`);
-                            break;
-                        }
-                        
-                        // Now check if it's an indicator-only line
-                        const indicatorMatch = prevTrim.match(/^A\s*(O|N\d{2}|AND|\s)*\s*(?:N?\d{2}\s*)*$/);
-                        
-                        if (indicatorMatch) {
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`  Found indicator line at ${j}: "${prevTrim}"`);
-                            indicatorLinesToRemove.push(j);
-                        } else {
-                            // Not an indicator line, stop scanning backward
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`  Stopped at line ${j}: not an indicator line`);
-                            break;
-                        }
-                    }
-                    
-                    // Remove indicator lines (they're already in reverse order from the backward scan)
-                    let fieldLineIndex = i; // Track where the field line is
-                    if (indicatorLinesToRemove.length > 0) {
-                        // DON'T reverse - array is already bottom-to-top (e.g., [337, 336, 335])
-                        for (const idx of indicatorLinesToRemove) {
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`  Removing indicator line at index ${idx}`);
-                            lines.splice(idx, 1);
-                            fieldLineIndex--; // Adjust field line index since we removed lines before it
-                            endSearch--; // Adjust end boundary
-                        }
-                        _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Removed ${indicatorLinesToRemove.length} indicator line(s) before field`);
-                    }
-                    
-                    // Now remove the field line at the adjusted index
-                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Removing field line at adjusted index ${fieldLineIndex}: "${lines[fieldLineIndex]}"`);
-                    lines.splice(fieldLineIndex, 1);
-                    let removedCount = 1 + indicatorLinesToRemove.length;
-                    endSearch--; // Adjust end boundary after removing field
-                    
-                    // Set i to the adjusted position for attribute cleanup
-                    i = fieldLineIndex;
-                    
-                    // IMPROVED: Use single loop with same logic as scanAttributeLinesAfterField
-                    // Keep removing lines at position i (which now has the next line after field)
-                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Starting attribute cleanup at index ${i}, endSearch=${endSearch}, lines.length=${lines.length}`);
-                    while (i < lines.length && i < endSearch) {
-                        const nextLine = lines[i];
-                        const nextTrim = nextLine.trim();
-                        
-                        _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`  Checking line ${i}: "${nextTrim}"`);
-                        
-                        // Check for comments (same logic as parser)
-                        const isComment = (nextLine.length > 6 && nextLine[5] === 'A' && nextLine[6] === '*') || 
-                                         nextTrim.startsWith('A*') || 
-                                         nextTrim.startsWith('*') || 
-                                         nextTrim.startsWith('-');
-                        
-                        if (isComment) {
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`   Removing comment line: ${nextTrim.substring(0, 60)}...`);
-                            lines.splice(i, 1);
-                            removedCount++;
-                            endSearch--;
-                            continue; // Don't increment i, keep checking same position
-                        }
-                        
-                        // Stop on blank lines
-                        if (nextTrim === '' || nextTrim === 'A') {
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`   Stopping: blank line`);
-                            break;
-                        }
-                        
-                        // If it doesn't start with 'A', stop
-                        if (!nextTrim.startsWith('A')) {
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`   Stopping: doesn't start with A`);
-                            break;
-                        }
-                        
-                        // Check if line has a field/constant/record definition
-                        const hasConstant = nextTrim.match(/\d+\s+\d+'/);
-                        const isRecordDef = nextTrim.match(/^.{0,5}A\s+R\s+\w+/);
-                        
-                        // If there's a record definition or constant, stop
-                        if (isRecordDef || hasConstant) {
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`   Stopping: found record def or constant`);
-                            break;
-                        }                        
-                        
-                        // CRITICAL: Check if this line has row/col coordinates in columns 38-43 (indices 37-42)
-                        // If it does, it's a NEW FIELD and we must stop
-                        // Example: "A                                 19 30DATE" has "19 30" starting around index 37
-                        const coordinateArea = nextLine.length > 39 ? nextLine.substring(39).trim() : '';
-                        const hasCoordinates = /^\d{1,2}\s\d{1,2}/.test(coordinateArea) || /^\d{1,2}\s\d\D/.test(coordinateArea);
-                        _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`   Coordinates check (raw substring 37+): "${coordinateArea.substring(0, 10)}", hasCoordinates=${hasCoordinates}`);
-                        if (hasCoordinates) {
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`   Stopping: found new field with coordinates: "${coordinateArea.substring(0, 10)}"`);
-                            break;
-                        }
-                        
-                        // Check for content at column 44+ (attributes, unknown keywords)
-                        const contentAfter43 = nextLine.length > 43 ? nextLine.substring(43).trim() : '';
-                        
-                        _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`   contentAfter43: "${contentAfter43}", length: ${contentAfter43.length}`);
-                        
-                        if (contentAfter43.length > 0) {
-                            // This line has something in the attribute area - remove it
-                            // Could be: COLOR(WHT), DSPATR(RI), OVERLAY, KEEP, etc.
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`   Removing attribute/keyword line: ${nextTrim.substring(0, 60)}...`);
-                            lines.splice(i, 1);
-                            removedCount++;
-                            endSearch--;
-                            continue;
-                        }
-
-                        //Validación para saber si la linea solo tienen indicadores
-                        const indicatorAreaContent = nextLine.substring(6, 18).trim();  
-                        const hasIndicatorPattern = /^O?\s*[N\d\s]+$/.test(indicatorAreaContent);
-                        const hasFieldNameAfter18 = nextLine.length >= 28 && /^[A-Z][A-Z0-9_]{2,}\s+\d+/i.test(nextLine.substring(18).trim());
-                        const isIndicatorOnlyLine = !hasFieldNameAfter18 && hasIndicatorPattern && indicatorAreaContent.length > 0;
-                
-                         // Si la línea solo tiene indicadores se debe validar la siguiente linea hasta encontrar una con un campo o atributo.
-                         // Si es un atributo debe continuar con el proceso de eliminacion ya que es parte de la variable que se esta borrando; 
-                         // Si es un campo  (tiene coordenadas) debe detenerse.
-                        if (isIndicatorOnlyLine) {                         
-                          if (i + 1 < lines.length) { 
-                            const lookaheadLine = lines[i + 1];
-                            const lookaheadCoordinatesArea = lookaheadLine.length > 39 ? lookaheadLine.substring(39).trim() : '';
-                            const lookaheadHasCoordinates = /^\d{1,2}\s\d{1,2}/.test(lookaheadCoordinatesArea) || /^\d{1,2}\s\d\D/.test(lookaheadCoordinatesArea);
-                            if (lookaheadHasCoordinates) {
-                              _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`   Stopping: next line indicates new field with coordinates: "${lookaheadCoordinatesArea.substring(0, 10)}"`);
-                              break;
-                            } else {
-                               _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`   Removing indicator-only line: ${nextTrim.substring(0, 60)}...`);
-                               lines.splice(i, 1);
-                               removedCount++;
-                               endSearch--;    
-                               continue;
-                            }
-                        }                                                      
-                    }
-                        // If we get here, it's something we don't recognize, stop
-                        _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`   Stopping: unrecognized line type`);
-                        break;
-                    }
-                    
-                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Removed field ${field.name} and ${removedCount - 1} associated line(s)`);
-                    break;
-                }
-            }
-        }
-        
-        currentDocument = lines.join('\n');
-        _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.parse('Document updated after removal');
-        updateDocumentInEditor();
-    }
-    
-    // Update a field in DDS (more efficient than remove + add) 
-    // Contantes y Keywords separado. Pendiente hacer merge 
-    function updateFieldInDds(field, oldField = null) {
-        const lines = currentDocument.split('\n');
-        
-        const newDdsLine = generateDdsLine(field);
-        let foundLine = false;
-        
-        // Use old field info for searching if provided
-        const searchField = oldField || field;
-        
-        // Use the field's recordName if available, otherwise fall back to currentRecord
-        const targetRecord = field.recordName || currentRecord;
-        
-        _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.debug('Looking for field to update:', searchField.name, 'type:', searchField.type, 'in record:', targetRecord);
-        _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.debug('New DDS line will be:', newDdsLine);
-        
-        // Find the target record boundaries first
-        let recordStartLine = -1;
-        let recordEndLine = lines.length;
-        
-        if (targetRecord) {
-            for (let i = 0; i < lines.length; i++) {
-                const line = lines[i];
-                // Check if this is the start of our record (exact match, not just includes)
-                // Match: "     A          R SUBFILE" but not "     A          R PANTALLA  SFLCTL(SUBFILE)"
-                const recordMatch = line.match(/^.{0,5}A\s+R\s+(\w+)/);
-                if (recordMatch && recordMatch[1] === targetRecord) {
-                    recordStartLine = i;
-                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.parse('Found record start at line', i + 1);
-                    // Continue to find the end
-                }
-                // Check if we found a different record after finding ours
-                if (recordStartLine >= 0 && i > recordStartLine && line.match(/^.{0,5}A\s+R\s+\w+/)) {
-                    recordEndLine = i;
-                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.parse('Found record end at line', i);
-                    break;
-                }
-            }
-        }
-        
-        _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.debug(`Searching within record boundaries: lines ${recordStartLine + 1} to ${recordEndLine}`);
-        
-        // UNIFIED APPROACH: Use findFieldBlockInDds for ALL field types (variables, constants, keywords)
-        // This eliminates ~150 lines of duplicated detection logic
-        const fieldBlock = findFieldBlockInDds(searchField, recordStartLine, recordEndLine);
-        
-        if (fieldBlock) {
-            const fieldTypeLabel = searchField.type === 'constant' ? 'constant' : 
-                                  (searchField.type === 'keyword' || searchField.isKeyword) ? 'keyword' : 'field';
-            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.parse(`Found ${fieldTypeLabel} at line ${fieldBlock.startLine + 1}, block ends at line ${fieldBlock.endLine + 1}`);
-            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`${fieldTypeLabel} block contains ${fieldBlock.count} line(s)`);
-            
-            // Preserve only comments and UNKNOWN keywords (e.g., OVERLAY, KEEP) after the field
-            const blockLines = lines.slice(fieldBlock.startLine, fieldBlock.endLine + 1);
-            const preservedExtras = [];
-            const multilineKeywordContinuationLinesToSkip = new Set();
-
-            if (searchField && searchField.reffld && Array.isArray(searchField.reffld.rawLines) && searchField.reffld.rawLines.length > 1) {
-                const reffldRawLines = searchField.reffld.rawLines;
-                for (let i = 1; i < reffldRawLines.length; i++) {
-                    const continuationText = i === reffldRawLines.length - 1
-                        ? `${reffldRawLines[i]})`
-                        : reffldRawLines[i];
-                    multilineKeywordContinuationLinesToSkip.add((continuationText || '').trim());
-                }
-            }
-
-            if (searchField && searchField.msgid && Array.isArray(searchField.msgid.rawLines) && searchField.msgid.rawLines.length > 1) {
-                const msgidRawLines = searchField.msgid.rawLines;
-                for (let i = 1; i < msgidRawLines.length; i++) {
-                    const continuationText = i === msgidRawLines.length - 1
-                        ? `${msgidRawLines[i]})`
-                        : msgidRawLines[i];
-                    multilineKeywordContinuationLinesToSkip.add((continuationText || '').trim());
-                }
-            }
-
-            if (searchField && searchField.errmsg && Array.isArray(searchField.errmsg.rawLines) && searchField.errmsg.rawLines.length > 1) {
-                const errmsgRawLines = searchField.errmsg.rawLines;
-                for (let i = 1; i < errmsgRawLines.length; i++) {
-                    const continuationText = i === errmsgRawLines.length - 1
-                        ? `${errmsgRawLines[i]})`
-                        : errmsgRawLines[i];
-                    multilineKeywordContinuationLinesToSkip.add((continuationText || '').trim());
-                }
-            }
-
-            // Track whether we are inside a multi-line continuation block for a known
-            // regenerated keyword (VALUES, ERRMSG, MSGID, REFFLD). This is a robust fallback
-            // for when the exact-text skip list (multilineKeywordContinuationLinesToSkip) fails
-            // to match, which previously caused stray continuation text to be misidentified as
-            // an unknown-keyword line and incorrectly preserved, resulting in duplicated lines.
-            let insideKnownMultilineContinuation = false;
-            const MULTILINE_KEYWORD_NAMES = new Set(['VALUES', 'ERRMSG', 'MSGID', 'REFFLD']);
-            // Keep indicator-only lines pending until we know whether they belong to
-            // a preserved (non-regenerated) keyword line that follows.
-            let pendingIndicatorLines = [];
-
-            blockLines.forEach((line, idx) => {
-                // SKIP INDEX 0: that's the original field declaration that will be regenerated
-                if (idx === 0) {
-                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Skipping blockLines[0] (original field declaration at line ${fieldBlock.startLine + 1})`);
-                    return;
-                }
-
-                const globalIndex = fieldBlock.startLine + idx;
-                const trimmed = line.trim();
-                const contentAfter43 = line.length > 43 ? line.substring(43).trim() : '';
-                const contentAfter18 = line.length > 18 ? line.substring(18).trim() : '';
-
-                if (contentAfter43 && multilineKeywordContinuationLinesToSkip.has(contentAfter43)) {
-                    pendingIndicatorLines = [];
-                    insideKnownMultilineContinuation = /[+-]\s*$/.test(contentAfter43);
-                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Skipping multiline regenerated continuation line ${globalIndex + 1}: "${contentAfter43}"`);
-                    return;
-                }
-
-                // For constants: do NOT preserve continuation lines
-                if (searchField.type === 'constant') {
-                    const isContinuationLine = trimmed.startsWith('A') && trimmed.includes("'") && !trimmed.match(/\d+\s+\d+'/);
-                    if (isContinuationLine) {
-                        _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Skipping constant continuation line ${globalIndex + 1}`);
-                        return;
-                    }
-                }
-
-                // Always keep comments
-                const isComment = trimmed.startsWith('A*') || trimmed.startsWith('*');
-                if (isComment) {
-                    if (pendingIndicatorLines.length > 0) {
-                        preservedExtras.push(...pendingIndicatorLines);
-                        pendingIndicatorLines = [];
-                    }
-                    preservedExtras.push(line);
-                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Preserving comment line ${globalIndex + 1}`);
-                    return;
-                }
-
-                // Indicator-only lines can belong to the following keyword line.
-                // Buffer them first and decide preservation when we inspect next lines.
-                const indicatorAreaContent = line.length > 6 ? line.substring(6, 18).trim() : '';
-                const hasIndicatorPattern = /^O?\s*[N\d\s]+$/.test(indicatorAreaContent);
-                const hasFieldNameAfter18 = /^[A-Z][A-Z0-9_]{0,9}\s+\d+/i.test(contentAfter18);
-                const isIndicatorOnlyLine =
-                    line.length > 6 &&
-                    line[5] === 'A' &&
-                    hasIndicatorPattern &&
-                    indicatorAreaContent.length > 0 &&
-                    !hasFieldNameAfter18 &&
-                    contentAfter18 === '';
-
-                if (isIndicatorOnlyLine) {
-                    pendingIndicatorLines.push(line);
-                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Buffering indicator-only line ${globalIndex + 1}`);
-                    return;
-                }
-
-                // Detect known multi-line keyword openings (VALUES, ERRMSG, MSGID, REFFLD) and
-                // track continuation state generically.
-                // A continuation line is one whose DDS line ends with - or + before the newline.
-                const multilineOpenMatch = contentAfter43.match(/^([A-Z0-9_]+)\s*\(/i);
-                if (multilineOpenMatch && MULTILINE_KEYWORD_NAMES.has(multilineOpenMatch[1].toUpperCase())) {
-                    pendingIndicatorLines = [];
-                    insideKnownMultilineContinuation = /[+-]\s*$/.test(contentAfter43);
-                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Skipping known multiline keyword line ${globalIndex + 1} (${multilineOpenMatch[1].toUpperCase()}), continuation=${insideKnownMultilineContinuation}`);
-                    return; // regenerated by the corresponding generateField*Lines function
-                }
-
-                // Skip continuation lines that belong to a multi-line keyword block
-                if (insideKnownMultilineContinuation) {
-                    // A pure continuation line does not open a new keyword of its own.
-                    const looksLikeNewKeyword = /^[A-Z0-9_]+\s*\(/i.test(contentAfter43);
-                    if (!looksLikeNewKeyword) {
-                        pendingIndicatorLines = [];
-                        // If this line does NOT end with a continuation char, the block is closed
-                        insideKnownMultilineContinuation = /[+-]\s*$/.test(contentAfter43);
-                        _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Skipping multiline continuation line ${globalIndex + 1}, continuation=${insideKnownMultilineContinuation}`);
-                        return;
-                    }
-                    // If it looks like a new keyword, stop tracking
-                    insideKnownMultilineContinuation = false;
-                }
-
-                // Unknown keywords: keep them. Known attributes (COLOR, DSPATR, EDTCDE, etc.) are regenerated
-                if (contentAfter43.length > 0) {
-                    const keywordMatch = contentAfter43.match(/^([A-Z0-9_]+)\b/i);
-                    const keywordName = keywordMatch ? keywordMatch[1].toUpperCase() : '';
-                    const isKnown = _modules_core_ddsConstants_js__WEBPACK_IMPORTED_MODULE_7__.REGENERATED_KEYWORDS_SET.has(keywordName);
-                    if (!isKnown) {
-                        if (pendingIndicatorLines.length > 0) {
-                            preservedExtras.push(...pendingIndicatorLines);
-                            pendingIndicatorLines = [];
-                        }
-                        preservedExtras.push(line);
-                        _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Preserving unknown keyword line ${globalIndex + 1}: "${contentAfter43}"`);
-                    } else {
-                        pendingIndicatorLines = [];
-                    }
-                    return;
-                }
-
-                // Fallback safety: preserve non-empty trailing lines that are not regenerated
-                // attributes to avoid dropping field-associated content due format variations.
-                if (trimmed.startsWith('A') && contentAfter18.length > 0) {
-                    if (pendingIndicatorLines.length > 0) {
-                        preservedExtras.push(...pendingIndicatorLines);
-                        pendingIndicatorLines = [];
-                    }
-                    preservedExtras.push(line);
-                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Preserving trailing associated line ${globalIndex + 1}: "${trimmed}"`);
-                    return;
-                }
-
-                // If line is empty/unrecognized within the block, do not carry pending indicators.
-                pendingIndicatorLines = [];
-            });
-
-            // Preserve dangling indicator-only lines if they reached end of block without
-            // a regenerated keyword to consume them.
-            if (pendingIndicatorLines.length > 0) {
-                preservedExtras.push(...pendingIndicatorLines);
-            }
-
-            // New block: regenerated field lines + preserved extras
-            const linesToInsert = newDdsLine.split('\n').filter(l => l.length > 0);
-            const finalBlock = [...linesToInsert, ...preservedExtras];
-            lines.splice(fieldBlock.startLine, fieldBlock.count, ...finalBlock);
-            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Updated ${fieldTypeLabel}: replaced ${fieldBlock.count} lines with ${finalBlock.length} lines (${preservedExtras.length} preserved extras)`);
-            
-            foundLine = true;
-        }
-        
-        if (!foundLine) {
-            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.error('Could not find field/constant to update:', field.name);
-            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.debug('Available lines in document:');
-            lines.forEach((line, i) => {
-                if (line.trim() && !line.trim().startsWith('A*')) {
-                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.debug(`  ${i + 1}: ${line}`);
-                }
-            });
+        const { element } = findSourceElement(lines, field);
+        if (!element) {
+            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.error('Could not find field/constant to remove:', field.name);
             return;
         }
 
-        captureDesignerHistorySnapshot('update-field');
-        
+        captureDesignerHistorySnapshot('remove-field');
+        lines.splice(element.start, element.end - element.start + 1);
         currentDocument = lines.join('\n');
+        _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Removed ${field.name}: lines ${element.start + 1} to ${element.end + 1}`);
+        updateDocumentInEditor();
+    }
+    
+    // Update a field in DDS (more efficient than remove + add).
+    // Only what changed is written; the rest of the field's lines stays exactly as it is.
+    function updateFieldInDds(field, oldField = null) {
+        const lines = currentDocument.split('\n');
+        const searchField = oldField || field;
+        const { element } = findSourceElement(lines, searchField);
+        if (!element) {
+            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.error('Could not find field/constant to update:', searchField.name);
+            return;
+        }
+
+        const position = element.position;
+        const hasNewPosition = position && (oldField
+            ? field.row !== oldField.row || field.col !== oldField.col
+            : !position.isRelative && (field.row !== position.row || field.col !== position.col));
+        // Lines that are not in the fixed columns, for example written by versions up to 2.9.0
+        const isMisaligned = element.kind === 'field' && ((position && !position.isAligned)
+            || (field.dataType === 'reference' && lines[element.main.index][28] !== 'R'));
+        const change = {
+            lines,
+            element,
+            position: hasNewPosition ? { row: field.row, col: field.col } : null,
+            rewriteDefinition: isMisaligned
+        };
+
+        // Moving changes the position only.
+        const isMoveOnly = !isMisaligned && oldField && Object.keys({ ...oldField, ...field })
+            .every(key => key === 'row' || key === 'col' || oldField[key] === field[key]);
+        if (!isMoveOnly) {
+            const sourceField = parseSourceElement(lines, element, searchField);
+            if (!sourceField) {
+                _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.error('Could not read field/constant to update:', searchField.name);
+                return;
+            }
+            const pendingIndicators = indicatorConfigurations;
+            indicatorConfigurations = new Map();
+            try {
+                change.before = generateSourceElement({ ...sourceField, row: field.row, col: field.col });
+            } finally {
+                indicatorConfigurations = pendingIndicators;
+            }
+            change.after = generateSourceElement(field);
+        }
+
+        captureDesignerHistorySnapshot('update-field');
+        const newLines = (0,_modules_utils_ddsSource_js__WEBPACK_IMPORTED_MODULE_71__.changeElement)(change);
+        lines.splice(element.start, element.end - element.start + 1, ...newLines);
+        currentDocument = lines.join('\n');
+        _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.dds(`Updated ${field.name}: lines ${element.start + 1} to ${element.end + 1}, now ${newLines.length} line(s)`);
         updateDocumentInEditor();
     }
     
     // Helper function to update document in editor
     function updateDocumentInEditor() {
-        return (0,_modules_ui_updateDocumentInEditor_js__WEBPACK_IMPORTED_MODULE_72__.updateDocumentInEditor)({
+        return (0,_modules_ui_updateDocumentInEditor_js__WEBPACK_IMPORTED_MODULE_73__.updateDocumentInEditor)({
             currentRecord,
             currentDocument,
             Logger: _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger,
@@ -3360,7 +2272,7 @@ __webpack_require__.r(__webpack_exports__);
     
     // Helper: Generate a DDS line with optional indicators
     function generateDdsLineWithIndicators(keyword, indicatorsOrGroups) {
-        return (0,_modules_ui_generateDdsLineWithIndicators_js__WEBPACK_IMPORTED_MODULE_88__.generateDdsLineWithIndicatorsUI)({
+        return (0,_modules_ui_generateDdsLineWithIndicators_js__WEBPACK_IMPORTED_MODULE_91__.generateDdsLineWithIndicatorsUI)({
             keyword,
             indicatorsOrGroups,
             IndicatorUtils: _modules_utils_indicatorUtils_js__WEBPACK_IMPORTED_MODULE_2__.IndicatorUtils
@@ -3370,7 +2282,7 @@ __webpack_require__.r(__webpack_exports__);
     // Helper: Apply indicator changes from indicatorConfigurations Map back to field object
     // This ensures that any edits made through the IBM i modal are reflected in DDS generation
     function applyIndicatorChangesToField(field) {
-        return (0,_modules_ui_applyIndicatorChangesToField_js__WEBPACK_IMPORTED_MODULE_89__.applyIndicatorChangesToFieldUI)({
+        return (0,_modules_ui_applyIndicatorChangesToField_js__WEBPACK_IMPORTED_MODULE_92__.applyIndicatorChangesToFieldUI)({
             field,
             indicatorConfigurations,
             Logger: _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger
@@ -3379,7 +2291,7 @@ __webpack_require__.r(__webpack_exports__);
     
     // Helper: Generate DSPATR lines for a field
     function generateFieldDspatrLines(field) {
-        return (0,_modules_ui_generateFieldDspatrLines_js__WEBPACK_IMPORTED_MODULE_75__.generateFieldDspatrLinesUI)({
+        return (0,_modules_ui_generateFieldDspatrLines_js__WEBPACK_IMPORTED_MODULE_76__.generateFieldDspatrLinesUI)({
             field,
             DSPATR_ATTRIBUTE_MAP,
             applyIndicatorChangesToField,
@@ -3390,7 +2302,7 @@ __webpack_require__.r(__webpack_exports__);
     
     // Helper: Generate COLOR lines for a field
     function generateFieldColorLines(field) {
-        return (0,_modules_ui_generateFieldColorLines_js__WEBPACK_IMPORTED_MODULE_76__.generateFieldColorLinesUI)({
+        return (0,_modules_ui_generateFieldColorLines_js__WEBPACK_IMPORTED_MODULE_77__.generateFieldColorLinesUI)({
             field,
             applyIndicatorChangesToField,
             generateDdsLineWithIndicators,
@@ -3400,7 +2312,7 @@ __webpack_require__.r(__webpack_exports__);
 
     // Helper: Generate CHECK keyword lines for a field
     function generateFieldCheckLines(field) {
-        return (0,_modules_ui_generateFieldCheckLines_js__WEBPACK_IMPORTED_MODULE_77__.generateFieldCheckLinesUI)({
+        return (0,_modules_ui_generateFieldCheckLines_js__WEBPACK_IMPORTED_MODULE_78__.generateFieldCheckLinesUI)({
             field,
             CHECK_CHAR_CODES: _modules_core_ddsConstants_js__WEBPACK_IMPORTED_MODULE_7__.CHECK_CHAR_CODES,
             CHECK_NUMERIC_CODES: _modules_core_ddsConstants_js__WEBPACK_IMPORTED_MODULE_7__.CHECK_NUMERIC_CODES,
@@ -3411,7 +2323,7 @@ __webpack_require__.r(__webpack_exports__);
 
     // Helper: Generate DFTVAL keyword lines for a field
     function generateFieldDftvalLines(field) {
-        return (0,_modules_ui_generateFieldDftvalLines_js__WEBPACK_IMPORTED_MODULE_82__.generateFieldDftvalLinesUI)({
+        return (0,_modules_ui_generateFieldDftvalLines_js__WEBPACK_IMPORTED_MODULE_83__.generateFieldDftvalLinesUI)({
             field,
             generateDdsLineWithIndicators,
             Logger: _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger
@@ -3421,33 +2333,33 @@ __webpack_require__.r(__webpack_exports__);
     // Helper: Generate DFT keyword lines for a field
     // Helper: Generate VALUES keyword lines for a field
     function generateFieldValuesLines(field) {
-        return (0,_modules_ui_generateFieldValuesLines_js__WEBPACK_IMPORTED_MODULE_80__.generateFieldValuesLinesUI)({
+        return (0,_modules_ui_generateFieldValuesLines_js__WEBPACK_IMPORTED_MODULE_81__.generateFieldValuesLinesUI)({
             field
         });
     }
 
     // Helper: Generate DFT keyword lines for a field
     function generateFieldDftLines(field) {
-        return (0,_modules_ui_generateFieldDftLines_js__WEBPACK_IMPORTED_MODULE_81__.generateFieldDftLinesUI)({
+        return (0,_modules_ui_generateFieldDftLines_js__WEBPACK_IMPORTED_MODULE_82__.generateFieldDftLinesUI)({
             field
         });
     }
 
     // Helper: Generate CNTFLD keyword lines for a field
     function generateFieldCntfldLines(field) {
-        return (0,_modules_ui_generateFieldCntfldLines_js__WEBPACK_IMPORTED_MODULE_83__.generateFieldCntfldLinesUI)({
+        return (0,_modules_ui_generateFieldCntfldLines_js__WEBPACK_IMPORTED_MODULE_84__.generateFieldCntfldLinesUI)({
             field
         });
     }
 
     function generateFieldMsgidLines(field) {
-        return (0,_modules_ui_generateFieldMsgidLines_js__WEBPACK_IMPORTED_MODULE_85__.generateFieldMsgidLinesUI)({
+        return (0,_modules_ui_generateFieldMsgidLines_js__WEBPACK_IMPORTED_MODULE_86__.generateFieldMsgidLinesUI)({
             field
         });
     }
 
     function generateFieldErrmsgLines(field) {
-        return (0,_modules_ui_generateFieldErrmsgLines_js__WEBPACK_IMPORTED_MODULE_84__.generateFieldErrmsgLinesUI)({
+        return (0,_modules_ui_generateFieldErrmsgLines_js__WEBPACK_IMPORTED_MODULE_85__.generateFieldErrmsgLinesUI)({
             field,
             generateDdsLineWithIndicators
         });
@@ -3455,35 +2367,35 @@ __webpack_require__.r(__webpack_exports__);
 
     // Helper: Generate REFFLD keyword lines for a field
     function generateFieldReffldLines(field) {
-        return (0,_modules_ui_generateFieldReffldLines_js__WEBPACK_IMPORTED_MODULE_86__.generateFieldReffldLinesUI)({
+        return (0,_modules_ui_generateFieldReffldLines_js__WEBPACK_IMPORTED_MODULE_87__.generateFieldReffldLinesUI)({
             field
         });
     }
 
     // Helper: Generate TEXT keyword lines for a field
     function generateFieldTextLines(field) {
-        return (0,_modules_ui_generateFieldTextLines_js__WEBPACK_IMPORTED_MODULE_87__.generateFieldTextLinesUI)({
+        return (0,_modules_ui_generateFieldTextLines_js__WEBPACK_IMPORTED_MODULE_90__.generateFieldTextLinesUI)({
             field
         });
     }
 
     // Helper: Generate EDTCDE keyword lines for a field
     function generateFieldEdtcdeLines(field) {
-        return (0,_modules_ui_generateFieldEdtcdeLines_js__WEBPACK_IMPORTED_MODULE_78__.generateFieldEdtcdeLinesUI)({
+        return (0,_modules_ui_generateFieldEdtcdeLines_js__WEBPACK_IMPORTED_MODULE_79__.generateFieldEdtcdeLinesUI)({
             field
         });
     }
 
     // Helper: Generate EDTWRD/EDTMSK keyword lines for a field
     function generateFieldEditKeywordsLines(field) {
-        return (0,_modules_ui_generateFieldEditKeywordsLines_js__WEBPACK_IMPORTED_MODULE_79__.generateFieldEditKeywordsLinesUI)({
+        return (0,_modules_ui_generateFieldEditKeywordsLines_js__WEBPACK_IMPORTED_MODULE_80__.generateFieldEditKeywordsLinesUI)({
             field
         });
     }
     
     // Helper: Generate constant field lines with continuation support AND indicators
     function generateConstantFieldLines(field) {
-        return (0,_modules_ui_generateConstantFieldLines_js__WEBPACK_IMPORTED_MODULE_74__.generateConstantFieldLinesUI)({
+        return (0,_modules_ui_generateConstantFieldLines_js__WEBPACK_IMPORTED_MODULE_75__.generateConstantFieldLinesUI)({
             field,
             IndicatorUtils: _modules_utils_indicatorUtils_js__WEBPACK_IMPORTED_MODULE_2__.IndicatorUtils
         });
@@ -3491,7 +2403,7 @@ __webpack_require__.r(__webpack_exports__);
     
     // Helper: Build type and usage specification for variable fields
     function buildVariableTypeAndUsage(field) {
-        return (0,_modules_ui_buildVariableTypeAndUsage_js__WEBPACK_IMPORTED_MODULE_73__.buildVariableTypeAndUsageUI)({
+        return (0,_modules_ui_buildVariableTypeAndUsage_js__WEBPACK_IMPORTED_MODULE_74__.buildVariableTypeAndUsageUI)({
             field
         });
     }
@@ -3647,13 +2559,13 @@ __webpack_require__.r(__webpack_exports__);
                 lines.push(...fieldIndicatorLines);
             }
             
-            // Build keyword line with indicators (34 spaces = 12 for indicators + 22 for spacing)
-            // Format: "     A  03                            19 11DATE"
-            const spacingAfterIndicators = ' '.repeat(22); // 22 spaces to reach column 39
+            // Build keyword line with indicators: 12 columns for them, then blanks up to the position
+            // Format: "     A  03                                19 11DATE"
+            const spacingAfterIndicators = ' '.repeat(20);
             const keywordToken = field.name === 'DATE' && field.keywordArgs
                 ? `DATE(${field.keywordArgs})`
                 : field.name;
-            const keywordLine = `     A${indicatorPrefix}${spacingAfterIndicators}${rowStr}${rowColSeparator}${colStr}${keywordToken}`;
+            const keywordLine = `     A${indicatorPrefix}${spacingAfterIndicators}${(0,_modules_utils_ddsSource_js__WEBPACK_IMPORTED_MODULE_71__.formatPosition)(field.row, field.col)}${keywordToken}`;
             lines.push(keywordLine);
             
             // Special handling for DATE keyword - add EDTCDE(Y)
@@ -3871,7 +2783,9 @@ __webpack_require__.r(__webpack_exports__);
         const textLines = generateFieldTextLines(field);
         
         // Build main line with indicators
-        const mainLine = `     A${indicatorPrefix}${fieldNamePadded} ${typePartPadded} ${rowStr}${rowColSeparator}${colStr}${attributes}`;
+        // Position 29 is R for a field that is defined by reference.
+        const referenceFlag = field.dataType === 'reference' ? 'R' : ' ';
+        const mainLine = `     A${indicatorPrefix}${fieldNamePadded}${referenceFlag}${typePartPadded} ${rowStr}${rowColSeparator}${colStr}${attributes}`;
         
         // Combine: field indicator lines BEFORE main + main + keyword lines.
         // Preserve original keyword order when available from parser.
@@ -3962,7 +2876,7 @@ __webpack_require__.r(__webpack_exports__);
             const trimmedLine = line.trim();
             
             // Stop parsing file-level keywords once we hit a record definition
-            if (trimmedLine.match(/^.{0,5}A\s+R\s+\w+/)) {
+            if (trimmedLine.match(/^.{0,5}A\s+R\s+[\w@#$]+/)) {
                 _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.parse('Reached first record definition, stopping file metadata parsing');
                 break;
             }
@@ -3981,6 +2895,122 @@ __webpack_require__.r(__webpack_exports__);
         }
         
         return fileMetadata;
+    }
+
+    // Reads the field, constant or keyword (DATE, TIME, ...) that starts at a line, with its
+    // conditions and the keywords on the lines after it.
+    function parseDesignerField(lines, index, recordName, parseContext) {
+        const line = lines[index];
+        // Check if this is a multi-line constant (ends with '-' or '+' before end, allowing trailing spaces)
+        let fullLine = line;
+        let continuationLines = 0;
+        if (line.includes("'") && line.match(/'[^']*[-+]\s*$/)) {
+            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.parse(`Multi-line constant detected at line ${index + 1}`);
+            
+            // Use shared function to process continuation lines
+            const result = processMultiLineContinuation({
+                initialLine: line,
+                getNextLine: (idx) => idx < lines.length ? lines[idx] : null,
+                startIndex: index + 1,
+                context: 'DESIGNER'
+            });
+            
+            fullLine = result.fullLine;
+            continuationLines = result.linesConsumed;
+        }
+        
+        const field = parseFieldLineForDesigner(fullLine, parseContext);
+        if (!field) {
+            return null;
+        }
+        field.recordName = recordName; // Track which record this field belongs to
+        field.sourceLine = index;
+        
+        // Initialize indicator storage structures
+        field.attributeIndicators = {};
+        field.colorIndicators = {};
+        field.checkIndicators = {};
+        
+        // For all field types (variables, keywords, constants), scan backward to get field-level indicators from previous lines
+        const groups = [];
+        let hasOrLogic = false;
+        
+        // Scan backward for indicators in previous lines (if index > 0)
+        if (index > 0) {
+            let contextLabel = 'VARIABLE-BACKWARD';
+            if (field.type === 'keyword' || field.isKeyword) {
+                contextLabel = 'KEYWORD-BACKWARD';
+            } else if (field.type === 'constant') {
+                contextLabel = 'CONSTANT-BACKWARD';
+            }
+            const backwardScan = scanIndicatorsBackward(lines, 0, index, contextLabel);
+            
+            // scanIndicatorsBackward returns groups already properly merged:
+            // - Consecutive 'A' lines = one AND group
+            // - 'AO' line + following 'A' lines = one OR group
+            // Multiple groups = OR logic between groups
+            backwardScan.scannedLines.forEach(scannedLine => {
+                if (scannedLine.indicators && scannedLine.indicators.length > 0) {
+                    groups.push({ indicators: scannedLine.indicators });
+                    if (scannedLine.isOr) {
+                        hasOrLogic = true;
+                    }
+                }
+            });
+        }
+        
+        // Check for inline indicators (found during parsing in the same line as field)
+        // All field types (variables, keywords, constants) can have inline indicators
+        if (field._inlineIndicators && field._inlineIndicators.length > 0) {
+                const inlineIsOr = field._inlineIsOr || false;
+                
+                if (inlineIsOr) {
+                    // Inline indicators are from a line with 'AO' prefix - create new OR group
+                    groups.push({ indicators: field._inlineIndicators });
+                    hasOrLogic = true;
+                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.parse(`${field.type} ${field.name}: Inline indicators are OR (from AO line), created separate group`);
+                } else {
+                    // Inline indicators from 'A' line - join the last group or create new one
+                    if (groups.length > 0) {
+                        groups[groups.length - 1].indicators.push(...field._inlineIndicators);
+                    } else {
+                        groups.push({ indicators: field._inlineIndicators });
+                    }
+                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.parse(`${field.type} ${field.name}: Inline indicators are AND, merged with last group`);
+                }
+                
+            // Remove temporary storage
+            delete field._inlineIndicators;
+            delete field._inlineIsOr;
+        }
+        
+        // Set field-level indicators with groups structure
+        if (groups.length > 0) {
+            // Multiple groups = OR logic, single group = AND logic
+            field.indicators = {
+                groups: groups,
+                isOr: hasOrLogic || groups.length > 1
+            };
+            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.parse(`${field.type} ${field.name}: Found ${groups.length} field indicator group(s), isOr=${hasOrLogic || groups.length > 1}`);
+        }
+        
+        scanAttributeLinesAfterField({
+            lines,
+            startIndex: index,
+            field,
+            contextLabel: 'DESIGNER',
+            continuationLines,
+            includeChecks: true,
+            includeDftval: true,
+            attributeRegex: _modules_core_ddsConstants_js__WEBPACK_IMPORTED_MODULE_7__.attributeContentRegex
+        });
+
+        if (field.dataType === 'reference') {
+            // A position like +5 after it depends on its length, which is known now that REFFLD is read.
+            const { length } = fieldReferences.getDisplayField(field);
+            updatePreviousPositionContext(parseContext, field.row, field.col, length);
+        }
+        return field;
     }
 
     // lee/parsea el DDS (texto -> objetos field) para renderizar en Designer/Preview.
@@ -4017,8 +3047,8 @@ __webpack_require__.r(__webpack_exports__);
             }
             
 			// Check for record definition start
-			if (trimmedLine.match(/^.{0,5}A\s+R\s+\w+/)) {
-				const match = trimmedLine.match(/^.{0,5}A\s+R\s+(\w+)/);
+			if (trimmedLine.match(/^.{0,5}A\s+R\s+[\w@#$]+/)) {
+				const match = trimmedLine.match(/^.{0,5}A\s+R\s+([\w@#$]+)/);
 				if (match) {
 					currentRecordName = match[1];
 					// Don't auto-change currentRecord during normal parsing
@@ -4066,9 +3096,9 @@ __webpack_require__.r(__webpack_exports__);
                 // The type spec can be: "10A", "10", "10Y 0", or with spaces "64   O"
                 // Anchor to ^ and test against content from column 18 onwards to avoid matching
                 // keyword args (e.g. XXX 0001 inside MSGID(...)) as a field name pattern.
-                const hasFieldNameInLine = /^[A-Z_][A-Z0-9_@#$]{0,9}\s+(?:\d+[A-Z]?|L|T|Z|R)\b/i.test(line.substring(18).trim());
+                const hasFieldNameInLine = (0,_modules_utils_ddsLine_js__WEBPACK_IMPORTED_MODULE_88__.isFieldDefinitionLine)(line) || /^[A-Z_][A-Z0-9_@#$]{0,9}\s+(?:\d+[A-Z]?|L|T|Z|R)\b/i.test(line.substring(18).trim());
                 const hasAttributeKeyword = _modules_core_ddsConstants_js__WEBPACK_IMPORTED_MODULE_7__.attributeContentRegex.test(trimmedLine);
-                const isAttributeOnlyLine = !hasFieldNameInLine && hasAttributeKeyword;
+                const isAttributeOnlyLine = !hasFieldNameInLine && hasAttributeKeyword && !(0,_modules_utils_ddsSource_js__WEBPACK_IMPORTED_MODULE_71__.startsDdsElement)(line);
                 const hasHiddenUsage = /\b(?:\d+[A-Z]?|L|T|Z|R)\s+(?:\d+H|H)(?:\s|$)/i.test(trimmedLine);
                 
                 const hasCompactFixedCoordinates = line.length > 44 && /^[ 0-9]{2}[ 0-9]{3}/.test(line.substring(39, 44));
@@ -4081,106 +3111,8 @@ __webpack_require__.r(__webpack_exports__);
                 if (isFieldLine && inTargetRecord) {
                     _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.parse(`Line ${index + 1} (${currentRecordName}): ${line}`);
                     
-                    // Check if this is a multi-line constant (ends with '-' or '+' before end, allowing trailing spaces)
-                    let fullLine = line;
-                    if (line.includes("'") && line.match(/'[^']*[-+]\s*$/)) {
-                        _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.parse(`Multi-line constant detected at line ${index + 1}`);
-                        
-                        // Use shared function to process continuation lines
-                        const result = processMultiLineContinuation({
-                            initialLine: line,
-                            getNextLine: (idx) => idx < lines.length ? lines[idx] : null,
-                            startIndex: index + 1,
-                            context: 'DESIGNER'
-                        });
-                        
-                        fullLine = result.fullLine;
-                        // Note: linesConsumed is not used here as Designer doesn't need skipNextLines
-                    }
-                    
-                    const field = parseFieldLineForDesigner(fullLine, parsePositionContext);
+                    const field = parseDesignerField(lines, index, currentRecordName, parsePositionContext);
                     if (field) {
-                        field.recordName = currentRecordName; // Track which record this field belongs to
-                        
-                        // Initialize indicator storage structures
-                        field.attributeIndicators = {};
-                        field.colorIndicators = {};
-                        field.checkIndicators = {};
-                        
-                        // For all field types (variables, keywords, constants), scan backward to get field-level indicators from previous lines
-                        const groups = [];
-                        let hasOrLogic = false;
-                        
-                        // Scan backward for indicators in previous lines (if index > 0)
-                        if (index > 0) {
-                            let contextLabel = 'VARIABLE-BACKWARD';
-                            if (field.type === 'keyword' || field.isKeyword) {
-                                contextLabel = 'KEYWORD-BACKWARD';
-                            } else if (field.type === 'constant') {
-                                contextLabel = 'CONSTANT-BACKWARD';
-                            }
-                            const backwardScan = scanIndicatorsBackward(lines, 0, index, contextLabel);
-                            
-                            // scanIndicatorsBackward returns groups already properly merged:
-                            // - Consecutive 'A' lines = one AND group
-                            // - 'AO' line + following 'A' lines = one OR group
-                            // Multiple groups = OR logic between groups
-                            backwardScan.scannedLines.forEach(scannedLine => {
-                                if (scannedLine.indicators && scannedLine.indicators.length > 0) {
-                                    groups.push({ indicators: scannedLine.indicators });
-                                    if (scannedLine.isOr) {
-                                        hasOrLogic = true;
-                                    }
-                                }
-                            });
-                        }
-                        
-                        // Check for inline indicators (found during parsing in the same line as field)
-                        // All field types (variables, keywords, constants) can have inline indicators
-                        if (field._inlineIndicators && field._inlineIndicators.length > 0) {
-                                const inlineIsOr = field._inlineIsOr || false;
-                                
-                                if (inlineIsOr) {
-                                    // Inline indicators are from a line with 'AO' prefix - create new OR group
-                                    groups.push({ indicators: field._inlineIndicators });
-                                    hasOrLogic = true;
-                                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.parse(`${field.type} ${field.name}: Inline indicators are OR (from AO line), created separate group`);
-                                } else {
-                                    // Inline indicators from 'A' line - join the last group or create new one
-                                    if (groups.length > 0) {
-                                        groups[groups.length - 1].indicators.push(...field._inlineIndicators);
-                                    } else {
-                                        groups.push({ indicators: field._inlineIndicators });
-                                    }
-                                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.parse(`${field.type} ${field.name}: Inline indicators are AND, merged with last group`);
-                                }
-                                
-                            // Remove temporary storage
-                            delete field._inlineIndicators;
-                            delete field._inlineIsOr;
-                        }
-                        
-                        // Set field-level indicators with groups structure
-                        if (groups.length > 0) {
-                            // Multiple groups = OR logic, single group = AND logic
-                            field.indicators = {
-                                groups: groups,
-                                isOr: hasOrLogic || groups.length > 1
-                            };
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.parse(`${field.type} ${field.name}: Found ${groups.length} field indicator group(s), isOr=${hasOrLogic || groups.length > 1}`);
-                        }
-                        
-                        scanAttributeLinesAfterField({
-                            lines,
-                            startIndex: index,
-                            field,
-                            contextLabel: 'DESIGNER',
-                            includeChecks: true,
-                            includeDftval: true,
-                            preserveOriginalSpacing: true,
-                            attributeRegex: _modules_core_ddsConstants_js__WEBPACK_IMPORTED_MODULE_7__.attributeContentRegex
-                        });
-                        
                         _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.parse(`Parsed field: ${field.name} (${field.type}) at ${field.row},${field.col} for record ${currentRecordName}`);
                         _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.debug(`Final colorIndicators for ${field.name}:`, field.colorIndicators);
                         _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.debug(`Final attributeIndicators for ${field.name}:`, field.attributeIndicators);
@@ -4213,8 +3145,8 @@ __webpack_require__.r(__webpack_exports__);
                 }
                 
                 // Check for record definition start
-                if (trimmedLine.match(/^.{0,5}A\s+R\s+\w+/)) {
-                    const match = trimmedLine.match(/^.{0,5}A\s+R\s+(\w+)/);
+                if (trimmedLine.match(/^.{0,5}A\s+R\s+[\w@#$]+/)) {
+                    const match = trimmedLine.match(/^.{0,5}A\s+R\s+([\w@#$]+)/);
                     if (match) {
                         companionRecordName = match[1];
                         inCompanionRecord = (subfileRel.companionRecord === companionRecordName);
@@ -4242,38 +3174,21 @@ __webpack_require__.r(__webpack_exports__);
                         trimmedLine.includes('SFLCTL')
                     );
                     
-                    const hasFieldNameInLine = /^[A-Z_][A-Z0-9_@#$]{0,9}\s+(?:\d+[A-Z]?|L|T|Z|R)\b/i.test(line.substring(18).trim());
+                    const hasFieldNameInLine = (0,_modules_utils_ddsLine_js__WEBPACK_IMPORTED_MODULE_88__.isFieldDefinitionLine)(line) || /^[A-Z_][A-Z0-9_@#$]{0,9}\s+(?:\d+[A-Z]?|L|T|Z|R)\b/i.test(line.substring(18).trim());
                     const hasAttributeKeyword = _modules_core_ddsConstants_js__WEBPACK_IMPORTED_MODULE_7__.attributeContentRegex.test(trimmedLine);
-                    const isAttributeOnlyLine = !hasFieldNameInLine && hasAttributeKeyword;
+                    const isAttributeOnlyLine = !hasFieldNameInLine && hasAttributeKeyword && !(0,_modules_utils_ddsSource_js__WEBPACK_IMPORTED_MODULE_71__.startsDdsElement)(line);
                     const hasHiddenUsage = /\b(?:\d+[A-Z]?|L|T|Z|R)\s+(?:\d+H|H)(?:\s|$)/i.test(trimmedLine);
                     
                     const hasCompactFixedCoordinates = line.length > 44 && /^[ 0-9]{2}[ 0-9]{3}/.test(line.substring(39, 44));
-                    const isFieldLine = trimmedLine.startsWith('A ') &&
+                    const isFieldLine = line.length > 6 && line[5] === 'A' &&
                         (trimmedLine.includes("'") || /\d+\s+\d+/.test(trimmedLine) || /(^|\s)\+\d{1,3}(\s|$)/.test(trimmedLine) || /\d{4,5}(DATE|TIME|SYSNAME|USER)\b/.test(trimmedLine) || hasCompactFixedCoordinates || hasHiddenUsage) &&
                         !isKeywordOnlyLine && !isAttributeOnlyLine &&
                         !trimmedLine.includes('WINDOW(');
                     
                     if (isFieldLine) {
-                        // Check for multi-line constant (ends with '-' or '+' before quote)
-                        let fullLine = line;
-                        if (line.includes("'") && line.match(/'[^']*[-+]\s*$/)) {
-                            _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.parse(`Designer: Multi-line constant in companion record detected at line ${index + 1}`);
-                            
-                            // Use shared function to process continuation lines
-                            const result = processMultiLineContinuation({
-                                initialLine: line,
-                                getNextLine: (idx) => idx < lines.length ? lines[idx] : null,
-                                startIndex: index + 1,
-                                context: 'DESIGNER-COMPANION'
-                            });
-                            
-                            fullLine = result.fullLine;
-                        }
-                        
-                        const field = parseFieldLineForDesigner(fullLine, companionParsePositionContext);
+                        const field = parseDesignerField(lines, index, companionRecordName, companionParsePositionContext);
                         if (field) {
                             field.isBackgroundRecord = true;  // Mark as companion/background record
-                            field.recordName = companionRecordName;
                             _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.parse(`Parsed companion field: ${field.name} (${field.type}) at ${field.row},${field.col}`);
                             fields.push(field);
                         }
@@ -4281,6 +3196,8 @@ __webpack_require__.r(__webpack_exports__);
                 }
             });
         }
+
+        fieldReferences.request(fields);
 
         renderDesignerHiddenFieldsSummary();
 
@@ -4480,7 +3397,7 @@ __webpack_require__.r(__webpack_exports__);
             return;
         }
 
-        const rows = hiddenFields.map(field => {
+        const rows = hiddenFields.map(fieldReferences.getDisplayField).map(field => {
             const lengthText = typeof field.length === 'number' ? String(field.length) : '-';
             const decimalsText = typeof field.decimals === 'number' ? String(field.decimals) : '0';
             return `
@@ -4526,10 +3443,9 @@ __webpack_require__.r(__webpack_exports__);
         // First, find the record definition line with strict matching
         // Record definition format: "     A          R RECORDNAME" (after column 5)
         let recordLineIndex = -1;
-        const recordRegex = new RegExp(`^\\s*A\\s+R\\s+${currentRecord}\\s*(\\s|$)`);
         
         for (let i = 0; i < lines.length; i++) {
-            if (recordRegex.test(lines[i])) {
+            if ((0,_modules_utils_ddsLine_js__WEBPACK_IMPORTED_MODULE_88__.isRecordLine)(lines[i], currentRecord)) {
                 recordLineIndex = i;
                 _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.parse(`Found record definition '${currentRecord}' at line ${i}: ${lines[i].trim()}`);
                 break;
@@ -4552,7 +3468,7 @@ __webpack_require__.r(__webpack_exports__);
         let nextRecordLineIndex = lines.length; // Default: search until end
         
         // Find the next record definition to limit search scope
-        const nextRecordRegex = /^.{0,5}A\s+R\s+\w+/;
+        const nextRecordRegex = /^.{0,5}A\s+R\s+[\w@#$]+/;
         for (let i = recordLineIndex + 1; i < lines.length; i++) {
             if (nextRecordRegex.test(lines[i])) {
                 nextRecordLineIndex = i;
@@ -4663,10 +3579,7 @@ __webpack_require__.r(__webpack_exports__);
         // Indicators are in columns 7-18, position starts at column 39
         // Check if position 6 has 'O' (OR format)
         const keywordHasOrPrefix = line.length > 6 && line[6] === 'O';
-        const keywordStartPos = keywordHasOrPrefix ? 7 : 6;
         
-        // Extract indicator area (columns 7-18) and content after column 18
-        const indicatorArea = line.substring(keywordStartPos, 18).trim();
         const contentAfter18 = line.substring(18);
         
         // Check if content matches keyword pattern: row col KEYWORD
@@ -4680,19 +3593,7 @@ __webpack_require__.r(__webpack_exports__);
             _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.key(`Found keyword: ${keywordName} at ${row},${col}`);
             
             // Extract inline indicators if present (columns 7-18)
-            const inlineIndicators = [];
-            if (indicatorArea.length > 0) {
-                // Parse indicators from the indicator area
-                const indicatorAreaParts = indicatorArea.split(/\s+/).filter(p => p.length > 0);
-                for (const part of indicatorAreaParts) {
-                    if (/^N?\d{2}$/.test(part)) {
-                        const isNegative = part.startsWith('N');
-                        const number = isNegative ? part.substring(1) : part;
-                        inlineIndicators.push({ number: number.padStart(2, '0'), not: isNegative });
-                    }
-                }
-                _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.debug(`Found ${inlineIndicators.length} inline indicators for keyword ${keywordName}`);
-            }
+            const inlineIndicators = _modules_utils_indicatorUtils_js__WEBPACK_IMPORTED_MODULE_2__.IndicatorUtils.extractFromDdsLine(line);
             
             const fieldObj = {
                 id: generateId(),
@@ -4714,11 +3615,20 @@ __webpack_require__.r(__webpack_exports__);
                 _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.debug(`Stored ${inlineIndicators.length} inline indicators for keyword ${keywordName}, isOr=${keywordHasOrPrefix}`);
             }
 
-            updatePreviousPositionContext(parseContext, row, col, 0);
+            updatePreviousPositionContext(parseContext, row, col, (0,_modules_utils_ddsSource_js__WEBPACK_IMPORTED_MODULE_71__.getKeywordLength)(keywordName) || 8);
             
             return fieldObj;
         }
         
+        // A text from a message file is not drawn, but a position like +5 after it counts from its end.
+        if (/^[ \d+]*MSGCON\(/i.test(contentAfter18)) {
+            const { position, keywordStart } = (0,_modules_utils_ddsSource_js__WEBPACK_IMPORTED_MODULE_71__.readDdsLine)(line);
+            if (position && !position.isRelative) {
+                updatePreviousPositionContext(parseContext, position.row, position.col, (0,_modules_utils_ddsSource_js__WEBPACK_IMPORTED_MODULE_71__.getKeywordLength)('MSGCON', line.substring(keywordStart)));
+            }
+            return null;
+        }
+
         // Check for constant (contains quotes) - WITH INDICATOR SUPPORT
         if (line.includes("'")) {
             // Constants can have indicators just like variables:
@@ -4728,10 +3638,7 @@ __webpack_require__.r(__webpack_exports__);
             
             // Check if position 6 has 'O' (OR format)
             const constHasOrPrefix = line.length > 6 && line[6] === 'O';
-            const constStartPos = constHasOrPrefix ? 7 : 6;
             
-            // Extract indicator area (columns 7-18) and content after column 18
-            const constIndicatorArea = line.substring(constStartPos, 18).trim();
             const constContentAfter18 = line.substring(18).trim();
             
             // Match pattern: ROW COL'text' or ROW COL'text (without closing quote for multi-line)
@@ -4751,18 +3658,12 @@ __webpack_require__.r(__webpack_exports__);
                 _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.parse(`Parsed constant in Designer at (${row},${col}), value length: ${text.length}, value: "${text}"`);
                 
                 // Extract inline indicators if present (columns 7-18)
-                const constInlineIndicators = [];
-                if (constIndicatorArea.length > 0) {
-                    const constIndicatorParts = constIndicatorArea.split(/\s+/).filter(p => p.length > 0);
-                    for (const part of constIndicatorParts) {
-                        if (/^N?\d{2}$/.test(part)) {
-                            const isNegative = part.startsWith('N');
-                            const number = isNegative ? part.substring(1) : part;
-                            constInlineIndicators.push({ number: number.padStart(2, '0'), not: isNegative });
-                        }
-                    }
-                    _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.debug(`Found ${constInlineIndicators.length} inline indicators for constant at (${row},${col})`);
-                }
+                const constInlineIndicators = _modules_utils_indicatorUtils_js__WEBPACK_IMPORTED_MODULE_2__.IndicatorUtils.extractFromDdsLine(line);
+                
+                // Keywords on the same line, after the text
+                const inlineKeywords = line.substring(line.indexOf(positionMatch[0]) + positionMatch[0].length + 1);
+                const inlineColor = inlineKeywords.match(/COLOR\((\w+)\)/);
+                const inlineAttributes = extractAttributes(inlineKeywords, line);
                 
                 // Generate a more descriptive name based on content
                 let constantName = text
@@ -4787,8 +3688,8 @@ __webpack_require__.r(__webpack_exports__);
                     col: col,
                     value: text,
                     length: text.length,
-                    attributes: extractAttributes(line),
-                    color: null,
+                    attributes: inlineAttributes.attrs,
+                    color: inlineColor ? inlineColor[1] : null,
                     indicators: { groups: [], isOr: false } // Will be populated by backward scan + inline merge
                 };
                 
@@ -4815,7 +3716,10 @@ __webpack_require__.r(__webpack_exports__);
         // Check if position 6 has 'O' (OR format)
         const varHasOrPrefix = line.length > 6 && line[6] === 'O';
         const startPos = varHasOrPrefix ? 7 : 6; // Skip 'AO ' or 'A '
-        const content = line.substring(startPos).trim();
+        const fieldLine = (0,_modules_utils_ddsLine_js__WEBPACK_IMPORTED_MODULE_88__.separateReferenceFlag)(line);
+        // Conditions can be written without blanks, for example 27N29.
+        const conditions = /^[N\d\s]*$/.test(line.substring(startPos, 18)) ? _modules_utils_indicatorUtils_js__WEBPACK_IMPORTED_MODULE_2__.IndicatorUtils.extractFromDdsLine(line) : [];
+        const content = (conditions.length > 0 ? fieldLine.substring(18) : fieldLine.substring(startPos)).trim();
         _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.debug(`Parsing content (hasOrPrefix=${varHasOrPrefix}): "${content}"`);
         
         // Split by whitespace and filter empty strings
@@ -4831,9 +3735,9 @@ __webpack_require__.r(__webpack_exports__);
         // Indicators are 2-digit numbers (or N-prefixed for negative indicators)
         // Skip indicators and start with field name
         let partIndex = 0;
-        const indicatorsFound = [];
+        const indicatorsFound = conditions.map(({ number, not }) => (not ? 'N' : '') + number);
         
-        while (partIndex < parts.length - 3) { // Need at least 4 parts left: name, type, row, col
+        while (conditions.length === 0 && partIndex < parts.length - 3) { // Need at least 4 parts left: name, type, row, col
             const part = parts[partIndex];
             // Check if this looks like an indicator: 2 digits or N + 2 digits
             if (/^N?\d{2}$/.test(part)) {
@@ -4964,6 +3868,20 @@ __webpack_require__.r(__webpack_exports__);
             value: ''
         };
         
+        if (typeInfo.dataType === 'reference') {
+            // A number next to the R overrides the length of the referenced field. The token based
+            // parsing above takes it for decimals, so read it from its fixed columns.
+            const override = (0,_modules_ui_fieldReferences_js__WEBPACK_IMPORTED_MODULE_89__.parseReferenceOverride)(line);
+            if (override) {
+                fieldObj.referenceOverride = override;
+            }
+            // Versions up to 2.9.0 wrote "R <length> <usage>" right-aligned, with 0 for no override.
+            if (line[28] !== 'R' && usageInfo.decimals > 0) {
+                fieldObj.referenceOverride = { length: String(usageInfo.decimals), typeChar: '', decimals: '' };
+            }
+            fieldObj.decimals = 0;
+        }
+        
         // Store inline indicators if found (these will be merged with backward scan indicators)
         if (indicatorsFound.length > 0) {
             const parsedIndicators = indicatorsFound.map(indStr => {
@@ -5056,7 +3974,7 @@ __webpack_require__.r(__webpack_exports__);
             _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.parse(`Found inline CNTFLD(${fieldObj.cntfld.value}) for field ${fieldName}`);
         }
 
-        const msgidMatch = line.match(/MSGID\(([^)]*)\)/i);
+        const msgidMatch = line.match(/(?<![A-Z])MSGID\(([^)]*)\)/i);
         if (msgidMatch) {
             const rawMsgid = msgidMatch[1].trim().replace(/\s+/g, ' ');
             if (rawMsgid.length > 0) {
@@ -5153,6 +4071,25 @@ __webpack_require__.r(__webpack_exports__);
         return fieldObj;
     }
     
+
+    // Redraw after the definitions of referenced fields have arrived.
+    function refreshReferenceFields() {
+        if (!fields.some(field => field.dataType === 'reference')) {
+            return;
+        }
+        const selected = selectedField;
+        parseDspfFields(currentDocument);
+        if (selected) {
+            const field = fields.find(f => f.name === selected.name && f.row === selected.row && f.col === selected.col);
+            if (field) {
+                selectField(field);
+            }
+        }
+        const activeView = document.querySelector('.view.active');
+        if (activeView && activeView.id === 'preview-view') {
+            updatePreviewView();
+        }
+    }
 
     // Handle messages from the extension
     window.addEventListener('message', event => {
@@ -5270,6 +4207,16 @@ __webpack_require__.r(__webpack_exports__);
                 _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.success('Document content updated, fields parsed for record:', currentRecord, 'count:', fields.length);
                 break;
             
+            case 'referenceDefinitions':
+                fieldReferences.receive(message);
+                refreshReferenceFields();
+                break;
+            
+            case 'referenceSourcesChanged':
+                fieldReferences.reset();
+                fieldReferences.request(fields);
+                break;
+            
             case 'saveSuccess':
                 // Document changed - no notification needed
                 _modules_core_logger_js__WEBPACK_IMPORTED_MODULE_6__.Logger.success('Document changed successfully');
@@ -5285,7 +4232,7 @@ __webpack_require__.r(__webpack_exports__);
     
     // Helper function to show notifications
     function showNotification(message, type = 'info') {
-        return (0,_modules_ui_showNotification_js__WEBPACK_IMPORTED_MODULE_71__.showNotification)({
+        return (0,_modules_ui_showNotification_js__WEBPACK_IMPORTED_MODULE_72__.showNotification)({
             message,
             type
         });
@@ -6156,6 +5103,10 @@ try {
         if (typeof applySflpagRepetition !== 'undefined') {window.__TESTS.applySflpagRepetition = applySflpagRepetition;}
         if (typeof parseFileMetadata !== 'undefined') {window.__TESTS.parseFileMetadata = parseFileMetadata;}
         if (typeof parseDspfFields !== 'undefined') {window.__TESTS.parseDspfFields = parseDspfFields;}
+        window.__TESTS.addFieldToDds = addFieldToDds;
+        window.__TESTS.readFieldFromSource = readFieldFromSource;
+        window.__TESTS.fieldReferences = fieldReferences;
+        window.__TESTS.generateFieldHtml = generateFieldHtml;
         window.__TESTS.getFields = __getFieldsForTests;
         window.__TESTS.setCurrentDocument = __setCurrentDocumentForTests;
         window.__TESTS.getCurrentDocument = __getCurrentDocumentForTests;
@@ -6939,18 +5890,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   ATTRIBUTE_KEYWORDS_SET: () => (/* binding */ ATTRIBUTE_KEYWORDS_SET),
 /* harmony export */   CHECK_CHAR_CODES: () => (/* binding */ CHECK_CHAR_CODES),
 /* harmony export */   CHECK_NUMERIC_CODES: () => (/* binding */ CHECK_NUMERIC_CODES),
-/* harmony export */   REGENERATED_KEYWORDS: () => (/* binding */ REGENERATED_KEYWORDS),
-/* harmony export */   REGENERATED_KEYWORDS_SET: () => (/* binding */ REGENERATED_KEYWORDS_SET),
 /* harmony export */   attributeContentRegex: () => (/* binding */ attributeContentRegex)
 /* harmony export */ });
 const ATTRIBUTE_KEYWORDS = ['COLOR', 'DSPATR', 'VALUES', 'CHECK', 'PSHBTNCHC', 'PSHBTNFLD', 'DFTVAL', 'DFT', 'EDTCDE', 'EDTWRD', 'EDTMSK', 'RANGE', 'CNTFLD', 'ERRMSG', 'MSGID', 'REFFLD', 'TEXT'];
 const ATTRIBUTE_KEYWORDS_SET = new Set(ATTRIBUTE_KEYWORDS);
 const attributeContentRegex = new RegExp(`\\b(?:${ATTRIBUTE_KEYWORDS.join('|')})\\(`);
-
-// Keywords that are fully regenerated from Designer state during DDS updates.
-// Any keyword outside this set should be treated as unknown and preserved.
-const REGENERATED_KEYWORDS = ['COLOR', 'DSPATR', 'CHECK', 'DFTVAL', 'DFT', 'EDTCDE', 'EDTWRD', 'EDTMSK', 'VALUES', 'CNTFLD', 'ERRMSG', 'MSGID', 'REFFLD', 'TEXT'];
-const REGENERATED_KEYWORDS_SET = new Set(REGENERATED_KEYWORDS);
 
 const CHECK_CHAR_CODES = ['ME', 'ER', 'MF', 'FE', 'RB', 'RZ', 'RL', 'LC'];
 const CHECK_NUMERIC_CODES = ['ME', 'ER', 'MF', 'FE', 'RB', 'RZ', 'RL'];
@@ -7336,6 +6280,7 @@ function setupDragAndDrop({
     getCurrentDisplaySize,
     getCurrentZoom,
     getWindowDimensions,
+    getFields,
     moveField,
     createField
 }) {
@@ -7364,6 +6309,33 @@ function setupDragAndDrop({
             Logger.debug('Drag ended for:', this.dataset.type);
         });
     });
+
+    // Position of the mouse in the canvas, in pixels without zoom.
+    const getCanvasPoint = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const zoom = getCurrentZoom ? getCurrentZoom() : 1;
+        return { x: (e.clientX - rect.left) / zoom, y: (e.clientY - rect.top) / zoom };
+    };
+
+    // Where an existing field was grabbed.
+    let grabPoint = null;
+    canvas.addEventListener('dragstart', function(e) {
+        grabPoint = getCanvasPoint(e);
+    });
+
+    // A field is moved by the distance the mouse has moved, wherever it was grabbed.
+    const moveByDragDistance = (fieldId, e) => {
+        const field = getFields().find(f => f.id === fieldId);
+        if (!field || !grabPoint) {
+            return;
+        }
+        const point = getCanvasPoint(e);
+        const distance = ScreenCoordinates.sizeFromPixels(point.y - grabPoint.y, point.x - grabPoint.x);
+        const screen = ScreenCoordinates.getScreenDimensions(getCurrentDisplaySize());
+        const limit = (value, max) => Math.min(Math.max(1, value), max);
+        grabPoint = null;
+        moveField(fieldId, limit(field.row + distance.rows, screen.rows), limit(field.col + distance.cols, screen.cols));
+    };
 
     canvas.addEventListener('dragover', function(e) {
         e.preventDefault();
@@ -7435,7 +6407,7 @@ function setupDragAndDrop({
             const dropData = JSON.parse(data);
             if (dropData.type === 'existing-field') {
                 Logger.debug('Moving existing field:', dropData.fieldId);
-                moveField(dropData.fieldId, row, col);
+                moveByDragDistance(dropData.fieldId, e);
             } else {
                 createField(data, row, col);
             }
@@ -36700,6 +35672,11 @@ function moveField(options) {
     const oldRow = field.row;
     const oldCol = field.col;
 
+    if (newRow === oldRow && newCol === oldCol) {
+        selectField(field);
+        return;
+    }
+
     Logger.debug(`Moving field ${field.name} from (${oldRow},${oldCol}) to (${newRow},${newCol}) in record: ${currentRecord || 'ALL'}`);
 
     field.row = newRow;
@@ -36793,6 +35770,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   applyWindowDimensions: () => (/* binding */ applyWindowDimensions)
 /* harmony export */ });
+/* harmony import */ var _utils_ddsLine_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(38);
+
 function applyWindowDimensions(options) {
     const {
         Logger,
@@ -36830,12 +35809,12 @@ function applyWindowDimensions(options) {
     for (let i = 0; i < lines.length; i++) {
         const line = lines[i];
 
-        if (line.includes(`R ${currentRecord}`) || line.includes(`R  ${currentRecord}`)) {
+        if ((0,_utils_ddsLine_js__WEBPACK_IMPORTED_MODULE_0__.isRecordLine)(line, currentRecord)) {
             inTargetRecord = true;
             continue;
         }
 
-        if (inTargetRecord && line.match(/^\s*A\s+R\s+\w+/)) {
+        if (inTargetRecord && line.match(/^\s*A\s+R\s+[\w@#$]+/)) {
             break;
         }
 
@@ -36929,6 +35908,41 @@ function applyWindowDimensions(options) {
 
 /***/ }),
 /* 38 */
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   isFieldDefinitionLine: () => (/* binding */ isFieldDefinitionLine),
+/* harmony export */   isRecordLine: () => (/* binding */ isRecordLine),
+/* harmony export */   separateReferenceFlag: () => (/* binding */ separateReferenceFlag)
+/* harmony export */ });
+// True if the line defines a named field, based on the fixed DDS columns: name in 19-28,
+// R in 29 or a length, or one of the types L, T and Z that have no length.
+function isFieldDefinitionLine(line) {
+    return line[5] === 'A'
+        && line[6] !== '*'
+        && line[16] !== 'R'
+        && /^[A-Z_@#$][A-Z0-9_@#$]* *$/i.test(line.substring(18, 28))
+        && /^\s*(?:\d|[RLTZ](?:\s|\d|$))/i.test(line.substring(28));
+}
+
+// A name of 10 characters touches the R in column 29. Separates them for token based parsing.
+function separateReferenceFlag(line) {
+    return /^[A-Z_@#$][A-Z0-9_@#$]{9}R(?:\s|$)/i.test(line.substring(18, 30))
+        ? `${line.substring(0, 28)} ${line.substring(28)}`
+        : line;
+}
+
+// True if the line defines exactly this record: FMT1 is neither FMT10 nor FMT1$.
+function isRecordLine(line, recordName) {
+    const match = line.match(/^.{0,5}A\s+R\s+([\w@#$]+)/);
+    return Boolean(match) && match[1] === recordName;
+}
+
+
+/***/ }),
+/* 39 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -37282,7 +36296,7 @@ function showScreenProperties(options) {
 
 
 /***/ }),
-/* 39 */
+/* 40 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -37316,7 +36330,7 @@ function saveDocument(options) {
 
 
 /***/ }),
-/* 40 */
+/* 41 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -37348,7 +36362,7 @@ function setViewZoom(options) {
 
 
 /***/ }),
-/* 41 */
+/* 42 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -37524,7 +36538,7 @@ function switchToView({
 
 
 /***/ }),
-/* 42 */
+/* 43 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -37624,7 +36638,7 @@ function setupIndicatorButtons({ Logger, openIndicatorModal }) {
 
 
 /***/ }),
-/* 43 */
+/* 44 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -37642,7 +36656,8 @@ function showFieldProperties({
     setIndicatorButtonState,
     indicatorConfigurations,
     applyFieldProperties,
-    deleteField
+    deleteField,
+    referenceInfo = null
 }) {
     const propertiesPanel = document.getElementById('field-properties');
 
@@ -37939,6 +36954,7 @@ function showFieldProperties({
                             <option value="double" ${normalizedDataTypeForUi === 'double' ? 'selected' : ''}>Double Byte</option>
                         </select>
                     </div>
+                    ${referenceInfo ? '<div class="property-group" id="prop-reference-info" style="font-size: 12px; opacity: 0.8;"></div>' : ''}
                     <div class="property-group">
                         <label>Shift</label>
                         <select id="prop-shift">
@@ -37956,12 +36972,12 @@ function showFieldProperties({
                     </div>
                     <div class="property-group">
                         <label>Length</label>
-                        <input type="number" id="prop-length" value="${field.length || ''}" min="1" max="9999" ${(field.type === 'constant' || field.dataType === 'reference' || field.dataType === 'date' || field.dataType === 'time' || field.dataType === 'timestamp') ? 'readonly style="background-color: #2d2d2d; cursor: not-allowed;"' : ''} />
+                        <input type="number" id="prop-length" value="${(referenceInfo ? referenceInfo.length : field.length) || ''}" min="1" max="9999" ${(field.type === 'constant' || field.dataType === 'reference' || field.dataType === 'date' || field.dataType === 'time' || field.dataType === 'timestamp') ? 'readonly style="background-color: #2d2d2d; cursor: not-allowed;"' : ''} />
                     </div>
                     ${field.type !== 'constant' ? `
                     <div class="property-group">
                         <label>Decimals</label>
-                        <input type="number" id="prop-decimals" value="${field.decimals || 0}" min="0" ${(field.dataType === 'character' || field.dataType === 'reference' || field.dataType === 'double' || field.dataType === 'date' || field.dataType === 'time' || field.dataType === 'timestamp') ? 'readonly style="background-color: #2d2d2d; cursor: not-allowed;"' : ''} />
+                        <input type="number" id="prop-decimals" value="${(referenceInfo ? referenceInfo.decimals : field.decimals) || 0}" min="0" ${(field.dataType === 'character' || field.dataType === 'reference' || field.dataType === 'double' || field.dataType === 'date' || field.dataType === 'time' || field.dataType === 'timestamp') ? 'readonly style="background-color: #2d2d2d; cursor: not-allowed;"' : ''} />
                     </div>
                     ` : ''}
                     ${field.type === 'constant' ? `
@@ -38739,6 +37755,22 @@ function showFieldProperties({
             lengthInput.value = '8';
         } else if (type === 'timestamp') {
             lengthInput.value = '26';
+        }
+    }
+
+    const referenceInfoElement = document.getElementById('prop-reference-info');
+    if (referenceInfo && referenceInfoElement) {
+        referenceInfoElement.textContent = referenceInfo.text;
+        if (referenceInfo.chooseLocation) {
+            const chooseLink = document.createElement('a');
+            chooseLink.href = '#';
+            chooseLink.textContent = 'Choose location...';
+            chooseLink.style.display = 'block';
+            chooseLink.addEventListener('click', (event) => {
+                event.preventDefault();
+                referenceInfo.chooseLocation();
+            });
+            referenceInfoElement.appendChild(chooseLink);
         }
     }
 
@@ -39740,7 +38772,7 @@ function showFieldProperties({
 
 
 /***/ }),
-/* 44 */
+/* 45 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -39985,6 +39017,15 @@ function applyFieldProperties({
                 }
             }
 
+            if (field.dataType === 'reference') {
+                // The panel shows the length and decimals of the referenced field; they are not in the source.
+                const wasReference = oldField.dataType === 'reference';
+                field.length = wasReference ? oldField.length : 0;
+                field.decimals = wasReference ? oldField.decimals : 0;
+            } else {
+                delete field.referenceOverride;
+            }
+
             const shiftSelect = document.getElementById('prop-shift');
             const isShiftReadOnlyForZonedOutputOnly = field.dataType === 'zoned' && field.usage === 'O';
 
@@ -40063,10 +39104,9 @@ function applyFieldProperties({
             }
         }
 
-        if (field.type !== 'constant' && field.usage !== 'O') {
-            const dataTypeForChecks = field.dataType;
-            const isCharCheck = dataTypeForChecks === 'character' || dataTypeForChecks === 'double';
-            const isNumericCheck = ['packed', 'zoned', 'float'].includes(dataTypeForChecks);
+        const isCharCheck = ['character', 'double', 'date', 'time', 'timestamp'].includes(field.dataType);
+        const isNumericCheck = ['packed', 'zoned', 'float'].includes(field.dataType);
+        if (field.type !== 'constant' && field.usage !== 'O' && (isCharCheck || isNumericCheck)) {
             const newCheckOptions = {};
             const applyCheckValue = (id, code) => {
                 const el = document.getElementById(id);
@@ -40120,7 +39160,7 @@ function applyFieldProperties({
             if (checkIndicatorsModified) {
                 field.checkIndicatorsModified = true;
             }
-        } else {
+        } else if (oldField.dataType !== field.dataType || oldField.usage !== field.usage) {
             delete field.checkOptions;
             delete field.checkIndicators;
         }
@@ -40129,24 +39169,35 @@ function applyFieldProperties({
         const valuesListInput = document.getElementById('prop-values-list');
         const valuesIsCharType = ['character', 'double'].includes(field.dataType);
         const valuesIsNumericType = ['numeric', 'zoned', 'packed', 'float', 'binary'].includes(field.dataType);
+        // What the panel does not offer for this kind of field is not changed.
+        const isSameKind = oldField.dataType === field.dataType && oldField.usage === field.usage;
+        const oldValues = oldField.values || '';
+        const shownValues = (oldValues.match(/'(?:''|[^'])*'/g) || []).map(token => token.slice(1, -1).replace(/''/g, "'"));
+        const valuesAreUnchanged = Boolean(valuesEnabledCheckbox && valuesListInput && valuesEnabledCheckbox.checked)
+            && oldValues !== ''
+            && valuesListInput.value === (shownValues.length > 0 ? shownValues.join('\n') : oldValues);
         const canUseValues = field.type !== 'constant'
             && field.type !== 'keyword'
             && !field.isKeyword
             && (field.usage === 'I' || field.usage === 'B')
             && (valuesIsCharType || valuesIsNumericType);
 
-        if (canUseValues && valuesEnabledCheckbox && valuesEnabledCheckbox.checked && valuesListInput) {
-            const rawInput = valuesListInput.value.trim();
+        if (canUseValues ? valuesAreUnchanged : isSameKind) {
+            field.values = oldField.values;
+        } else if (canUseValues && valuesEnabledCheckbox && valuesEnabledCheckbox.checked && valuesListInput) {
+            const rawInput = valuesListInput.value;
             if (rawInput) {
                 const hasQuotedTokens = /'(?:''|[^'])*'/.test(rawInput);
                 if (hasQuotedTokens) {
                     const quotedTokens = rawInput.match(/'(?:''|[^'])*'/g) || [];
                     field.values = quotedTokens.join(' ');
+                } else if (valuesIsNumericType && /^[\s\d+.,-]+$/.test(rawInput)) {
+                    field.values = rawInput.trim().split(/\s+/).join(' ');
                 } else {
                     const lines = rawInput
                         .split(/\r?\n/)
-                        .map(value => value.trim())
                         .filter(value => value.length > 0)
+                        .map(value => value.trim() || value) // a blank can be an allowed value
                         .map(value => `'${value.replace(/'/g, "''")}'`);
 
                     if (lines.length > 0) {
@@ -40252,7 +39303,7 @@ function applyFieldProperties({
             } else {
                 delete field.edtcde;
             }
-        } else {
+        } else if (field.dataType !== 'reference') {
             delete field.edtcde;
         }
 
@@ -40270,7 +39321,7 @@ function applyFieldProperties({
             } else {
                 delete field.edtwrd;
             }
-        } else {
+        } else if (field.dataType !== 'reference') {
             delete field.edtwrd;
         }
 
@@ -40281,7 +39332,7 @@ function applyFieldProperties({
             } else {
                 delete field.edtmsk;
             }
-        } else {
+        } else if (field.dataType !== 'reference') {
             delete field.edtmsk;
         }
 
@@ -40548,12 +39599,20 @@ function applyFieldProperties({
             ? String(field.edtcde.value).trim().toUpperCase()
             : '';
         const edtcdeCodesThatForceYShift = ['1', '2', '3', 'A', 'B', 'C', 'D', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q'];
-        const appliesAutoShiftRule = field.type !== 'constant'
+        const editKeywordOf = ({ edtcde, edtwrd }) => (edtcde && edtcde.value) || (edtwrd && edtwrd.value) || '';
+        const affectsShift = oldField.dataType !== field.dataType
+            || oldField.usage !== field.usage
+            || editKeywordOf(oldField) !== editKeywordOf(field);
+        const appliesAutoShiftRule = affectsShift
+            && field.type !== 'constant'
             && field.dataType === 'zoned'
             && (field.usage === 'O' || field.usage === 'B');
 
         if (appliesAutoShiftRule) {
-            if (edtcdeForShift === 'Z') {
+            if (field.usage === 'B' && editKeywordOf(field)) {
+                field.shift = 'Y';
+                Logger.debug('Shift forced to Y: a zoned Both field can only be edited with it');
+            } else if (edtcdeForShift === 'Z') {
                 delete field.shift;
                 Logger.debug('Shift cleared for EDTCDE(Z) on zoned Output/Both field');
             } else if (edtcdeCodesThatForceYShift.includes(edtcdeForShift)) {
@@ -40742,7 +39801,7 @@ function applyFieldProperties({
 
 
 /***/ }),
-/* 45 */
+/* 46 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -40774,7 +39833,7 @@ function setupPropertiesTabs() {
 
 
 /***/ }),
-/* 46 */
+/* 47 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -40787,6 +39846,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   getSubfileRelationship: () => (/* binding */ getSubfileRelationship),
 /* harmony export */   loadSubfileControl: () => (/* binding */ loadSubfileControl)
 /* harmony export */ });
+/* harmony import */ var _utils_ddsLine_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(38);
+
 // Funciones para cargar y aplicar cambios en los subfile
 function loadSubfileControl(options) {
     const {
@@ -40821,12 +39882,12 @@ function loadSubfileControl(options) {
 
     for (let index = 0; index < lines.length; index++) {
         const line = lines[index];
-        if (line.includes(`R ${currentRecord}`) || line.includes(`R  ${currentRecord}`)) {
+        if ((0,_utils_ddsLine_js__WEBPACK_IMPORTED_MODULE_0__.isRecordLine)(line, currentRecord)) {
             inTargetRecord = true;
             continue;
         }
 
-        if (inTargetRecord && line.match(/^\s*A\s+R\s+\w+/)) {
+        if (inTargetRecord && line.match(/^\s*A\s+R\s+[\w@#$]+/)) {
             break;
         }
 
@@ -41196,13 +40257,13 @@ function applySubfileControl(options) {
         for (let i = 0; i < lines.length; i++) {
             const trimmed = lines[i].trim();
 
-            if (trimmed.includes(`R ${currentRecord}`) || trimmed.includes(`R  ${currentRecord}`)) {
+            if ((0,_utils_ddsLine_js__WEBPACK_IMPORTED_MODULE_0__.isRecordLine)(trimmed, currentRecord)) {
                 recordStartIndex = i;
                 inTargetRecord = true;
                 continue;
             }
 
-            if (inTargetRecord && trimmed.match(/^A\s+R\s+\w+/)) {
+            if (inTargetRecord && trimmed.match(/^A\s+R\s+[\w@#$]+/)) {
                 recordEndIndex = i;
                 break;
             }
@@ -41765,7 +40826,7 @@ function getSflpagValue(options) {
     for (let i = 0; i < lines.length; i++) {
         const trimmed = lines[i].trim();
 
-        if (trimmed.includes(`R ${sflctlRecordName}`) || trimmed.includes(`R  ${sflctlRecordName}`)) {
+        if ((0,_utils_ddsLine_js__WEBPACK_IMPORTED_MODULE_0__.isRecordLine)(trimmed, sflctlRecordName)) {
             if (trimmed.includes('SFLCTL(')) {
                 inSflctlRecord = true;
                 continue;
@@ -41773,7 +40834,7 @@ function getSflpagValue(options) {
 
             for (let j = i + 1; j < lines.length; j++) {
                 const nextLine = lines[j].trim();
-                if (nextLine.match(/^A\s+R\s+\w+/)) {
+                if (nextLine.match(/^A\s+R\s+[\w@#$]+/)) {
                     break;
                 }
                 if (nextLine.includes('SFLCTL(')) {
@@ -41784,7 +40845,7 @@ function getSflpagValue(options) {
             continue;
         }
 
-        if (inSflctlRecord && trimmed.match(/^A\s+R\s+\w+/)) {
+        if (inSflctlRecord && trimmed.match(/^A\s+R\s+[\w@#$]+/)) {
             break;
         }
 
@@ -41823,9 +40884,9 @@ function getSubfileRelationship(options) {
     if (recordType === 'SFLCTL') {
         for (let i = 0; i < lines.length; i++) {
             const line = lines[i];
-            if (line.includes(`R ${recordName}`) || line.includes(`R  ${recordName}`)) {
+            if ((0,_utils_ddsLine_js__WEBPACK_IMPORTED_MODULE_0__.isRecordLine)(line, recordName)) {
                 if (line.includes('SFLCTL(')) {
-                    const match = line.match(/SFLCTL\((\w+)\)/);
+                    const match = line.match(/SFLCTL\(([\w@#$]+)\)/);
                     if (match) {
                         const sflRecord = match[1];
                         Logger.debug(`Found SFLCTL relationship (same line): ${recordName} controls ${sflRecord}`);
@@ -41839,11 +40900,11 @@ function getSubfileRelationship(options) {
 
                 for (let j = i + 1; j < lines.length; j++) {
                     const nextLine = lines[j];
-                    if (nextLine.match(/^\s{5}A\s+R\s+\w+/)) {
+                    if (nextLine.match(/^\s{5}A\s+R\s+[\w@#$]+/)) {
                         break;
                     }
                     if (nextLine.includes('SFLCTL(')) {
-                        const match = nextLine.match(/SFLCTL\((\w+)\)/);
+                        const match = nextLine.match(/SFLCTL\(([\w@#$]+)\)/);
                         if (match) {
                             const sflRecord = match[1];
                             Logger.debug(`Found SFLCTL relationship (next line): ${recordName} controls ${sflRecord}`);
@@ -41863,11 +40924,11 @@ function getSubfileRelationship(options) {
     if (recordType === 'SFL') {
         for (let i = 0; i < lines.length; i++) {
             const line = lines[i];
-            const recordMatch = line.match(/^\s{5}A\s+R\s+(\w+)/);
+            const recordMatch = line.match(/^\s{5}A\s+R\s+([\w@#$]+)/);
             if (recordMatch) {
                 const ctlRecordName = recordMatch[1];
 
-                const sflctlMatch = line.match(/SFLCTL\((\w+)\)/);
+                const sflctlMatch = line.match(/SFLCTL\(([\w@#$]+)\)/);
                 if (sflctlMatch && sflctlMatch[1] === recordName) {
                     Logger.debug(`Found SFL relationship (same line): ${recordName} is controlled by ${ctlRecordName}`);
                     return {
@@ -41879,10 +40940,10 @@ function getSubfileRelationship(options) {
 
                 for (let j = i + 1; j < lines.length; j++) {
                     const nextLine = lines[j];
-                    if (nextLine.match(/^\s{5}A\s+R\s+\w+/)) {
+                    if (nextLine.match(/^\s{5}A\s+R\s+[\w@#$]+/)) {
                         break;
                     }
-                    const nextMatch = nextLine.match(/SFLCTL\((\w+)\)/);
+                    const nextMatch = nextLine.match(/SFLCTL\(([\w@#$]+)\)/);
                     if (nextMatch && nextMatch[1] === recordName) {
                         Logger.debug(`Found SFL relationship (next line): ${recordName} is controlled by ${ctlRecordName}`);
                         return {
@@ -41901,7 +40962,7 @@ function getSubfileRelationship(options) {
 
 
 /***/ }),
-/* 47 */
+/* 48 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -41911,6 +40972,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   loadFunctionKeys: () => (/* binding */ loadFunctionKeys),
 /* harmony export */   saveFunctionKeys: () => (/* binding */ saveFunctionKeys)
 /* harmony export */ });
+/* harmony import */ var _utils_ddsLine_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(38);
+
 function loadFunctionKeys(options) {
     const { getCurrentDocument, getCurrentRecord, createFunctionKeyRow } = options;
     const container = document.getElementById('function-keys-list');
@@ -41924,12 +40987,12 @@ function loadFunctionKeys(options) {
     const functionKeysMap = {};
 
     for (let line of lines) {
-        if (line.includes(`R ${currentRecord}`) || line.includes(`R  ${currentRecord}`)) {
+        if ((0,_utils_ddsLine_js__WEBPACK_IMPORTED_MODULE_0__.isRecordLine)(line, currentRecord)) {
             inTargetRecord = true;
             continue;
         }
 
-        if (inTargetRecord && line.match(/^\s*A\s+R\s+\w+/)) {
+        if (inTargetRecord && line.match(/^\s*A\s+R\s+[\w@#$]+/)) {
             break;
         }
 
@@ -42062,14 +41125,14 @@ function saveFunctionKeys(options) {
     for (let i = 0; i < lines.length; i++) {
         const line = lines[i];
 
-        if (line.includes(`R ${currentRecord}`) || line.includes(`R  ${currentRecord}`)) {
+        if ((0,_utils_ddsLine_js__WEBPACK_IMPORTED_MODULE_0__.isRecordLine)(line, currentRecord)) {
             inTargetRecord = true;
             recordStartIndex = i;
             recordLineIndex = i;
             continue;
         }
 
-        if (inTargetRecord && line.match(/^\s*A\s+R\s+\w+/)) {
+        if (inTargetRecord && line.match(/^\s*A\s+R\s+[\w@#$]+/)) {
             insertIndex = i;
             break;
         }
@@ -42134,7 +41197,7 @@ function generateFunctionKeyOptions(selectedKey) {
 
 
 /***/ }),
-/* 48 */
+/* 49 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -42319,7 +41382,7 @@ function executeDeleteField(options) {
 
 
 /***/ }),
-/* 49 */
+/* 50 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -42332,6 +41395,7 @@ function updatePreviewView(options) {
         Logger,
         ScreenCoordinates,
         parseDspfForPreview,
+        getDisplayField = (value) => value,
         generateWindowFieldHtml,
         generateFieldHtml,
         setupPreviewDisplaySizeListeners,
@@ -42411,6 +41475,7 @@ function updatePreviewView(options) {
             field.recordName === currentRecord &&
             !field.isBackgroundRecord
         )
+        .map(field => getDisplayField(field))
         .map(field => [`${field.recordName || ''}|${field.name}|${field.dataType}|${field.length}|${field.decimals}`, field])
     ).values());
 
@@ -42584,7 +41649,7 @@ function updatePreviewView(options) {
 
 
 /***/ }),
-/* 50 */
+/* 51 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -42696,7 +41761,7 @@ function updateReadOnlyMode({
 
 
 /***/ }),
-/* 51 */
+/* 52 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -42709,8 +41774,7 @@ function getFreshFieldFromDds({
     field,
     Logger,
     getCurrentDocument,
-    getCurrentRecord,
-    parseDspfForPreview,
+    readFieldFromSource,
     getFields,
     updateFieldAtIndex
 }) {
@@ -42725,14 +41789,7 @@ function getFreshFieldFromDds({
 
     Logger.debug(`Re-parsing field ${field.name} from DDS to get fresh indicator data`);
 
-    const parsedData = parseDspfForPreview(currentDocument, getCurrentRecord ? getCurrentRecord() : null);
-
-    const freshField = parsedData.fields.find(f =>
-        f.name === field.name &&
-        f.row === field.row &&
-        f.col === field.col &&
-        f.type === field.type
-    );
+    const freshField = readFieldFromSource(field);
 
     if (freshField) {
         freshField.id = field.id;
@@ -42805,7 +41862,7 @@ function selectField({
 
 
 /***/ }),
-/* 52 */
+/* 53 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -42836,7 +41893,7 @@ function deselectAllFields({
 
 
 /***/ }),
-/* 53 */
+/* 54 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -42874,7 +41931,7 @@ function editField({
 
 
 /***/ }),
-/* 54 */
+/* 55 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -42904,7 +41961,7 @@ function scrollToRecordInSource(options) {
 
     for (let i = 0; i < lines.length; i++) {
         const line = lines[i];
-        const recordMatch = line.match(/^\s*A\*?\s+R\s+(\w+)/i);
+        const recordMatch = line.match(/^\s*A\*?\s+R\s+([\w@#$]+)/i);
         if (recordMatch && recordMatch[1].toUpperCase() === currentRecord.toUpperCase()) {
             recordLineIndex = i;
             break;
@@ -42927,7 +41984,7 @@ function scrollToRecordInSource(options) {
 
 
 /***/ }),
-/* 55 */
+/* 56 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -42994,7 +42051,7 @@ function navigateToNextRecord({
 
 
 /***/ }),
-/* 56 */
+/* 57 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -43189,7 +42246,7 @@ function createField({
 
 
 /***/ }),
-/* 57 */
+/* 58 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -43206,7 +42263,7 @@ function generateUniqueFieldName(options) {
 
 
 /***/ }),
-/* 58 */
+/* 59 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -43234,7 +42291,7 @@ function applyAttributeClasses(options) {
 
 
 /***/ }),
-/* 59 */
+/* 60 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -43321,7 +42378,7 @@ function computeFieldDisplay(options) {
 
 
 /***/ }),
-/* 60 */
+/* 61 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -43346,7 +42403,7 @@ function setFieldContent(options) {
 
 
 /***/ }),
-/* 61 */
+/* 62 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -43430,7 +42487,7 @@ function setupFieldElement(options) {
 
 
 /***/ }),
-/* 62 */
+/* 63 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -43445,7 +42502,8 @@ function renderField(options) {
         ScreenCoordinates,
         getCurrentDisplaySize,
         setupFieldElement,
-        getFieldDisplayText
+        getFieldDisplayText,
+        getDisplayField = (value) => value
     } = options;
 
     const canvas = document.getElementById('fields-container');
@@ -43455,7 +42513,8 @@ function renderField(options) {
     }
 
     // Calculate line wrapping for character fields that exceed screen width
-    const segments = ScreenCoordinates.calculateFieldWrapping(field, getCurrentDisplaySize());
+    const displayField = getDisplayField(field);
+    const segments = ScreenCoordinates.calculateFieldWrapping(displayField, getCurrentDisplaySize());
 
     if (segments.length === 1) {
         // Single line field - render normally
@@ -43487,8 +42546,8 @@ function renderField(options) {
             fieldElement.style.width = `${segment.length * 8}px`;
 
             // Update content to show only this segment
-            const fieldLength = field.length || 10;
-            const fullDisplayValue = getFieldDisplayText(field, fieldLength);
+            const fieldLength = displayField.length || 10;
+            const fullDisplayValue = getFieldDisplayText(displayField, fieldLength);
             const startOffset = segments.slice(0, index).reduce((sum, seg) => sum + seg.length, 0);
             const segmentValue = fullDisplayValue.substring(startOffset, startOffset + segment.length);
             fieldElement.textContent = segmentValue;
@@ -43501,7 +42560,7 @@ function renderField(options) {
 
 
 /***/ }),
-/* 63 */
+/* 64 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -43517,7 +42576,8 @@ function renderWindowField(options) {
         ScreenCoordinates,
         getCurrentDisplaySize,
         setupFieldElement,
-        getFieldDisplayText
+        getFieldDisplayText,
+        getDisplayField = (value) => value
     } = options;
 
     const canvas = document.getElementById('fields-container');
@@ -43529,7 +42589,8 @@ function renderWindowField(options) {
     Logger.window(`RENDER START: ${field.name} has field.length=${field.length}`);
 
     // Calculate line wrapping for character fields that exceed screen width
-    const segments = ScreenCoordinates.calculateFieldWrapping(field, getCurrentDisplaySize());
+    const displayField = getDisplayField(field);
+    const segments = ScreenCoordinates.calculateFieldWrapping(displayField, getCurrentDisplaySize());
 
     if (segments.length === 1) {
         // Single line field - render normally
@@ -43569,8 +42630,8 @@ function renderWindowField(options) {
             fieldElement.style.width = `${segment.length * 8}px`;
 
             // Update content to show only this segment
-            const fieldLength = field.length || 10;
-            const fullDisplayValue = getFieldDisplayText(field, fieldLength);
+            const fieldLength = displayField.length || 10;
+            const fullDisplayValue = getFieldDisplayText(displayField, fieldLength);
             const startOffset = segments.slice(0, index).reduce((sum, seg) => sum + seg.length, 0);
             const segmentValue = fullDisplayValue.substring(startOffset, startOffset + segment.length);
             fieldElement.textContent = segmentValue;
@@ -43583,7 +42644,7 @@ function renderWindowField(options) {
 
 
 /***/ }),
-/* 64 */
+/* 65 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -43624,7 +42685,7 @@ function getFieldCharForDisplay(options) {
 
 
 /***/ }),
-/* 65 */
+/* 66 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -43884,7 +42945,7 @@ function getFieldDisplayText(options) {
 
 
 /***/ }),
-/* 66 */
+/* 67 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -43900,7 +42961,7 @@ function generateWindowFieldHtml(options) {
 
 
 /***/ }),
-/* 67 */
+/* 68 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -43914,7 +42975,7 @@ function generateId(IdGenerator) {
 
 
 /***/ }),
-/* 68 */
+/* 69 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -43943,7 +43004,7 @@ function getDefaultLength(type) {
 
 
 /***/ }),
-/* 69 */
+/* 70 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -43977,7 +43038,7 @@ function getKeywordDisplay(options) {
 
 
 /***/ }),
-/* 70 */
+/* 71 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -43998,7 +43059,7 @@ function extractAttributes({ content, fullLine = null, IndicatorUtils, Logger })
     }
 
     // Check for grouped format: DSPATR(HI RI UL)
-    const groupedMatch = content.match(/DSPATR\(([A-Z]{2}(?:\s+[A-Z]{2})+)\)/);
+    const groupedMatch = content.match(/DSPATR\(([A-Z]{2,3}(?:\s+[A-Z]{2,3})+)\)/);
     if (groupedMatch) {
         result.isGroupedFormat = true;
         // Split the grouped attributes by spaces
@@ -44040,7 +43101,7 @@ function extractAttributes({ content, fullLine = null, IndicatorUtils, Logger })
 
 
 /***/ }),
-/* 71 */
+/* 72 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -44085,7 +43146,7 @@ function renderAttributeRows(options) {
 
 
 /***/ }),
-/* 72 */
+/* 73 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -44112,7 +43173,7 @@ function getAttributeCheckboxMap(options) {
 
 
 /***/ }),
-/* 73 */
+/* 74 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -44133,7 +43194,7 @@ function formatIndicatorLabel(list) {
 
 
 /***/ }),
-/* 74 */
+/* 75 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -44173,7 +43234,7 @@ function setIndicatorButtonState({ btn, indicators, formatIndicatorLabel }) {
 
 
 /***/ }),
-/* 75 */
+/* 76 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -44233,7 +43294,7 @@ function applyColorChanges({ field, Logger, transferIndicators }) {
 
 
 /***/ }),
-/* 76 */
+/* 77 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -44241,12 +43302,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   getRecordType: () => (/* binding */ getRecordType)
 /* harmony export */ });
+/* harmony import */ var _utils_ddsLine_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(38);
+
 // Get the type of the current record (SFLCTL, SFL, or SCREEN)
 function getRecordType({ recordName, currentDocument }) {
     const lines = currentDocument.split('\n');
     for (let i = 0; i < lines.length; i++) {
         const line = lines[i];
-        if (line.includes(`R ${recordName}`) || line.includes(`R  ${recordName}`)) {
+        if ((0,_utils_ddsLine_js__WEBPACK_IMPORTED_MODULE_0__.isRecordLine)(line, recordName)) {
             // Check keywords on the same line first
             if (line.includes('SFLCTL')) {return 'SFLCTL';}
             if (line.includes('SFL')) {return 'SFL';}
@@ -44256,7 +43319,7 @@ function getRecordType({ recordName, currentDocument }) {
             for (let j = i + 1; j < lines.length; j++) {
                 const nextLine = lines[j];
                 // Stop if we hit another record declaration
-                if (nextLine.match(/^\s{5}A\s+R\s+\w+/)) {
+                if (nextLine.match(/^\s{5}A\s+R\s+[\w@#$]+/)) {
                     break;
                 }
                 // Check for keywords in continuation lines (any keyword that determines record type)
@@ -44273,7 +43336,7 @@ function getRecordType({ recordName, currentDocument }) {
 
 
 /***/ }),
-/* 77 */
+/* 78 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -44381,7 +43444,7 @@ function extractRowColFromParts({ parts, startIndex, previousPosition = null }) 
 
 
 /***/ }),
-/* 78 */
+/* 79 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -44462,7 +43525,7 @@ function parseDdsTypeSpecification({ typeSpec, hasDecimals = false }) {
 
 
 /***/ }),
-/* 79 */
+/* 80 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -44523,7 +43586,7 @@ function parseUsageAndDecimals({ parts, startIndex }) {
 
 
 /***/ }),
-/* 80 */
+/* 81 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -44551,7 +43614,7 @@ function extractFloatPrecision({ line, dataType }) {
 
 
 /***/ }),
-/* 81 */
+/* 82 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -44583,7 +43646,7 @@ function extractShiftCode({ typeSpec, dataType }) {
 
 
 /***/ }),
-/* 82 */
+/* 83 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -44657,7 +43720,7 @@ function parseWindowDimensionsFromLine(options) {
 
 
 /***/ }),
-/* 83 */
+/* 84 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -44811,7 +43874,7 @@ function processMultiLineContinuation({ initialLine, getNextLine, startIndex, co
 
 
 /***/ }),
-/* 84 */
+/* 85 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -44921,7 +43984,7 @@ function scanIndicatorsBackward({ lines, startIndex, lineOffset, contextLabel = 
 
 
 /***/ }),
-/* 85 */
+/* 86 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -44929,6 +43992,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   scanAttributeLinesAfterField: () => (/* binding */ scanAttributeLinesAfterField)
 /* harmony export */ });
+/* harmony import */ var _utils_ddsLine_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(38);
+/* harmony import */ var _utils_ddsSource_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(87);
+/* harmony import */ var _fieldReferences_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(88);
+
+
+
+
 // Shared attribute/color scanner to unify Designer and Preview parsing
 function scanAttributeLinesAfterField({
     options,
@@ -44944,9 +44014,9 @@ function scanAttributeLinesAfterField({
         field,
         contextLabel = 'PARSER',
         includeChecks = false,
-        preserveOriginalSpacing = false,
+        continuationLines = 0, // lines after startIndex that belong to the text of a constant
         stopOnFieldKeywordsRegex = null,
-        attributeRegex = attributeContentRegex || /COLOR\(|DSPATR\(|EDTCDE\(|EDTWRD\(|EDTMSK\(|DFTVAL\(|DFT\(|VALUES\(|CNTFLD\(|MSGID\(|REFFLD\(|TEXT\(|ERRMSG\(/,
+        attributeRegex = attributeContentRegex || /COLOR\(|DSPATR\(|EDTCDE\(|EDTWRD\(|EDTMSK\(|DFTVAL\(|DFT\(|VALUES\(|CNTFLD\(|(?<![A-Z])MSGID\(|REFFLD\(|TEXT\(|ERRMSG\(/,
     } = options;
 
     if (!Array.isArray(field.keywordOrder)) {
@@ -45009,7 +44079,7 @@ function scanAttributeLinesAfterField({
                 continuationTrimmed.startsWith('*') ||
                 continuationTrimmed.startsWith('-');
             const continuationHasFieldName = /^[A-Z][A-Z0-9_]{0,9}\s+\d+[A-Z]?/i.test(continuationContentAfter18);
-            const continuationIsRecordDef = continuationTrimmed.match(/^A\s+R\s+\w+/);
+            const continuationIsRecordDef = continuationTrimmed.match(/^A\s+R\s+[\w@#$]+/);
             const continuationIsBlank = continuationTrimmed === '' || continuationTrimmed === 'A';
 
             if (continuationIsComment || continuationHasFieldName || continuationIsRecordDef || continuationIsBlank) {
@@ -45058,7 +44128,7 @@ function scanAttributeLinesAfterField({
             return null;
         }
 
-        const msgidStart = lineText.search(/MSGID\(/i);
+        const msgidStart = lineText.search(/(?<![A-Z])MSGID\(/i);
         if (msgidStart < 0) {
             return null;
         }
@@ -45090,7 +44160,7 @@ function scanAttributeLinesAfterField({
                 continuationTrimmed.startsWith('*') ||
                 continuationTrimmed.startsWith('-');
             const continuationHasFieldName = /^[A-Z][A-Z0-9_]{0,9}\s+\d+[A-Z]?/i.test(continuationContentAfter18);
-            const continuationIsRecordDef = continuationTrimmed.match(/^A\s+R\s+\w+/);
+            const continuationIsRecordDef = continuationTrimmed.match(/^A\s+R\s+[\w@#$]+/);
             const continuationIsBlank = continuationTrimmed === '' || continuationTrimmed === 'A';
 
             if (continuationIsComment || continuationHasFieldName || continuationIsRecordDef || continuationIsBlank) {
@@ -45223,7 +44293,7 @@ function scanAttributeLinesAfterField({
                 continuationTrimmed.startsWith('*') ||
                 continuationTrimmed.startsWith('-');
             const continuationHasFieldName = /^[A-Z][A-Z0-9_]{0,9}\s+\d+[A-Z]?/i.test(continuationContentAfter18);
-            const continuationIsRecordDef = continuationTrimmed.match(/^A\s+R\s+\w+/);
+            const continuationIsRecordDef = continuationTrimmed.match(/^A\s+R\s+[\w@#$]+/);
             const continuationIsBlank = continuationTrimmed === '' || continuationTrimmed === 'A';
 
             if (continuationIsComment || continuationHasFieldName || continuationIsRecordDef || continuationIsBlank) {
@@ -45324,7 +44394,7 @@ function scanAttributeLinesAfterField({
                 continuationTrimmed.startsWith('*') ||
                 continuationTrimmed.startsWith('-');
             const continuationHasFieldName = /^[A-Z][A-Z0-9_]{0,9}\s+\d+[A-Z]?/i.test(continuationContentAfter18);
-            const continuationIsRecordDef = continuationTrimmed.match(/^A\s+R\s+\w+/);
+            const continuationIsRecordDef = continuationTrimmed.match(/^A\s+R\s+[\w@#$]+/);
             const continuationIsBlank = continuationTrimmed === '' || continuationTrimmed === 'A';
 
             if (continuationIsComment || continuationHasFieldName || continuationIsRecordDef || continuationIsBlank) {
@@ -45388,7 +44458,7 @@ function scanAttributeLinesAfterField({
         return true;
     };
 
-    let lineOffset = 1;
+    let lineOffset = 1 + continuationLines;
 
     // Some DDS files define REFFLD inline on the field line and continue it
     // on the next line(s) with '+' continuation markers.
@@ -45396,7 +44466,7 @@ function scanAttributeLinesAfterField({
     const inlineReffld = parseReffldFromLine(baseLine, 0);
     if (inlineReffld && inlineReffld.rawLines.length > 0) {
         addKeywordOrder('REFFLD');
-        const normalizedRaw = inlineReffld.rawLines.join(' ').replace(/\s+/g, ' ').trim();
+        const normalizedRaw = (0,_fieldReferences_js__WEBPACK_IMPORTED_MODULE_2__.joinContinuationLines)(inlineReffld.rawLines);
         field.reffld = {
             raw: normalizedRaw,
             rawLines: inlineReffld.rawLines
@@ -45413,11 +44483,6 @@ function scanAttributeLinesAfterField({
         parseAndAssignMsgid(inlineMsgid.rawLines, 0);
         if (inlineMsgid.consumedOffset >= 1) {
             lineOffset = Math.max(lineOffset, inlineMsgid.consumedOffset + 1);
-        } else if (inlineMsgid.rawLines.length > 0 && inlineMsgid.rawLines[0] && !inlineMsgid.rawLines[0].includes(')')) {
-            // SAFETY: If inline MSGID doesn't close on same line but we don't have consumedOffset,
-            // still try to advance lineOffset to skip the continuation
-            lineOffset = Math.max(lineOffset, 2);
-            Logger.parse(`[SAFETY] Advancing lineOffset for inline MSGID without close: ${inlineMsgid.rawLines[0]}`);
         }
     }
 
@@ -45469,9 +44534,9 @@ function scanAttributeLinesAfterField({
                                     indicatorAreaContent.length > 0 &&
                                     contentAfterColumn18 === '';
 
-        const hasFieldName = /^[A-Z_][A-Z0-9_]{0,9}\s+\d+[A-Z]?/i.test(contentAfterColumn18);
+        const hasFieldName = (0,_utils_ddsSource_js__WEBPACK_IMPORTED_MODULE_1__.startsDdsElement)(nextLine) || (0,_utils_ddsLine_js__WEBPACK_IMPORTED_MODULE_0__.isFieldDefinitionLine)(nextLine) || /^[A-Z_][A-Z0-9_]{0,9}\s+\d+[A-Z]?/i.test(contentAfterColumn18);
         const hasConstant = nextTrimmed.match(/\d+\s+\d+'/);
-        const isRecordDef = nextTrimmed.match(/^A\s+R\s+\w+/);
+        const isRecordDef = nextTrimmed.match(/^A\s+R\s+[\w@#$]+/);
         const isBlank = nextTrimmed === '' || nextTrimmed === 'A';
         // Check for keywords (DATE, TIME, SYSNAME, USER) - must stop before processing another field's keyword
         const hasKeyword = /\d{1,2}\s+\d{1,2}(DATE|TIME|SYSNAME|USER)/.test(nextTrimmed);
@@ -45635,15 +44700,6 @@ function scanAttributeLinesAfterField({
                 field.colors.push(color);
             }
 
-            if (preserveOriginalSpacing) {
-                field.originalColorLines = field.originalColorLines || {};
-                // Store all lines for this color (for regeneration)
-                if (!field.originalColorLines[color]) {
-                    field.originalColorLines[color] = [];
-                }
-                field.originalColorLines[color].push(nextLine);
-            }
-
             // Store indicators using unified structure
             const indicatorData = buildIndicatorGroups();
             if (indicatorData) {
@@ -45657,8 +44713,8 @@ function scanAttributeLinesAfterField({
 
                 if (shouldAccumulate) {
                     field.colorIndicators[color].groups.push(...indicatorData.groups);
-                    // Update isOr flag if any group is OR
-                    field.colorIndicators[color].isOr = field.colorIndicators[color].isOr || indicatorData.isOr;
+                    // Specified under several conditions: any of them is enough
+                    field.colorIndicators[color].isOr = true;
                     Logger.debug(`[${contextLabel}] COLOR ${color}: Accumulated ${indicatorData.groups.length} more group(s), total=${field.colorIndicators[color].groups.length}`);
                 } else {
                     field.colorIndicators[color] = indicatorData;
@@ -45680,29 +44736,11 @@ function scanAttributeLinesAfterField({
             const attrNames = Object.keys(attrResult.attrs).filter(attrName => attrResult.attrs[attrName]);
             field.dspatrGroups = field.dspatrGroups || [];
             field.dspatrGroups.push({
-                attributes: attrNames,
-                originalLine: preserveOriginalSpacing ? nextLine : null
+                attributes: attrNames
             });
-
-            if (preserveOriginalSpacing) {
-                field.originalAttrLines = field.originalAttrLines || {};
-            }
 
             if (attrResult.isGroupedFormat) {
                 field.hasGroupedDspatr = true;
-                if (preserveOriginalSpacing) {
-                    field.groupedDspatrLine = nextLine;
-                }
-            }
-
-            for (const [attrName, attrValue] of Object.entries(attrResult.attrs)) {
-                if (attrValue && preserveOriginalSpacing) {
-                    // Store all lines for this attribute
-                    if (!field.originalAttrLines[attrName]) {
-                        field.originalAttrLines[attrName] = [];
-                    }
-                    field.originalAttrLines[attrName].push(nextLine);
-                }
             }
 
             // Store indicators using unified structure
@@ -45720,8 +44758,8 @@ function scanAttributeLinesAfterField({
 
                         if (shouldAccumulate) {
                             field.attributeIndicators[attrName].groups.push(...indicatorData.groups);
-                            // Update isOr flag if any group is OR
-                            field.attributeIndicators[attrName].isOr = field.attributeIndicators[attrName].isOr || indicatorData.isOr;
+                            // Specified under several conditions: any of them is enough
+                            field.attributeIndicators[attrName].isOr = true;
                             Logger.debug(`[${contextLabel}] DSPATR ${attrName}: Accumulated ${indicatorData.groups.length} more group(s), total=${field.attributeIndicators[attrName].groups.length}`);
                         } else {
                             field.attributeIndicators[attrName] = indicatorData;
@@ -45856,7 +44894,7 @@ function scanAttributeLinesAfterField({
         const parsedReffld = parseReffldFromLine(nextLine, lineOffset);
         if (parsedReffld && parsedReffld.rawLines.length > 0) {
             addKeywordOrder('REFFLD');
-            const rawReffld = parsedReffld.rawLines.join(' ').replace(/\s+/g, ' ').trim();
+            const rawReffld = (0,_fieldReferences_js__WEBPACK_IMPORTED_MODULE_2__.joinContinuationLines)(parsedReffld.rawLines);
             if (rawReffld.length > 0) {
                 field.reffld = {
                     raw: rawReffld,
@@ -45885,7 +44923,7 @@ function scanAttributeLinesAfterField({
                         continuationTrimmed.startsWith('A*') ||
                         continuationTrimmed.startsWith('*');
                     const continuationHasFieldName = /\b[A-Z][A-Z0-9_]{0,9}\s+\d+[A-Z]?/i.test(continuationTrimmed);
-                    const continuationIsRecordDef = continuationTrimmed.match(/^A\s+R\s+\w+/);
+                    const continuationIsRecordDef = continuationTrimmed.match(/^A\s+R\s+[\w@#$]+/);
 
                     if (continuationIsComment || continuationHasFieldName || continuationIsRecordDef) {
                         break;
@@ -45936,13 +44974,6 @@ function scanAttributeLinesAfterField({
                     field.checkOptions[code] = true;
                 });
 
-                if (preserveOriginalSpacing) {
-                    field.originalCheckLines = field.originalCheckLines || {};
-                    codes.forEach(code => {
-                        field.originalCheckLines[code] = nextLine;
-                    });
-                }
-
                 // For ME and ER codes, store indicators using unified structure (same as COLOR)
                 codes.forEach(code => {
                     if (['ME', 'ER'].includes(code)) {
@@ -45975,7 +45006,793 @@ function scanAttributeLinesAfterField({
 
 
 /***/ }),
-/* 86 */
+/* 87 */
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   changeElement: () => (/* binding */ changeElement),
+/* harmony export */   findRecordRange: () => (/* binding */ findRecordRange),
+/* harmony export */   formatPosition: () => (/* binding */ formatPosition),
+/* harmony export */   getConstantLength: () => (/* binding */ getConstantLength),
+/* harmony export */   getKeywordLength: () => (/* binding */ getKeywordLength),
+/* harmony export */   readDdsElements: () => (/* binding */ readDdsElements),
+/* harmony export */   readDdsLine: () => (/* binding */ readDdsLine),
+/* harmony export */   startsDdsElement: () => (/* binding */ startsDdsElement)
+/* harmony export */ });
+/* harmony import */ var _ddsLine_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(38);
+// Reads and changes DDS source by its fixed columns. Everything that writes to the source uses
+// this, so that a change touches only the lines and columns it is about.
+//
+// Columns (0-based): 5 form type, 6 comment or O for "or", 7-15 conditions, 16 name type,
+// 18-27 name, 28 reference, 29-36 length/type/decimals, 37 usage, 38-40 row, 41-43 column,
+// 44-79 keywords.
+
+
+const KEYWORD_START = 44;
+const LINE_END = 80;
+const POSITIONED_KEYWORDS = /^(?:DATE|TIME|USER|SYSNAME|MSGCON)$/;
+// Keywords whose arguments are independent codes: DSPATR(HI UL) equals DSPATR(HI) DSPATR(UL).
+const CODE_LIST_KEYWORDS = new Set(['DSPATR', 'CHECK']);
+
+const withoutCr = (line) => line.endsWith('\r') ? line.slice(0, -1) : line;
+
+function readPosition(line, hasName) {
+    const area = line.substring(38, KEYWORD_START).padEnd(6);
+    if (!area.trim()) {
+        return null;
+    }
+    const rowText = area.substring(0, 3).trim();
+    const colMatch = area.substring(3).match(/^ *(\+?) *(\d{1,3}) *$/);
+    if (colMatch && /^\d{0,3}$/.test(rowText) && (rowText || colMatch[1]) && !/\d/.test(line[KEYWORD_START] || '')) {
+        return {
+            row: rowText ? parseInt(rowText, 10) : null,
+            col: parseInt(colMatch[2], 10),
+            isRelative: colMatch[1] === '+',
+            isAligned: true,
+            start: 38,
+            end: KEYWORD_START
+        };
+    }
+
+    // Not in the fixed columns, for example written by versions up to 2.9.0 one column too far right.
+    const offset = hasName ? 28 : 18;
+    const match = line.substring(offset).match(hasName
+        ? /^([ A-Z0-9+]*?)(?<!\d)(\d{1,2}) +(\d{1,3})(?= *$|'| +[A-Z']|[A-Z]{2,})/i
+        : /^( *)(\d{1,2}) +(\d{1,3})(?= *'| *[A-Z]{2,})/i);
+    if (!match) {
+        return null;
+    }
+    return {
+        row: parseInt(match[2], 10),
+        col: parseInt(match[3], 10),
+        isRelative: false,
+        isAligned: false,
+        start: offset + match[1].length,
+        end: offset + match[0].length
+    };
+}
+
+// What a single line is, without looking at its neighbours.
+function readDdsLine(rawLine) {
+    const line = withoutCr(rawLine);
+    if (!line.trim() || line.trim() === 'A') {
+        return { kind: 'blank', line };
+    }
+    if (line[5] !== 'A' || line[6] === '*') {
+        return { kind: 'comment', line };
+    }
+    if (!line.substring(16, LINE_END).trim()) {
+        return { kind: 'condition', line };
+    }
+
+    const nameArea = line.substring(18, 28);
+    const isRecord = line[16] === 'R' && /^[A-Z@#$]/i.test(nameArea);
+    const hasName = isRecord
+        || (/^[A-Z@#$][A-Z0-9_@#$]* *$/i.test(nameArea) && (line[16] || ' ') !== ' ')
+        || (0,_ddsLine_js__WEBPACK_IMPORTED_MODULE_0__.isFieldDefinitionLine)(line)
+        || (/^[A-Z_@#$][A-Z0-9_@#$]* *$/i.test(nameArea) && !line.substring(28, 38).trim());
+    const position = isRecord ? null : readPosition(line, hasName);
+
+    let keywordStart = position ? position.end : KEYWORD_START;
+    if (!position && !hasName) {
+        // Keywords that start left of their column.
+        keywordStart = Math.min(KEYWORD_START, 18 + line.substring(18).search(/\S/));
+    }
+    return {
+        kind: 'statement',
+        line,
+        isRecord,
+        name: hasName ? nameArea.trim() : '',
+        position,
+        keywordStart,
+        startsElement: isRecord || hasName || Boolean(position) || line[16] === 'H'
+    };
+}
+
+// True if the line defines a record, a field or a constant, so that keywords after it belong to it.
+function startsDdsElement(line) {
+    const info = readDdsLine(line);
+    return info.kind === 'statement' && info.startsElement;
+}
+
+// Splits "'Text' COLOR(RED) DSPATR(HI UL)" into its parts.
+function splitKeywords(text) {
+    const keywords = [];
+    let i = 0;
+    const skipQuoted = (from) => {
+        let j = from + 1;
+        while (j < text.length) {
+            if (text[j] === "'") {
+                if (text[j + 1] !== "'") {
+                    return j + 1;
+                }
+                j++;
+            }
+            j++;
+        }
+        return j;
+    };
+
+    while (i < text.length) {
+        if (text[i] === ' ') {
+            i++;
+            continue;
+        }
+        const start = i;
+        let name = '';
+        if (text[i] === "'") {
+            i = skipQuoted(i);
+        } else {
+            while (i < text.length && /[^\s('()]/.test(text[i])) {
+                i++;
+            }
+            name = text.substring(start, i).toUpperCase();
+            if (text[i] === '(') {
+                let depth = 0;
+                while (i < text.length) {
+                    if (text[i] === "'") {
+                        i = skipQuoted(i);
+                        continue;
+                    }
+                    depth += text[i] === '(' ? 1 : (text[i] === ')' ? -1 : 0);
+                    i++;
+                    if (depth === 0) {
+                        break;
+                    }
+                }
+            } else if (i === start) {
+                i++;
+            }
+        }
+        keywords.push({ name, text: text.substring(start, i) });
+    }
+    return keywords;
+}
+
+// "10 N20" and "O 30" become "10 N20|30", however the source spreads them over lines.
+function conditionKey(conditionTexts) {
+    const groups = [];
+    conditionTexts.forEach(text => {
+        const indicators = text.substring(1).match(/N?\d{2}/gi) || [];
+        if (indicators.length === 0) {
+            return;
+        }
+        if (groups.length === 0 || text[0] === 'O') {
+            groups.push([]);
+        }
+        groups[groups.length - 1].push(...indicators);
+    });
+    return groups.map(group => group.join(' ')).join('|');
+}
+
+// The elements between two lines. The first one has no main statement if the range does not
+// start with an element (keywords on file level).
+//
+// element:   { name, isRecord, position, main, statements, start, end }
+// statement: { index, conditionLines, lineIndexes, condition, text, keywords, keywordStart }
+function readDdsElements(lines, start = 0, end = lines.length) {
+    const elements = [];
+    let conditionLines = [];
+    let statement = null;
+    let continuation = '';
+
+    const finish = () => {
+        if (statement) {
+            statement.keywords = splitKeywords(statement.text);
+            statement = null;
+        }
+        continuation = '';
+    };
+    const append = (text) => {
+        const trimmed = text.trimEnd();
+        const sign = trimmed.match(/[+-]$/);
+        continuation = sign ? sign[0] : '';
+        statement.text += sign ? trimmed.slice(0, -1) : trimmed;
+    };
+
+    for (let i = start; i < end; i++) {
+        const info = readDdsLine(lines[i]);
+        if (info.kind === 'comment') {
+            continue;
+        }
+        if (info.kind === 'blank') {
+            finish();
+            conditionLines = [];
+            continue;
+        }
+        if (continuation && !(info.startsElement && info.position && info.position.isAligned) && !info.isRecord) {
+            const from = Math.min(KEYWORD_START, Math.max(18, 6 + info.line.substring(6).search(/\S/)));
+            const text = info.line.substring(from, LINE_END);
+            statement.lineIndexes.push(i);
+            append(continuation === '+' ? text.trimStart() : text);
+            if (!continuation) {
+                finish();
+            }
+            continue;
+        }
+        finish();
+        if (info.kind === 'condition') {
+            conditionLines.push(i);
+            continue;
+        }
+
+        const lineEnd = LINE_END + Math.max(0, info.keywordStart - KEYWORD_START);
+        statement = {
+            index: i,
+            conditionLines,
+            lineIndexes: [i],
+            condition: conditionKey([...conditionLines.map(index => lines[index]), info.line].map(line => line.substring(6, 16))),
+            keywordStart: info.keywordStart,
+            text: '',
+            keywords: []
+        };
+        conditionLines = [];
+        if (info.startsElement || elements.length === 0) {
+            elements.push({
+                name: info.name || '',
+                isRecord: Boolean(info.isRecord),
+                position: info.position,
+                main: info.startsElement ? statement : null,
+                statements: []
+            });
+        }
+        elements[elements.length - 1].statements.push(statement);
+        append(info.line.substring(info.keywordStart, lineEnd));
+    }
+    finish();
+
+    elements.forEach(element => {
+        const first = element.statements[0];
+        const last = element.statements[element.statements.length - 1];
+        element.start = first.conditionLines.length > 0 ? first.conditionLines[0] : first.index;
+        element.end = last.lineIndexes[last.lineIndexes.length - 1];
+        const keyword = element.main && element.position && element.main.keywords[0];
+        element.kind = element.isRecord ? 'record'
+            : element.name ? 'field'
+                : !keyword ? 'other'
+                    : keyword.text[0] === "'" ? 'constant'
+                        : POSITIONED_KEYWORDS.test(keyword.name) ? 'keyword' : 'other';
+    });
+    return elements;
+}
+
+// Line range of a record: start is its R line, end the line after it.
+function findRecordRange(lines, recordName) {
+    let start = -1;
+    for (let i = 0; i < lines.length; i++) {
+        const info = readDdsLine(lines[i]);
+        if (info.kind !== 'statement') {
+            continue;
+        }
+        const loose = info.isRecord ? null : info.line.match(/^.{0,5}A\s+R\s+([\w@#$]+)/);
+        if (!info.isRecord && !loose) {
+            continue;
+        }
+        if (start >= 0) {
+            return { start, end: i };
+        }
+        const name = info.isRecord ? info.name : loose[1];
+        if (name === recordName) {
+            start = i;
+        }
+    }
+    return start >= 0 ? { start, end: lines.length } : null;
+}
+
+// Characters that an element occupies on the screen, or null if the source does not tell.
+function getConstantLength(element) {
+    const keyword = element.main && element.main.keywords[0];
+    if (!keyword) {
+        return null;
+    }
+    if (keyword.text[0] === "'") {
+        return keyword.text.slice(1, -1).replace(/''/g, "'").length;
+    }
+    return getKeywordLength(keyword.name, keyword.text);
+}
+
+function getKeywordLength(name, text = name) {
+    switch (name) {
+        case 'TIME': return 8;
+        case 'USER': return 10;
+        case 'SYSNAME': return 8;
+        case 'MSGCON': {
+            const length = text.match(/^MSGCON\(\s*(\d+)/i);
+            return length ? parseInt(length[1], 10) : null;
+        }
+        default: return null;
+    }
+}
+
+function formatPosition(row, col) {
+    return String(row).padStart(3) + String(col).padStart(3);
+}
+
+// Breaks keywords that do not fit into one line: after a blank with +, otherwise with -.
+function layOut(head, text) {
+    const width = LINE_END - KEYWORD_START;
+    const result = [];
+    let prefix = head;
+    let rest = text;
+    while (rest.length > width) {
+        let quoted = false;
+        let blank = -1;
+        for (let i = 0; i < width - 1; i++) {
+            if (rest[i] === "'") {
+                quoted = !quoted;
+            } else if (rest[i] === ' ' && !quoted) {
+                blank = i;
+            }
+        }
+        const length = blank > 0 ? blank + 1 : width - 1;
+        result.push(prefix + rest.substring(0, length) + (blank > 0 ? '+' : '-'));
+        rest = blank > 0 ? rest.substring(length).trimStart() : rest.substring(length);
+        prefix = '     A'.padEnd(KEYWORD_START);
+    }
+    result.push((prefix + rest).trimEnd());
+    return result;
+}
+
+// The keywords of an element, one entry per code for DSPATR and CHECK, without the text of a
+// constant or the DATE, TIME, ... that is the element itself.
+function readAtoms(element) {
+    const atoms = [];
+    element.statements.forEach(statement => {
+        const isMain = statement === element.main;
+        const condition = isMain ? '' : statement.condition;
+        const isOwnText = isMain && (element.kind === 'constant' || element.kind === 'keyword');
+        statement.keywords.forEach((keyword, index) => {
+            if (isOwnText && index === 0) {
+                return;
+            }
+            const codes = CODE_LIST_KEYWORDS.has(keyword.name)
+                ? keyword.text.replace(/^[^(]*\(|\)$/g, '').split(/\s+/).filter(Boolean)
+                : [null];
+            codes.forEach(code => {
+                const value = code === null ? keyword.text.replace(/\s+/g, ' ').replace(/\( | (?=\))/g, m => m.trim()) : `${keyword.name}(${code})`;
+                atoms.push({ statement, keyword, name: keyword.name, code, condition, value, key: `${condition}:${value}` });
+            });
+        });
+    });
+    return atoms;
+}
+
+// Returns the lines of the element after a change.
+//
+// before/after: the element as the designer writes it for the field in the source and for the
+// changed field. Only what differs between the two is changed; everything the designer does not
+// know is in neither and stays as it is. rewriteDefinition writes name, type and usage in any case.
+function changeElement({ lines, element, position = null, before = null, after = null, rewriteDefinition = false }) {
+    const main = element.main;
+    const mainLine = withoutCr(lines[main.index]);
+    const cr = lines[main.index].endsWith('\r') ? '\r' : '';
+    const statementLines = new Map();
+    const inserted = new Map(); // statement -> lines before / after it
+    const insertionsFor = (statement) => {
+        if (!inserted.has(statement)) {
+            inserted.set(statement, { before: [], after: [] });
+        }
+        return inserted.get(statement);
+    };
+
+    let head = mainLine.substring(0, KEYWORD_START).padEnd(KEYWORD_START);
+    if (element.position && !element.position.isAligned) {
+        const { row, col, start } = element.position;
+        const ownHead = mainLine.substring(0, start).trimEnd();
+        head = (ownHead.length > 38 ? ownHead.substring(0, 38) : ownHead.padEnd(38)) + formatPosition(row, col);
+    }
+    if (position) {
+        head = head.substring(0, 38) + formatPosition(position.row, position.col);
+    }
+
+    let conditionLines = main.conditionLines.map(index => withoutCr(lines[index]));
+    let mainKeywords = main.keywords;
+
+    if (before && after) {
+        const oldHead = before.lines[before.element.main.index].padEnd(KEYWORD_START);
+        const newHead = after.lines[after.element.main.index].padEnd(KEYWORD_START);
+
+        if (before.element.main.condition !== after.element.main.condition) {
+            conditionLines = after.element.main.conditionLines.map(index => after.lines[index]);
+            head = `${head.substring(0, 6)}${newHead.substring(6, 16)}${head.substring(16)}`;
+        }
+        if (element.kind === 'field') {
+            // Name, reference, length, type, decimals, usage
+            [[18, 28], [28, 29], [29, 34], [34, 35], [35, 37], [37, 38]].forEach(([from, to]) => {
+                if (rewriteDefinition || oldHead.substring(from, to) !== newHead.substring(from, to)) {
+                    head = head.substring(0, from) + newHead.substring(from, to) + head.substring(to);
+                }
+            });
+        }
+
+        const oldText = before.element.main.keywords[0];
+        const newText = after.element.main.keywords[0];
+        if ((element.kind === 'constant' || element.kind === 'keyword') && oldText && newText && oldText.text !== newText.text) {
+            mainKeywords = [{ ...newText }, ...main.keywords.slice(1)];
+        }
+
+        const sourceAtoms = readAtoms(element);
+        const oldAtoms = readAtoms(before.element);
+        const newAtoms = readAtoms(after.element);
+        const oldKeys = new Set(oldAtoms.map(atom => atom.key));
+        const newKeys = new Set(newAtoms.map(atom => atom.key));
+        const dropped = new Set();
+        const drop = (matches) => matches.forEach(atom => dropped.add(atom));
+
+        oldAtoms.filter(atom => !newKeys.has(atom.key)).forEach(atom => {
+            const exact = sourceAtoms.filter(source => source.key === atom.key);
+            const keepsValue = atom.code !== null || atom.name === 'COLOR';
+            drop(exact.length > 0 ? exact : sourceAtoms.filter(source => keepsValue
+                ? source.value === atom.value
+                : source.name === atom.name));
+        });
+        const addedAtoms = newAtoms.filter(atom => !oldKeys.has(atom.key)
+            && !sourceAtoms.some(source => source.key === atom.key && !dropped.has(source)));
+        // A keyword that the designer did not read is replaced, not specified twice.
+        addedAtoms.filter(atom => atom.code === null).forEach(atom => {
+            drop(sourceAtoms.filter(source => source.name === atom.name && source.condition === atom.condition
+                && !newKeys.has(source.key)));
+        });
+
+        // Codes of the same new keyword stay together.
+        const keepsMainKeywords = sourceAtoms.some(atom => atom.statement === main && !dropped.has(atom));
+        const inlineKeywords = [];
+        const additions = [];
+        addedAtoms.forEach(atom => {
+            const last = additions[additions.length - 1];
+            if (last && last.keyword === atom.keyword) {
+                last.codes.push(atom.code);
+            } else {
+                additions.push({ atom, keyword: atom.keyword, codes: [atom.code] });
+            }
+        });
+        additions.forEach(({ atom, codes }) => {
+            const text = atom.code === null ? atom.keyword.text : `${atom.name}(${codes.join(' ')})`;
+            const isUnconditionedInline = atom.statement === after.element.main;
+            const inlineText = [...inlineKeywords, { text }].map(keyword => keyword.text).join(' ');
+            if (isUnconditionedInline && element.kind === 'field' && !keepsMainKeywords
+                && inlineText.length <= LINE_END - KEYWORD_START) {
+                inlineKeywords.push({ name: atom.name, text });
+                return;
+            }
+
+            let newLines;
+            const statement = atom.statement;
+            if (isUnconditionedInline) {
+                newLines = layOut('     A'.padEnd(KEYWORD_START), text);
+            } else {
+                const conditions = statement.conditionLines.map(index => after.lines[index]);
+                const isWhole = statement.keywords.length === 1 && text === atom.keyword.text && statement.keywordStart === KEYWORD_START;
+                newLines = [
+                    ...conditions,
+                    ...(isWhole
+                        ? statement.lineIndexes.map(index => after.lines[index])
+                        : layOut(after.lines[statement.index].substring(0, 16).padEnd(KEYWORD_START), text))
+                ];
+            }
+
+            // Keep the order of keywords with the same name, it decides which COLOR wins.
+            const isKept = (source) => !dropped.has(source);
+            const index = newAtoms.indexOf(atom);
+            const following = newAtoms.slice(index + 1)
+                .filter(other => other.name === atom.name)
+                .map(other => sourceAtoms.find(source => source.key === other.key && isKept(source)))
+                .find(source => source && source.statement !== main);
+            const replaced = sourceAtoms.find(source => source.name === atom.name && !isKept(source));
+            const previous = sourceAtoms.filter(source => source.name === atom.name && isKept(source)).pop();
+            if (following) {
+                insertionsFor(following.statement).before.push(...newLines);
+            } else if (replaced) {
+                insertionsFor(replaced.statement).after.push(...newLines);
+            } else {
+                insertionsFor(previous ? previous.statement : element.statements[element.statements.length - 1]).after.push(...newLines);
+            }
+        });
+
+        if (inlineKeywords.length > 0) {
+            mainKeywords = [...mainKeywords, ...inlineKeywords];
+        }
+
+        // Statements that lost keywords
+        element.statements.forEach(statement => {
+            const own = [...dropped].filter(atom => atom.statement === statement);
+            if (own.length === 0) {
+                return;
+            }
+            const keepKeywords = (statement === main ? mainKeywords : statement.keywords).map(keyword => {
+                const gone = own.filter(atom => atom.keyword === keyword);
+                if (gone.length === 0) {
+                    return keyword;
+                }
+                const codes = sourceAtoms.filter(atom => atom.keyword === keyword && !dropped.has(atom)).map(atom => atom.code);
+                return codes.length > 0 ? { ...keyword, text: `${keyword.name}(${codes.join(' ')})` } : null;
+            }).filter(Boolean);
+            if (statement === main) {
+                mainKeywords = keepKeywords;
+            } else if (keepKeywords.length === 0) {
+                statementLines.set(statement, []);
+            } else {
+                statementLines.set(statement, [
+                    ...statement.conditionLines.map(index => withoutCr(lines[index])),
+                    ...layOut(withoutCr(lines[statement.index]).substring(0, 16).padEnd(KEYWORD_START),
+                        keepKeywords.map(keyword => keyword.text).join(' '))
+                ]);
+            }
+        });
+    }
+
+    let mainLines;
+    if (mainKeywords === main.keywords) {
+        // Text and continuation lines exactly as they were
+        mainLines = [
+            head + mainLine.substring(main.keywordStart),
+            ...main.lineIndexes.slice(1).map(index => withoutCr(lines[index]))
+        ];
+    } else {
+        mainLines = layOut(head, mainKeywords.map(keyword => keyword.text).join(' '));
+    }
+    statementLines.set(main, [...conditionLines, ...mainLines]);
+
+    // Put it together. Comments between the statements stay where they are.
+    const owner = new Map();
+    element.statements.forEach(statement => {
+        [...statement.conditionLines, ...statement.lineIndexes].forEach(index => owner.set(index, statement));
+    });
+    const result = [];
+    const add = (newLines) => newLines.forEach(line => result.push(line + cr));
+    const written = new Set();
+    for (let i = element.start; i <= element.end; i++) {
+        const statement = owner.get(i);
+        if (!statement) {
+            result.push(lines[i]);
+            continue;
+        }
+        const insertions = inserted.get(statement);
+        if (!written.has(statement)) {
+            written.add(statement);
+            if (insertions) {
+                add(insertions.before);
+            }
+            if (statementLines.has(statement)) {
+                add(statementLines.get(statement));
+            }
+        }
+        if (!statementLines.has(statement)) {
+            result.push(lines[i]);
+        }
+        if (insertions && i === statement.lineIndexes[statement.lineIndexes.length - 1]) {
+            add(insertions.after);
+        }
+    }
+    return result;
+}
+
+
+/***/ }),
+/* 88 */
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   createFieldReferences: () => (/* binding */ createFieldReferences),
+/* harmony export */   getFieldReference: () => (/* binding */ getFieldReference),
+/* harmony export */   joinContinuationLines: () => (/* binding */ joinContinuationLines),
+/* harmony export */   parseReferenceOverride: () => (/* binding */ parseReferenceOverride)
+/* harmony export */ });
+/* harmony import */ var _parseDdsTypeSpecification_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(79);
+// Type and length of fields that are defined by reference (R in position 29).
+//
+// The DDS source only names the database field; the extension host finds its definition in
+// the sources of the project or on the IBM i. Definitions are kept here and never on the field objects,
+// because field objects are written back to the DDS source.
+
+
+const TYPE_LABELS = {
+    character: 'Character',
+    packed: 'Packed',
+    zoned: 'Zoned',
+    binary: 'Binary',
+    float: 'Float',
+    double: 'Double byte',
+    date: 'Date',
+    time: 'Time',
+    timestamp: 'Timestamp'
+};
+
+// Joins the lines of a continued keyword value. The last character of a continued line
+// is the continuation sign (+ or -), which is not part of the value.
+function joinContinuationLines(rawLines) {
+    const parts = rawLines.filter(line => line !== ')');
+    return parts
+        .map((line, index) => index < parts.length - 1 ? line.replace(/[+-]$/, '') : line)
+        .join('')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+// Reads what is specified next to the R in the fixed DDS columns:
+// 30-34 length, 35 data type, 36-37 decimals. Returns null if nothing is.
+function parseReferenceOverride(line) {
+    if ((line[28] || '').toUpperCase() !== 'R') {
+        return null;
+    }
+    const length = line.substring(29, 34).trim();
+    const typeChar = line.substring(34, 35).trim().toUpperCase();
+    const decimals = line.substring(35, 37).trim();
+    return length || typeChar || decimals ? { length, typeChar, decimals } : null;
+}
+
+function splitQualifiedName(token) {
+    const slash = token.indexOf('/');
+    return slash < 0 ? ['', token] : [token.substring(0, slash), token.substring(slash + 1)];
+}
+
+// Returns { key, field, file, library } or null if the reference is not to a database file.
+function getFieldReference(field, fileRef) {
+    let name = field.name;
+    let file = '';
+    let library = '';
+
+    if (field.reffld) {
+        if (field.reffld.fieldName !== undefined) {
+            name = field.reffld.fieldName;
+            file = field.reffld.file || '';
+            library = field.reffld.library || '';
+        } else {
+            const [fieldToken = '', fileToken = ''] = (field.reffld.raw || '').trim().split(/\s+/);
+            name = splitQualifiedName(fieldToken)[1];
+            [library, file] = splitQualifiedName(fileToken);
+        }
+    }
+    if (!file && fileRef && fileRef.raw) {
+        [library, file] = splitQualifiedName(fileRef.raw.trim().split(/\s+/)[0]);
+    }
+
+    name = (name || '').toUpperCase();
+    file = file.toUpperCase();
+    library = library.toUpperCase();
+    if (!name || !file || file === '*SRC') {
+        return null;
+    }
+    return { key: `${library}/${file}/${name}`, field: name, file, library };
+}
+
+function applyLengthOverride(length, override) {
+    if (!/^[+-]?\d+$/.test(override || '')) {
+        return length;
+    }
+    return /^[+-]/.test(override) ? length + parseInt(override, 10) : parseInt(override, 10);
+}
+
+function createFieldReferences({ postMessage, getFileRef }) {
+    const definitions = new Map(); // key -> definition
+    const missing = new Map(); // key -> why there is no definition
+    const requested = new Set();
+
+    function getDefinition(field) {
+        const reference = getFieldReference(field, getFileRef());
+        const base = reference ? definitions.get(reference.key) : null;
+        const override = field.referenceOverride || {};
+        const length = applyLengthOverride(base ? base.length : 0, override.length);
+        if (!(length > 0)) {
+            return null;
+        }
+
+        let decimals = base ? base.decimals : 0;
+        if (override.decimals) {
+            decimals = applyLengthOverride(decimals, override.decimals);
+        }
+        let dataType = base ? base.dataType : (override.decimals ? 'zoned' : 'character');
+        if (override.typeChar) {
+            const type = (0,_parseDdsTypeSpecification_js__WEBPACK_IMPORTED_MODULE_0__.parseDdsTypeSpecification)({
+                typeSpec: `${length}${override.typeChar}`,
+                hasDecimals: Boolean(override.decimals)
+            });
+            dataType = type ? type.dataType : dataType;
+        }
+        return { dataType, length, decimals, source: base ? base.source : '' };
+    }
+
+    return {
+        // The field as it has to be drawn. Only for display: never write the result to the source.
+        getDisplayField(field) {
+            if (!field || field.dataType !== 'reference') {
+                return field;
+            }
+            const definition = getDefinition(field);
+            return definition
+                ? { ...field, dataType: definition.dataType, length: definition.length, decimals: definition.decimals }
+                : field;
+        },
+
+        // Length, decimals and a description for the properties panel.
+        describe(field) {
+            if (!field || field.dataType !== 'reference') {
+                return null;
+            }
+            const reference = getFieldReference(field, getFileRef());
+            const definition = getDefinition(field);
+            const found = reference && definitions.get(reference.key);
+            const notes = [];
+
+            if (definition && (found || (field.referenceOverride && field.referenceOverride.typeChar))) {
+                const isNumeric = ['packed', 'zoned', 'binary', 'float'].includes(definition.dataType);
+                const size = isNumeric ? `${definition.length},${definition.decimals}` : `${definition.length}`;
+                notes.push(`${TYPE_LABELS[definition.dataType] || definition.dataType} ${size}`);
+            }
+            if (found) {
+                notes.push(`from ${found.source}`);
+            } else if (!reference) {
+                notes.push('The referenced field is not in a database file.');
+            } else {
+                notes.push(missing.get(reference.key) || 'Looking for the type and length...');
+            }
+            return {
+                length: definition ? definition.length : null,
+                decimals: definition ? definition.decimals : 0,
+                text: notes.join(' '),
+                chooseLocation: reference
+                    ? () => postMessage({ type: 'chooseReferenceLocation', reference })
+                    : null
+            };
+        },
+
+        // Asks the extension host for the definitions that are not known yet.
+        request(fields) {
+            const references = [];
+            for (const field of fields) {
+                const reference = field.dataType === 'reference' ? getFieldReference(field, getFileRef()) : null;
+                if (reference && !definitions.has(reference.key) && !missing.has(reference.key) && !requested.has(reference.key)) {
+                    requested.add(reference.key);
+                    references.push(reference);
+                }
+            }
+            if (references.length > 0) {
+                postMessage({ type: 'resolveReferences', references });
+            }
+        },
+
+        receive(message) {
+            requested.clear();
+            Object.entries(message.definitions).forEach(([key, definition]) => definitions.set(key, definition));
+            Object.entries(message.missing).forEach(([key, reason]) => missing.set(key, reason));
+        },
+
+        // A connection was made or a location was chosen: look everything up again.
+        reset() {
+            definitions.clear();
+            missing.clear();
+            requested.clear();
+        }
+    };
+}
+
+
+/***/ }),
+/* 89 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -46026,7 +45843,7 @@ function showNotification(options) {
 
 
 /***/ }),
-/* 87 */
+/* 90 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -46071,7 +45888,7 @@ function updateDocumentInEditor(options) {
 
 
 /***/ }),
-/* 88 */
+/* 91 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -46082,24 +45899,22 @@ __webpack_require__.r(__webpack_exports__);
 function buildVariableTypeAndUsageUI({
     field
 }) {
-    // Reference fields use DDS format: R <length> <usage>
+    // Reference fields: only what the source specifies next to the R is written, in its fixed
+    // columns (length 30-34, data type 35, decimals 36-37, usage 38). Everything else is
+    // taken from the referenced field by the compiler.
     if (field.dataType === 'reference') {
-        const refLength = Number.isFinite(field.decimals)
-            ? field.decimals
-            : (parseInt(field.decimals, 10) || 0);
-
+        const override = field.referenceOverride || {};
         let usageChar = 'O';
-        if (field.usage === 'I') {
-            usageChar = 'I';
-        } else if (field.usage === 'O') {
-            usageChar = 'O';
-        } else if (field.usage === 'B') {
-            usageChar = 'B';
+        if (/^[IOBHMP]$/.test(field.usage || '')) {
+            usageChar = field.usage;
         } else if (field.type === 'input') {
             usageChar = 'I';
         }
-
-        return `R ${refLength} ${usageChar}`;
+        const length = override.length || (field.decimals > 0 ? String(field.decimals) : '');
+        return length.padStart(5, ' ')
+            + (override.typeChar || ' ')
+            + (override.decimals || '').padStart(2, ' ')
+            + usageChar;
     }
 
     const isDate = field.dataType === 'date';
@@ -46117,9 +45932,9 @@ function buildVariableTypeAndUsageUI({
         if (hasExplicitShift) {
             typeChar = field.shift.trim();
         } else if (field.usage === 'I' || field.usage === 'B') {
-            typeChar = 'S';
+            typeChar = field.edtcde || field.edtwrd ? 'Y' : 'S';
         } else {
-            typeChar = '';
+            typeChar = ' '; // keeps the length in its columns
         }
     } else if (field.dataType === 'float') {
         typeChar = 'F';
@@ -46172,7 +45987,7 @@ function buildVariableTypeAndUsageUI({
 
 
 /***/ }),
-/* 89 */
+/* 92 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -46180,13 +45995,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   generateConstantFieldLinesUI: () => (/* binding */ generateConstantFieldLinesUI)
 /* harmony export */ });
+/* harmony import */ var _utils_ddsSource_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(87);
+
+
 // Generate constant field lines with continuation support AND indicators
 function generateConstantFieldLinesUI({
     field,
     IndicatorUtils
 }) {
-    const rowStr = field.row.toString().padStart(2, ' ');
-    const colStr = field.col.toString().padStart(2, ' ');
+    const position = (0,_utils_ddsSource_js__WEBPACK_IMPORTED_MODULE_0__.formatPosition)(field.row, field.col);
     const constantValue = field.value || 'TEXT';
 
     // DDS format: text starts at column 45
@@ -46318,11 +46135,11 @@ function generateConstantFieldLinesUI({
 
     // Build constant line(s) with indicator prefix
     // Format: "     A  03                           19 11'TEXT'"
-    const spacingAfterIndicators = ' '.repeat(21); // 21 spaces to reach column 38 (coordinates start at column 39)
+    const spacingAfterIndicators = ' '.repeat(20); // up to the position in columns 39-44
 
     if (constantValue.length <= maxCharsPerLine) {
         // Short constant - single line with indicators
-        lines.push(`     A${indicatorPrefix}${spacingAfterIndicators}${rowStr} ${colStr}'${constantValue}'`);
+        lines.push(`     A${indicatorPrefix}${spacingAfterIndicators}${position}'${constantValue}'`);
     } else {
         // Long constant - split into multiple lines with dash continuation
         let remainingText = constantValue;
@@ -46335,7 +46152,7 @@ function generateConstantFieldLinesUI({
 
             if (isFirstLine) {
                 // First line: includes indicators, row, column, text from column 45
-                lines.push(`     A${indicatorPrefix}${spacingAfterIndicators}${rowStr} ${colStr}'${chunk}${hasContinuation ? '-' : '\''}`);
+                lines.push(`     A${indicatorPrefix}${spacingAfterIndicators}${position}'${chunk}${hasContinuation ? '-' : '\''}`);
                 isFirstLine = false;
             } else {
                 // Continuation lines: NO indicators, text starts at column 45, NO opening quote
@@ -46349,7 +46166,7 @@ function generateConstantFieldLinesUI({
 
 
 /***/ }),
-/* 90 */
+/* 93 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -46388,12 +46205,6 @@ function generateFieldDspatrLinesUI({
             }
 
             activeAttributes.forEach(attrName => generatedAttributes.add(attrName));
-
-            const groupIsUnchanged = activeAttributes.length === group.attributes.length;
-            if (group.originalLine && groupIsUnchanged && !field.attributeIndicatorsModified) {
-                lines.push(group.originalLine);
-                continue;
-            }
 
             const firstIndicatorData = getIndicatorData(activeAttributes[0]);
             const groupHasSharedIndicators = activeAttributes.every(attrName =>
@@ -46452,18 +46263,10 @@ function generateFieldDspatrLinesUI({
         // Individual format: one DSPATR per line
         for (const [attrName, ddsCode] of Object.entries(DSPATR_ATTRIBUTE_MAP)) {
             if (field.attributes[attrName]) {
-                // Preserve original line(s) if indicators haven't changed (now an array)
-                if (field.originalAttrLines && field.originalAttrLines[attrName] && !field.attributeIndicatorsModified && Array.isArray(field.originalAttrLines[attrName])) {
-                    Logger.dds(`Preserving ${field.originalAttrLines[attrName].length} original DSPATR line(s) for ${attrName}`);
-                    lines.push(...field.originalAttrLines[attrName]);
-                } else {
-                    Logger.dds(`Generating new DSPATR line(s) for ${attrName}`);
-                    const indicatorData = field.attributeIndicators && field.attributeIndicators[attrName] ? field.attributeIndicators[attrName] : [];
-                    const generated = generateDdsLineWithIndicators(`DSPATR(${ddsCode})`, indicatorData);
-                    // Split by newline in case generateDdsLineWithIndicators returns multiple lines (OR groups)
-                    const generatedLines = generated.split('\n');
-                    lines.push(...generatedLines);
-                }
+                Logger.dds(`Generating DSPATR line(s) for ${attrName}`);
+                const indicatorData = field.attributeIndicators && field.attributeIndicators[attrName] ? field.attributeIndicators[attrName] : [];
+                // May be multiple lines if OR groups exist
+                lines.push(...generateDdsLineWithIndicators(`DSPATR(${ddsCode})`, indicatorData).split('\n'));
             }
         }
     }
@@ -46473,7 +46276,7 @@ function generateFieldDspatrLinesUI({
 
 
 /***/ }),
-/* 91 */
+/* 94 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -46498,15 +46301,8 @@ function generateFieldColorLinesUI({
         field.colors.forEach(color => {
             const indicatorData = field.colorIndicators && field.colorIndicators[color] ? field.colorIndicators[color] : [];
 
-            // Check if we should preserve original lines (originalColorLines is now an array)
-            if (field.originalColorLines && field.originalColorLines[color] && !field.colorIndicatorsModified && Array.isArray(field.originalColorLines[color])) {
-                Logger.dds(`Preserving ${field.originalColorLines[color].length} original COLOR line(s) for ${color}`);
-                lines.push(...field.originalColorLines[color]);
-            } else {
-                // Generate new line(s) - may be multiple if OR groups exist
-                const generated = generateDdsLineWithIndicators(`COLOR(${color})`, indicatorData);
-                lines.push(generated);
-            }
+            // May be multiple lines if OR groups exist
+            lines.push(generateDdsLineWithIndicators(`COLOR(${color})`, indicatorData));
         });
     } else if (field.color) {
         // Single color - check if it has indicators
@@ -46518,12 +46314,7 @@ function generateFieldColorLinesUI({
 
         if (hasIndicators) {
             // Has indicators - must be on separate line
-            if (field.originalColorLines && field.originalColorLines[field.color] && !field.colorIndicatorsModified && Array.isArray(field.originalColorLines[field.color])) {
-                lines.push(...field.originalColorLines[field.color]);
-            } else {
-                const generated = generateDdsLineWithIndicators(`COLOR(${field.color})`, indicatorData);
-                lines.push(generated);
-            }
+            lines.push(generateDdsLineWithIndicators(`COLOR(${field.color})`, indicatorData));
         }
         // If no indicators, return empty array (will be added inline)
     }
@@ -46533,7 +46324,7 @@ function generateFieldColorLinesUI({
 
 
 /***/ }),
-/* 92 */
+/* 95 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -46589,7 +46380,7 @@ function generateFieldCheckLinesUI({
 
 
 /***/ }),
-/* 93 */
+/* 96 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -46623,7 +46414,7 @@ function generateFieldEdtcdeLinesUI({
 
 
 /***/ }),
-/* 94 */
+/* 97 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -46666,7 +46457,7 @@ function generateFieldEditKeywordsLinesUI({
 
 
 /***/ }),
-/* 95 */
+/* 98 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -46733,7 +46524,7 @@ function generateFieldValuesLinesUI({ field }) {
 
 
 /***/ }),
-/* 96 */
+/* 99 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -46768,7 +46559,7 @@ function generateFieldDftLinesUI({
 
 
 /***/ }),
-/* 97 */
+/* 100 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -46819,7 +46610,7 @@ function generateFieldDftvalLinesUI({
 
 
 /***/ }),
-/* 98 */
+/* 101 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -46856,7 +46647,7 @@ function generateFieldCntfldLinesUI({
 
 
 /***/ }),
-/* 99 */
+/* 102 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -46985,7 +46776,7 @@ function generateFieldErrmsgLinesUI({ field, generateDdsLineWithIndicators }) {
 
 
 /***/ }),
-/* 100 */
+/* 103 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -47077,7 +46868,7 @@ function generateFieldMsgidLinesUI({ field }) {
 
 
 /***/ }),
-/* 101 */
+/* 104 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -47147,7 +46938,7 @@ function generateFieldReffldLinesUI({ field }) {
 
 
 /***/ }),
-/* 102 */
+/* 105 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -47247,7 +47038,7 @@ function generateFieldTextLinesUI({ field }) {
 
 
 /***/ }),
-/* 103 */
+/* 106 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -47305,14 +47096,11 @@ function generateDdsLineWithIndicatorsUI({
                         prefixSpaces = firstIsNegative ? '' : ' ';
                     }
 
-                    // targetWidth must be 36 for AO to compensate for the extra character
-                    const targetWidth = prefix === 'AO' ? 36 : 37;
-                    const spacesNeeded = Math.max(1, targetWidth - indPart.length);
 
                     // Only add keyword on the LAST line of the LAST group
                     const isLastChunkOfLastGroup = groupIndex === groups.length - 1 && chunkIndex === numChunks - 1;
                     if (isLastChunkOfLastGroup) {
-                        lines.push(`     ${prefix}${prefixSpaces}${indPart}${' '.repeat(spacesNeeded)}${keyword}`);
+                        lines.push(`     ${prefix}${prefixSpaces}${indPart}`.padEnd(44) + keyword);
                     } else {
                         lines.push(`     ${prefix}${prefixSpaces}${indPart}`);
                     }
@@ -47329,13 +47117,10 @@ function generateDdsLineWithIndicatorsUI({
                     prefixSpaces = firstIsNegative ? '' : ' ';
                 }
 
-                // targetWidth must be 36 for AO to compensate for the extra character
-                const targetWidth = prefix === 'AO' ? 36 : 37;
-                const spacesNeeded = Math.max(1, targetWidth - indPart.length);
 
                 // Only add keyword on the LAST group
                 if (groupIndex === groups.length - 1) {
-                    lines.push(`     ${prefix}${prefixSpaces}${indPart}${' '.repeat(spacesNeeded)}${keyword}`);
+                    lines.push(`     ${prefix}${prefixSpaces}${indPart}`.padEnd(44) + keyword);
                 } else {
                     lines.push(`     ${prefix}${prefixSpaces}${indPart}`);
                 }
@@ -47366,9 +47151,7 @@ function generateDdsLineWithIndicatorsUI({
 
                 if (isLastChunk) {
                     // Last chunk - add keyword
-                    const targetWidth = firstIsNegative ? 37 : 36;
-                    const spacesNeeded = Math.max(1, targetWidth - indPart.length);
-                    lines.push(`     A${prefixSpaces}${indPart}${' '.repeat(spacesNeeded)}${keyword}`);
+                    lines.push(`     A${prefixSpaces}${indPart}`.padEnd(44) + keyword);
                 } else {
                     // Not last chunk - just indicators
                     lines.push(`     A${prefixSpaces}${indPart}`);
@@ -47381,9 +47164,7 @@ function generateDdsLineWithIndicatorsUI({
         const indPart = IndicatorUtils.formatForDds(finalIndicators);
         const firstIsNegative = finalIndicators[0]?.not;
         const prefixSpaces = firstIsNegative ? ' ' : '  ';
-        const targetWidth = firstIsNegative ? 37 : 36;
-        const spacesNeeded = Math.max(1, targetWidth - indPart.length);
-        return `     A${prefixSpaces}${indPart}${' '.repeat(spacesNeeded)}${keyword}`;
+        return `     A${prefixSpaces}${indPart}`.padEnd(44) + keyword;
     }
 
     return `     A                                      ${keyword}`;
@@ -47391,7 +47172,7 @@ function generateDdsLineWithIndicatorsUI({
 
 
 /***/ }),
-/* 104 */
+/* 107 */
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";

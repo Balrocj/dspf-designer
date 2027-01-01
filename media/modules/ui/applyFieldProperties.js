@@ -235,6 +235,15 @@
                 }
             }
 
+            if (field.dataType === 'reference') {
+                // The panel shows the length and decimals of the referenced field; they are not in the source.
+                const wasReference = oldField.dataType === 'reference';
+                field.length = wasReference ? oldField.length : 0;
+                field.decimals = wasReference ? oldField.decimals : 0;
+            } else {
+                delete field.referenceOverride;
+            }
+
             const shiftSelect = document.getElementById('prop-shift');
             const isShiftReadOnlyForZonedOutputOnly = field.dataType === 'zoned' && field.usage === 'O';
 
@@ -313,10 +322,9 @@
             }
         }
 
-        if (field.type !== 'constant' && field.usage !== 'O') {
-            const dataTypeForChecks = field.dataType;
-            const isCharCheck = dataTypeForChecks === 'character' || dataTypeForChecks === 'double';
-            const isNumericCheck = ['packed', 'zoned', 'float'].includes(dataTypeForChecks);
+        const isCharCheck = ['character', 'double', 'date', 'time', 'timestamp'].includes(field.dataType);
+        const isNumericCheck = ['packed', 'zoned', 'float'].includes(field.dataType);
+        if (field.type !== 'constant' && field.usage !== 'O' && (isCharCheck || isNumericCheck)) {
             const newCheckOptions = {};
             const applyCheckValue = (id, code) => {
                 const el = document.getElementById(id);
@@ -370,7 +378,7 @@
             if (checkIndicatorsModified) {
                 field.checkIndicatorsModified = true;
             }
-        } else {
+        } else if (oldField.dataType !== field.dataType || oldField.usage !== field.usage) {
             delete field.checkOptions;
             delete field.checkIndicators;
         }
@@ -379,24 +387,35 @@
         const valuesListInput = document.getElementById('prop-values-list');
         const valuesIsCharType = ['character', 'double'].includes(field.dataType);
         const valuesIsNumericType = ['numeric', 'zoned', 'packed', 'float', 'binary'].includes(field.dataType);
+        // What the panel does not offer for this kind of field is not changed.
+        const isSameKind = oldField.dataType === field.dataType && oldField.usage === field.usage;
+        const oldValues = oldField.values || '';
+        const shownValues = (oldValues.match(/'(?:''|[^'])*'/g) || []).map(token => token.slice(1, -1).replace(/''/g, "'"));
+        const valuesAreUnchanged = Boolean(valuesEnabledCheckbox && valuesListInput && valuesEnabledCheckbox.checked)
+            && oldValues !== ''
+            && valuesListInput.value === (shownValues.length > 0 ? shownValues.join('\n') : oldValues);
         const canUseValues = field.type !== 'constant'
             && field.type !== 'keyword'
             && !field.isKeyword
             && (field.usage === 'I' || field.usage === 'B')
             && (valuesIsCharType || valuesIsNumericType);
 
-        if (canUseValues && valuesEnabledCheckbox && valuesEnabledCheckbox.checked && valuesListInput) {
-            const rawInput = valuesListInput.value.trim();
+        if (canUseValues ? valuesAreUnchanged : isSameKind) {
+            field.values = oldField.values;
+        } else if (canUseValues && valuesEnabledCheckbox && valuesEnabledCheckbox.checked && valuesListInput) {
+            const rawInput = valuesListInput.value;
             if (rawInput) {
                 const hasQuotedTokens = /'(?:''|[^'])*'/.test(rawInput);
                 if (hasQuotedTokens) {
                     const quotedTokens = rawInput.match(/'(?:''|[^'])*'/g) || [];
                     field.values = quotedTokens.join(' ');
+                } else if (valuesIsNumericType && /^[\s\d+.,-]+$/.test(rawInput)) {
+                    field.values = rawInput.trim().split(/\s+/).join(' ');
                 } else {
                     const lines = rawInput
                         .split(/\r?\n/)
-                        .map(value => value.trim())
                         .filter(value => value.length > 0)
+                        .map(value => value.trim() || value) // a blank can be an allowed value
                         .map(value => `'${value.replace(/'/g, "''")}'`);
 
                     if (lines.length > 0) {
@@ -502,7 +521,7 @@
             } else {
                 delete field.edtcde;
             }
-        } else {
+        } else if (field.dataType !== 'reference') {
             delete field.edtcde;
         }
 
@@ -520,7 +539,7 @@
             } else {
                 delete field.edtwrd;
             }
-        } else {
+        } else if (field.dataType !== 'reference') {
             delete field.edtwrd;
         }
 
@@ -531,7 +550,7 @@
             } else {
                 delete field.edtmsk;
             }
-        } else {
+        } else if (field.dataType !== 'reference') {
             delete field.edtmsk;
         }
 
@@ -798,12 +817,20 @@
             ? String(field.edtcde.value).trim().toUpperCase()
             : '';
         const edtcdeCodesThatForceYShift = ['1', '2', '3', 'A', 'B', 'C', 'D', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q'];
-        const appliesAutoShiftRule = field.type !== 'constant'
+        const editKeywordOf = ({ edtcde, edtwrd }) => (edtcde && edtcde.value) || (edtwrd && edtwrd.value) || '';
+        const affectsShift = oldField.dataType !== field.dataType
+            || oldField.usage !== field.usage
+            || editKeywordOf(oldField) !== editKeywordOf(field);
+        const appliesAutoShiftRule = affectsShift
+            && field.type !== 'constant'
             && field.dataType === 'zoned'
             && (field.usage === 'O' || field.usage === 'B');
 
         if (appliesAutoShiftRule) {
-            if (edtcdeForShift === 'Z') {
+            if (field.usage === 'B' && editKeywordOf(field)) {
+                field.shift = 'Y';
+                Logger.debug('Shift forced to Y: a zoned Both field can only be edited with it');
+            } else if (edtcdeForShift === 'Z') {
                 delete field.shift;
                 Logger.debug('Shift cleared for EDTCDE(Z) on zoned Output/Both field');
             } else if (edtcdeCodesThatForceYShift.includes(edtcdeForShift)) {

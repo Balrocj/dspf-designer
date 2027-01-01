@@ -2,8 +2,7 @@ export function getFreshFieldFromDds({
     field,
     Logger,
     getCurrentDocument,
-    getCurrentRecord,
-    parseDspfForPreview,
+    readFieldFromSource,
     getFields,
     updateFieldAtIndex
 }) {
@@ -18,14 +17,7 @@ export function getFreshFieldFromDds({
 
     Logger.debug(`Re-parsing field ${field.name} from DDS to get fresh indicator data`);
 
-    const parsedData = parseDspfForPreview(currentDocument, getCurrentRecord ? getCurrentRecord() : null);
-
-    const freshField = parsedData.fields.find(f =>
-        f.name === field.name &&
-        f.row === field.row &&
-        f.col === field.col &&
-        f.type === field.type
-    );
+    const freshField = readFieldFromSource(field);
 
     if (freshField) {
         freshField.id = field.id;

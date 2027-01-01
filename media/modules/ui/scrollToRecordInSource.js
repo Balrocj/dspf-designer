@@ -19,7 +19,7 @@ export function scrollToRecordInSource(options) {
 
     for (let i = 0; i < lines.length; i++) {
         const line = lines[i];
-        const recordMatch = line.match(/^\s*A\*?\s+R\s+(\w+)/i);
+        const recordMatch = line.match(/^\s*A\*?\s+R\s+([\w@#$]+)/i);
         if (recordMatch && recordMatch[1].toUpperCase() === currentRecord.toUpperCase()) {
             recordLineIndex = i;
             break;

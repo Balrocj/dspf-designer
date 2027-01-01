@@ -1,9 +1,10 @@
+import { isRecordLine } from '../utils/ddsLine.js';
 // Get the type of the current record (SFLCTL, SFL, or SCREEN)
 export function getRecordType({ recordName, currentDocument }) {
     const lines = currentDocument.split('\n');
     for (let i = 0; i < lines.length; i++) {
         const line = lines[i];
-        if (line.includes(`R ${recordName}`) || line.includes(`R  ${recordName}`)) {
+        if (isRecordLine(line, recordName)) {
             // Check keywords on the same line first
             if (line.includes('SFLCTL')) {return 'SFLCTL';}
             if (line.includes('SFL')) {return 'SFL';}
@@ -13,7 +14,7 @@ export function getRecordType({ recordName, currentDocument }) {
             for (let j = i + 1; j < lines.length; j++) {
                 const nextLine = lines[j];
                 // Stop if we hit another record declaration
-                if (nextLine.match(/^\s{5}A\s+R\s+\w+/)) {
+                if (nextLine.match(/^\s{5}A\s+R\s+[\w@#$]+/)) {
                     break;
                 }
                 // Check for keywords in continuation lines (any keyword that determines record type)

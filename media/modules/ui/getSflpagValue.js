@@ -1,3 +1,4 @@
+import { isRecordLine } from '../utils/ddsLine.js';
 export function getSflpagValue(options) {
     const {
         sflctlRecordName,
@@ -21,7 +22,7 @@ export function getSflpagValue(options) {
     for (let i = 0; i < lines.length; i++) {
         const trimmed = lines[i].trim();
 
-        if (trimmed.includes(`R ${sflctlRecordName}`) || trimmed.includes(`R  ${sflctlRecordName}`)) {
+        if (isRecordLine(trimmed, sflctlRecordName)) {
             if (trimmed.includes('SFLCTL(')) {
                 inSflctlRecord = true;
                 continue;
@@ -29,7 +30,7 @@ export function getSflpagValue(options) {
 
             for (let j = i + 1; j < lines.length; j++) {
                 const nextLine = lines[j].trim();
-                if (nextLine.match(/^A\s+R\s+\w+/)) {
+                if (nextLine.match(/^A\s+R\s+[\w@#$]+/)) {
                     break;
                 }
                 if (nextLine.includes('SFLCTL(')) {
@@ -40,7 +41,7 @@ export function getSflpagValue(options) {
             continue;
         }
 
-        if (inSflctlRecord && trimmed.match(/^A\s+R\s+\w+/)) {
+        if (inSflctlRecord && trimmed.match(/^A\s+R\s+[\w@#$]+/)) {
             break;
         }
 

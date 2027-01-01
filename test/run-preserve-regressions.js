@@ -14,7 +14,12 @@ const tests = [
     'run-window-comment-ignore.js',
     'run-sfl-multiline-rowspan.js',
     'run-keyword-position-preservation.js',
-    'run-mixed-dspatr-groups-regression.js'
+    'run-mixed-dspatr-groups-regression.js',
+    'run-field-reference-resolution.js',
+    'run-local-reference-lookup.js',
+    'run-drag-distance.js',
+    'run-source-write-back.js',
+    'run-remove-attributes.js'
 ];
 
 function runOne(scriptName) {

@@ -1,24 +1,22 @@
 export function buildVariableTypeAndUsageUI({
     field
 }) {
-    // Reference fields use DDS format: R <length> <usage>
+    // Reference fields: only what the source specifies next to the R is written, in its fixed
+    // columns (length 30-34, data type 35, decimals 36-37, usage 38). Everything else is
+    // taken from the referenced field by the compiler.
     if (field.dataType === 'reference') {
-        const refLength = Number.isFinite(field.decimals)
-            ? field.decimals
-            : (parseInt(field.decimals, 10) || 0);
-
+        const override = field.referenceOverride || {};
         let usageChar = 'O';
-        if (field.usage === 'I') {
-            usageChar = 'I';
-        } else if (field.usage === 'O') {
-            usageChar = 'O';
-        } else if (field.usage === 'B') {
-            usageChar = 'B';
+        if (/^[IOBHMP]$/.test(field.usage || '')) {
+            usageChar = field.usage;
         } else if (field.type === 'input') {
             usageChar = 'I';
         }
-
-        return `R ${refLength} ${usageChar}`;
+        const length = override.length || (field.decimals > 0 ? String(field.decimals) : '');
+        return length.padStart(5, ' ')
+            + (override.typeChar || ' ')
+            + (override.decimals || '').padStart(2, ' ')
+            + usageChar;
     }
 
     const isDate = field.dataType === 'date';
@@ -36,9 +34,9 @@ export function buildVariableTypeAndUsageUI({
         if (hasExplicitShift) {
             typeChar = field.shift.trim();
         } else if (field.usage === 'I' || field.usage === 'B') {
-            typeChar = 'S';
+            typeChar = field.edtcde || field.edtwrd ? 'Y' : 'S';
         } else {
-            typeChar = '';
+            typeChar = ' '; // keeps the length in its columns
         }
     } else if (field.dataType === 'float') {
         typeChar = 'F';

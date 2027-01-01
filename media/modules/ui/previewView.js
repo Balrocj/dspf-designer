@@ -3,6 +3,7 @@ export function updatePreviewView(options) {
         Logger,
         ScreenCoordinates,
         parseDspfForPreview,
+        getDisplayField = (value) => value,
         generateWindowFieldHtml,
         generateFieldHtml,
         setupPreviewDisplaySizeListeners,
@@ -82,6 +83,7 @@ export function updatePreviewView(options) {
             field.recordName === currentRecord &&
             !field.isBackgroundRecord
         )
+        .map(field => getDisplayField(field))
         .map(field => [`${field.recordName || ''}|${field.name}|${field.dataType}|${field.length}|${field.decimals}`, field])
     ).values());
 

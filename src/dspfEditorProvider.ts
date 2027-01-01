@@ -1,5 +1,15 @@
 import * as vscode from 'vscode';
 import * as path from 'path';
+import { ReferenceLookup, ReferenceSession } from './referenceLookup';
+import { CatalogConnection } from './referenceResolver';
+
+/** The part of the Code for IBM i API that is used here. */
+interface CodeForIbmi {
+	instance: {
+		getConnection(): CatalogConnection | undefined;
+		subscribe?(context: vscode.ExtensionContext, event: 'connected', name: string, func: () => void): void;
+	};
+}
 
 /**
  * Provider for DSPF files with visual designer interface
@@ -8,7 +18,40 @@ import * as path from 'path';
 			private readonly queuedOpenModes = new Map<string, { mode: 'designer' | 'preview'; recordName?: string }>();
 			private readonly resolvedOpenModes = new Map<string, 'designer' | 'preview'>();
 
-	constructor(private readonly context: vscode.ExtensionContext) { }
+			private readonly openWebviews = new Set<vscode.Webview>();
+			private codeForIbmi: CodeForIbmi | undefined;
+			private readonly referenceLookup: ReferenceLookup;
+
+	constructor(private readonly context: vscode.ExtensionContext) {
+		this.referenceLookup = new ReferenceLookup(
+			context.workspaceState,
+			async () => (await this.getCodeForIbmi())?.instance.getConnection(),
+			() => this.refreshReferences()
+		);
+	}
+
+	/**
+	 * Let all open designers look up their referenced fields again
+	 */
+	private refreshReferences(): void {
+		this.openWebviews.forEach(webview => webview.postMessage({ type: 'referenceSourcesChanged' }));
+	}
+
+	/**
+	 * Get the API of Code for IBM i, if that extension is installed
+	 */
+	private async getCodeForIbmi(): Promise<CodeForIbmi | undefined> {
+		if (!this.codeForIbmi) {
+			const extension = vscode.extensions.getExtension<CodeForIbmi>('halcyontechltd.code-for-ibmi');
+			const api = extension && await extension.activate();
+			if (api?.instance && !this.codeForIbmi) {
+				this.codeForIbmi = api;
+				// Designers that are already open can show referenced fields once there is a connection.
+				api.instance.subscribe?.(this.context, 'connected', 'Resolve referenced DSPF fields', () => this.refreshReferences());
+			}
+		}
+		return this.codeForIbmi;
+	}
 
 		public queueOpenMode(uri: vscode.Uri, mode: 'designer' | 'preview', recordName?: string): void {
 			this.queuedOpenModes.set(uri.toString(), { mode, recordName });
@@ -154,7 +197,11 @@ import * as path from 'path';
 		// Handle messages from the webview
 		let suppressedSourceEchoContent: string | null = null;
 		let suppressSourceEchoUntil = 0;
+		const webview = webviewPanel.webview;
+		const referenceSession = new ReferenceSession(document.uri);
+		this.openWebviews.add(webview);
 		webviewPanel.onDidDispose(() => {
+			this.openWebviews.delete(webview);
 			this.resolvedOpenModes.delete(document.uri.toString());
 		});
 		const messageSubscription = webviewPanel.webview.onDidReceiveMessage(async (message) => {
@@ -263,6 +310,16 @@ import * as path from 'path';
 					console.log('🚪 Exiting Designer and returning to text editor');
 					await vscode.commands.executeCommand('workbench.action.closeActiveEditor');
 					await vscode.commands.executeCommand('vscode.open', document.uri);
+					break;
+				case 'resolveReferences':
+					webviewPanel.webview.postMessage({
+						type: 'referenceDefinitions',
+						...await this.referenceLookup.resolve(referenceSession, message.references)
+					});
+					void this.referenceLookup.askForMissing(referenceSession);
+					break;
+				case 'chooseReferenceLocation':
+					await this.referenceLookup.chooseForField(referenceSession, message.reference);
 					break;
 				case 'zoomChanged':
 					if (typeof message.zoom === 'number' && Number.isFinite(message.zoom)) {
@@ -1076,8 +1133,8 @@ import * as path from 'path';
 			const line = lines[i].trim();
 			
 			// Look for record format declarations: A          R RECORDNAME
-			if (line.match(/^.{0,5}A\s+R\s+\w+/)) {
-				const match = line.match(/^.{0,5}A\s+R\s+(\w+)(.*)$/);
+			if (line.match(/^.{0,5}A\s+R\s+[\w@#$]+/)) {
+				const match = line.match(/^.{0,5}A\s+R\s+([\w@#$]+)(.*)$/);
 				if (match) {
 					const recordName = match[1];
 					let attributes = match[2].trim();
@@ -1085,7 +1142,7 @@ import * as path from 'path';
 					// Find the end of this record (next record or end of file)
 					let lineEnd = lines.length - 1;
 					for (let j = i + 1; j < lines.length; j++) {
-						if (lines[j].trim().match(/^.{0,5}A\s+R\s+\w+/)) {
+						if (lines[j].trim().match(/^.{0,5}A\s+R\s+[\w@#$]+/)) {
 							lineEnd = j - 1;
 							break;
 						}

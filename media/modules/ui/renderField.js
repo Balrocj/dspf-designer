@@ -5,7 +5,8 @@ export function renderField(options) {
         ScreenCoordinates,
         getCurrentDisplaySize,
         setupFieldElement,
-        getFieldDisplayText
+        getFieldDisplayText,
+        getDisplayField = (value) => value
     } = options;
 
     const canvas = document.getElementById('fields-container');
@@ -15,7 +16,8 @@ export function renderField(options) {
     }
 
     // Calculate line wrapping for character fields that exceed screen width
-    const segments = ScreenCoordinates.calculateFieldWrapping(field, getCurrentDisplaySize());
+    const displayField = getDisplayField(field);
+    const segments = ScreenCoordinates.calculateFieldWrapping(displayField, getCurrentDisplaySize());
 
     if (segments.length === 1) {
         // Single line field - render normally
@@ -47,8 +49,8 @@ export function renderField(options) {
             fieldElement.style.width = `${segment.length * 8}px`;
 
             // Update content to show only this segment
-            const fieldLength = field.length || 10;
-            const fullDisplayValue = getFieldDisplayText(field, fieldLength);
+            const fieldLength = displayField.length || 10;
+            const fullDisplayValue = getFieldDisplayText(displayField, fieldLength);
             const startOffset = segments.slice(0, index).reduce((sum, seg) => sum + seg.length, 0);
             const segmentValue = fullDisplayValue.substring(startOffset, startOffset + segment.length);
             fieldElement.textContent = segmentValue;

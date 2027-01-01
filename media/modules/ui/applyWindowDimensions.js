@@ -1,3 +1,4 @@
+import { isRecordLine } from '../utils/ddsLine.js';
 export function applyWindowDimensions(options) {
     const {
         Logger,
@@ -35,12 +36,12 @@ export function applyWindowDimensions(options) {
     for (let i = 0; i < lines.length; i++) {
         const line = lines[i];
 
-        if (line.includes(`R ${currentRecord}`) || line.includes(`R  ${currentRecord}`)) {
+        if (isRecordLine(line, currentRecord)) {
             inTargetRecord = true;
             continue;
         }
 
-        if (inTargetRecord && line.match(/^\s*A\s+R\s+\w+/)) {
+        if (inTargetRecord && line.match(/^\s*A\s+R\s+[\w@#$]+/)) {
             break;
         }
 

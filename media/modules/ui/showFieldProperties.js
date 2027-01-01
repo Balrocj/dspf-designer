@@ -8,7 +8,8 @@ export function showFieldProperties({
     setIndicatorButtonState,
     indicatorConfigurations,
     applyFieldProperties,
-    deleteField
+    deleteField,
+    referenceInfo = null
 }) {
     const propertiesPanel = document.getElementById('field-properties');
 
@@ -305,6 +306,7 @@ export function showFieldProperties({
                             <option value="double" ${normalizedDataTypeForUi === 'double' ? 'selected' : ''}>Double Byte</option>
                         </select>
                     </div>
+                    ${referenceInfo ? '<div class="property-group" id="prop-reference-info" style="font-size: 12px; opacity: 0.8;"></div>' : ''}
                     <div class="property-group">
                         <label>Shift</label>
                         <select id="prop-shift">
@@ -322,12 +324,12 @@ export function showFieldProperties({
                     </div>
                     <div class="property-group">
                         <label>Length</label>
-                        <input type="number" id="prop-length" value="${field.length || ''}" min="1" max="9999" ${(field.type === 'constant' || field.dataType === 'reference' || field.dataType === 'date' || field.dataType === 'time' || field.dataType === 'timestamp') ? 'readonly style="background-color: #2d2d2d; cursor: not-allowed;"' : ''} />
+                        <input type="number" id="prop-length" value="${(referenceInfo ? referenceInfo.length : field.length) || ''}" min="1" max="9999" ${(field.type === 'constant' || field.dataType === 'reference' || field.dataType === 'date' || field.dataType === 'time' || field.dataType === 'timestamp') ? 'readonly style="background-color: #2d2d2d; cursor: not-allowed;"' : ''} />
                     </div>
                     ${field.type !== 'constant' ? `
                     <div class="property-group">
                         <label>Decimals</label>
-                        <input type="number" id="prop-decimals" value="${field.decimals || 0}" min="0" ${(field.dataType === 'character' || field.dataType === 'reference' || field.dataType === 'double' || field.dataType === 'date' || field.dataType === 'time' || field.dataType === 'timestamp') ? 'readonly style="background-color: #2d2d2d; cursor: not-allowed;"' : ''} />
+                        <input type="number" id="prop-decimals" value="${(referenceInfo ? referenceInfo.decimals : field.decimals) || 0}" min="0" ${(field.dataType === 'character' || field.dataType === 'reference' || field.dataType === 'double' || field.dataType === 'date' || field.dataType === 'time' || field.dataType === 'timestamp') ? 'readonly style="background-color: #2d2d2d; cursor: not-allowed;"' : ''} />
                     </div>
                     ` : ''}
                     ${field.type === 'constant' ? `
@@ -1105,6 +1107,22 @@ export function showFieldProperties({
             lengthInput.value = '8';
         } else if (type === 'timestamp') {
             lengthInput.value = '26';
+        }
+    }
+
+    const referenceInfoElement = document.getElementById('prop-reference-info');
+    if (referenceInfo && referenceInfoElement) {
+        referenceInfoElement.textContent = referenceInfo.text;
+        if (referenceInfo.chooseLocation) {
+            const chooseLink = document.createElement('a');
+            chooseLink.href = '#';
+            chooseLink.textContent = 'Choose location...';
+            chooseLink.style.display = 'block';
+            chooseLink.addEventListener('click', (event) => {
+                event.preventDefault();
+                referenceInfo.chooseLocation();
+            });
+            referenceInfoElement.appendChild(chooseLink);
         }
     }
 

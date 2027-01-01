@@ -1,3 +1,4 @@
+import { isRecordLine } from '../utils/ddsLine.js';
 export function loadFunctionKeys(options) {
     const { getCurrentDocument, getCurrentRecord, createFunctionKeyRow } = options;
     const container = document.getElementById('function-keys-list');
@@ -11,12 +12,12 @@ export function loadFunctionKeys(options) {
     const functionKeysMap = {};
 
     for (let line of lines) {
-        if (line.includes(`R ${currentRecord}`) || line.includes(`R  ${currentRecord}`)) {
+        if (isRecordLine(line, currentRecord)) {
             inTargetRecord = true;
             continue;
         }
 
-        if (inTargetRecord && line.match(/^\s*A\s+R\s+\w+/)) {
+        if (inTargetRecord && line.match(/^\s*A\s+R\s+[\w@#$]+/)) {
             break;
         }
 
@@ -149,14 +150,14 @@ export function saveFunctionKeys(options) {
     for (let i = 0; i < lines.length; i++) {
         const line = lines[i];
 
-        if (line.includes(`R ${currentRecord}`) || line.includes(`R  ${currentRecord}`)) {
+        if (isRecordLine(line, currentRecord)) {
             inTargetRecord = true;
             recordStartIndex = i;
             recordLineIndex = i;
             continue;
         }
 
-        if (inTargetRecord && line.match(/^\s*A\s+R\s+\w+/)) {
+        if (inTargetRecord && line.match(/^\s*A\s+R\s+[\w@#$]+/)) {
             insertIndex = i;
             break;
         }
