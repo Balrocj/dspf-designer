@@ -1,10 +1,11 @@
+import { formatPosition } from '../utils/ddsSource.js';
+
 // Generate constant field lines with continuation support AND indicators
 export function generateConstantFieldLinesUI({
     field,
     IndicatorUtils
 }) {
-    const rowStr = field.row.toString().padStart(2, ' ');
-    const colStr = field.col.toString().padStart(2, ' ');
+    const position = formatPosition(field.row, field.col);
     const constantValue = field.value || 'TEXT';
 
     // DDS format: text starts at column 45
@@ -136,11 +137,11 @@ export function generateConstantFieldLinesUI({
 
     // Build constant line(s) with indicator prefix
     // Format: "     A  03                           19 11'TEXT'"
-    const spacingAfterIndicators = ' '.repeat(21); // 21 spaces to reach column 38 (coordinates start at column 39)
+    const spacingAfterIndicators = ' '.repeat(20); // up to the position in columns 39-44
 
     if (constantValue.length <= maxCharsPerLine) {
         // Short constant - single line with indicators
-        lines.push(`     A${indicatorPrefix}${spacingAfterIndicators}${rowStr} ${colStr}'${constantValue}'`);
+        lines.push(`     A${indicatorPrefix}${spacingAfterIndicators}${position}'${constantValue}'`);
     } else {
         // Long constant - split into multiple lines with dash continuation
         let remainingText = constantValue;
@@ -153,7 +154,7 @@ export function generateConstantFieldLinesUI({
 
             if (isFirstLine) {
                 // First line: includes indicators, row, column, text from column 45
-                lines.push(`     A${indicatorPrefix}${spacingAfterIndicators}${rowStr} ${colStr}'${chunk}${hasContinuation ? '-' : '\''}`);
+                lines.push(`     A${indicatorPrefix}${spacingAfterIndicators}${position}'${chunk}${hasContinuation ? '-' : '\''}`);
                 isFirstLine = false;
             } else {
                 // Continuation lines: NO indicators, text starts at column 45, NO opening quote

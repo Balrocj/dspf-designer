@@ -66,11 +66,11 @@ function run() {
         // Test 1
         // Build lines with proper DSPF column alignment (A marker at 1, attribute keywords at 44)
         let sample = [
-            "A          R RECORD",
-            "A            MYFLD        10  5",
-            ("A" + " ".repeat(42) + "VALUES('A' 'B')"),  // Ensure VALUES starts at column 44
-            ("A" + " ".repeat(42) + "CHECK(ER)"),        // Ensure CHECK starts at column 44
-            "A            OTHER        10 15",
+            "     A          R RECORD",
+            "     A            MYFLD        10  5",
+            ("     A" + " ".repeat(38) + "VALUES('A' 'B')"),  // Ensure VALUES starts at column 44
+            ("     A" + " ".repeat(38) + "CHECK(ER)"),        // Ensure CHECK starts at column 44
+            "     A            OTHER        10 15",
         ].join('\n');
 
         setCurrentDocument(sample);
@@ -84,14 +84,14 @@ function run() {
 
         // Test 2
         sample = [
-            "A            BTN          2Y 0B 22 32PSHBTNFLD(*NORSTCSR)",
-            ("A" + " ".repeat(42) + "PSHBTNCHC(1 'F7=...' +"),
-            ("A" + " ".repeat(42) + "PSHBTNCHC(1 'continued')"),
-            "A            NEXT         2Y 0B  1 54",
+            "     A            BTN          2Y 0B 22 32PSHBTNFLD(*NORSTCSR)",
+            ("     A" + " ".repeat(38) + "PSHBTNCHC(1 'F7=...' +"),
+            ("     A" + " ".repeat(38) + "PSHBTNCHC(1 'continued')"),
+            "     A            NEXT         2Y 0B  1 54",
         ].join('\n');
 
         setCurrentDocument(sample);
-        removeFieldFromDds({ name: 'BTN', row: 2, col: 22 });
+        removeFieldFromDds({ name: 'BTN', row: 22, col: 32 });
         const result2 = getCurrentDocument();
         console.log('Result after removal (test2):\n' + result2);
         assert(result2 !== null, 'Result should not be null');
@@ -102,8 +102,8 @@ function run() {
 
         // Test 3: Inline VALUES on the same line as the field
         sample = [
-            "A            W_EDT_EST      1A  B  8 19VALUES('A' 'I')",
-            "A            NEXT         1A  B 10  1",
+            "     A            W_EDT_EST      1A  B  8 19VALUES('A' 'I')",
+            "     A            NEXT         1A  B 10  1",
         ].join('\n');
 
         setCurrentDocument(sample);
@@ -137,11 +137,11 @@ function run() {
         // Test 5: Similar field names - W_DSP_HORI vs W_DSP_HORM
         // Make sure deleting one doesn't delete the other due to partial name matching
         sample = [
-            "A          R W_DSP_REG",
-            "A            W_DSP_HORI    10A  O 13 11COLOR(BLU)",
-            "A                                 13 47'HORA...:'",
-            "A            W_DSP_HORM    10A  O 13 56COLOR(BLU)",
-            "A            OTHER         1A  B  1  1",
+            "     A          R W_DSP_REG",
+            "     A            W_DSP_HORI    10A  O 13 11COLOR(BLU)",
+            "     A                                 13 47'HORA...:'",
+            "     A            W_DSP_HORM    10A  O 13 56COLOR(BLU)",
+            "     A            OTHER         1A  B  1  1",
         ].join('\n');
 
         setCurrentDocument(sample);

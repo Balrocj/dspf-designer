@@ -14,3 +14,9 @@ export function separateReferenceFlag(line) {
         ? `${line.substring(0, 28)} ${line.substring(28)}`
         : line;
 }
+
+// True if the line defines exactly this record: FMT1 is neither FMT10 nor FMT1$.
+export function isRecordLine(line, recordName) {
+    const match = line.match(/^.{0,5}A\s+R\s+([\w@#$]+)/);
+    return Boolean(match) && match[1] === recordName;
+}

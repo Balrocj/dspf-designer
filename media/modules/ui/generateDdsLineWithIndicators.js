@@ -48,14 +48,11 @@ export function generateDdsLineWithIndicatorsUI({
                         prefixSpaces = firstIsNegative ? '' : ' ';
                     }
 
-                    // targetWidth must be 36 for AO to compensate for the extra character
-                    const targetWidth = prefix === 'AO' ? 36 : 37;
-                    const spacesNeeded = Math.max(1, targetWidth - indPart.length);
 
                     // Only add keyword on the LAST line of the LAST group
                     const isLastChunkOfLastGroup = groupIndex === groups.length - 1 && chunkIndex === numChunks - 1;
                     if (isLastChunkOfLastGroup) {
-                        lines.push(`     ${prefix}${prefixSpaces}${indPart}${' '.repeat(spacesNeeded)}${keyword}`);
+                        lines.push(`     ${prefix}${prefixSpaces}${indPart}`.padEnd(44) + keyword);
                     } else {
                         lines.push(`     ${prefix}${prefixSpaces}${indPart}`);
                     }
@@ -72,13 +69,10 @@ export function generateDdsLineWithIndicatorsUI({
                     prefixSpaces = firstIsNegative ? '' : ' ';
                 }
 
-                // targetWidth must be 36 for AO to compensate for the extra character
-                const targetWidth = prefix === 'AO' ? 36 : 37;
-                const spacesNeeded = Math.max(1, targetWidth - indPart.length);
 
                 // Only add keyword on the LAST group
                 if (groupIndex === groups.length - 1) {
-                    lines.push(`     ${prefix}${prefixSpaces}${indPart}${' '.repeat(spacesNeeded)}${keyword}`);
+                    lines.push(`     ${prefix}${prefixSpaces}${indPart}`.padEnd(44) + keyword);
                 } else {
                     lines.push(`     ${prefix}${prefixSpaces}${indPart}`);
                 }
@@ -109,9 +103,7 @@ export function generateDdsLineWithIndicatorsUI({
 
                 if (isLastChunk) {
                     // Last chunk - add keyword
-                    const targetWidth = firstIsNegative ? 37 : 36;
-                    const spacesNeeded = Math.max(1, targetWidth - indPart.length);
-                    lines.push(`     A${prefixSpaces}${indPart}${' '.repeat(spacesNeeded)}${keyword}`);
+                    lines.push(`     A${prefixSpaces}${indPart}`.padEnd(44) + keyword);
                 } else {
                     // Not last chunk - just indicators
                     lines.push(`     A${prefixSpaces}${indPart}`);
@@ -124,9 +116,7 @@ export function generateDdsLineWithIndicatorsUI({
         const indPart = IndicatorUtils.formatForDds(finalIndicators);
         const firstIsNegative = finalIndicators[0]?.not;
         const prefixSpaces = firstIsNegative ? ' ' : '  ';
-        const targetWidth = firstIsNegative ? 37 : 36;
-        const spacesNeeded = Math.max(1, targetWidth - indPart.length);
-        return `     A${prefixSpaces}${indPart}${' '.repeat(spacesNeeded)}${keyword}`;
+        return `     A${prefixSpaces}${indPart}`.padEnd(44) + keyword;
     }
 
     return `     A                                      ${keyword}`;

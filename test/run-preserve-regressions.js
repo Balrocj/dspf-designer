@@ -17,7 +17,9 @@ const tests = [
     'run-mixed-dspatr-groups-regression.js',
     'run-field-reference-resolution.js',
     'run-local-reference-lookup.js',
-    'run-drag-distance.js'
+    'run-drag-distance.js',
+    'run-source-write-back.js',
+    'run-remove-attributes.js'
 ];
 
 function runOne(scriptName) {

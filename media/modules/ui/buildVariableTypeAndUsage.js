@@ -34,9 +34,9 @@ export function buildVariableTypeAndUsageUI({
         if (hasExplicitShift) {
             typeChar = field.shift.trim();
         } else if (field.usage === 'I' || field.usage === 'B') {
-            typeChar = 'S';
+            typeChar = field.edtcde || field.edtwrd ? 'Y' : 'S';
         } else {
-            typeChar = '';
+            typeChar = ' '; // keeps the length in its columns
         }
     } else if (field.dataType === 'float') {
         typeChar = 'F';

@@ -11,7 +11,7 @@ export function extractAttributes({ content, fullLine = null, IndicatorUtils, Lo
     }
 
     // Check for grouped format: DSPATR(HI RI UL)
-    const groupedMatch = content.match(/DSPATR\(([A-Z]{2}(?:\s+[A-Z]{2})+)\)/);
+    const groupedMatch = content.match(/DSPATR\(([A-Z]{2,3}(?:\s+[A-Z]{2,3})+)\)/);
     if (groupedMatch) {
         result.isGroupedFormat = true;
         // Split the grouped attributes by spaces

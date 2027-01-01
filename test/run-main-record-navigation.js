@@ -10,9 +10,10 @@ const compiled = ts.transpileModule(source, {
 }).outputText;
 const sandbox = {
     exports: {},
-    require: name => name === 'vscode'
-        ? { Uri: { joinPath: () => ({ toString: () => 'resource' }) } }
-        : require(name)
+    require: name => ({
+        vscode: { Uri: { joinPath: () => ({ toString: () => 'resource' }) } },
+        './referenceLookup': { ReferenceLookup: class {}, ReferenceSession: class {} }
+    })[name] || require(name)
 };
 vm.runInNewContext(compiled, sandbox);
 

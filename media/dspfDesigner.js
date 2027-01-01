@@ -5,7 +5,7 @@ import { DisplaySizeUtils } from './modules/utils/displaySizeUtils.js';
 import { IdGenerator } from './modules/utils/idGenerator.js';
 import { FieldNameValidator } from './modules/utils/fieldNameValidator.js';
 import { Logger } from './modules/core/logger.js';
-import { ATTRIBUTE_KEYWORDS_SET, attributeContentRegex, CHECK_CHAR_CODES, CHECK_NUMERIC_CODES, REGENERATED_KEYWORDS_SET } from './modules/core/ddsConstants.js';
+import { ATTRIBUTE_KEYWORDS_SET, attributeContentRegex, CHECK_CHAR_CODES, CHECK_NUMERIC_CODES } from './modules/core/ddsConstants.js';
 import { calibrateCharMetrics } from './modules/utils/charMetrics.js';
 import { setupRulers as setupRulersUI } from './modules/ui/rulers.js';
 import { setupCanvasInteraction } from './modules/ui/canvasSetup.js';
@@ -69,6 +69,7 @@ import { parseWindowDimensionsFromLine as parseWindowDimensionsFromLineUI } from
 import { processMultiLineContinuation as processMultiLineContinuationUI } from './modules/ui/processMultiLineContinuation.js';
 import { scanIndicatorsBackward as scanIndicatorsBackwardUI } from './modules/ui/scanIndicatorsBackward.js';
 import { scanAttributeLinesAfterField as scanAttributeLinesAfterFieldUI } from './modules/ui/scanAttributeLinesAfterField.js';
+import { changeElement, findRecordRange, formatPosition, getConstantLength, getKeywordLength, readDdsElements, readDdsLine, startsDdsElement } from './modules/utils/ddsSource.js';
 import { showNotification as showNotificationUI } from './modules/ui/showNotification.js';
 import { updateDocumentInEditor as updateDocumentInEditorUI } from './modules/ui/updateDocumentInEditor.js';
 import { buildVariableTypeAndUsageUI } from './modules/ui/buildVariableTypeAndUsage.js';
@@ -85,7 +86,7 @@ import { generateFieldCntfldLinesUI } from './modules/ui/generateFieldCntfldLine
 import { generateFieldErrmsgLinesUI } from './modules/ui/generateFieldErrmsgLines.js';
 import { generateFieldMsgidLinesUI } from './modules/ui/generateFieldMsgidLines.js';
 import { generateFieldReffldLinesUI } from './modules/ui/generateFieldReffldLines.js';
-import { isFieldDefinitionLine, separateReferenceFlag } from './modules/utils/ddsLine.js';
+import { isFieldDefinitionLine, isRecordLine, separateReferenceFlag } from './modules/utils/ddsLine.js';
 import { createFieldReferences, parseReferenceOverride } from './modules/ui/fieldReferences.js';
 import { generateFieldTextLinesUI } from './modules/ui/generateFieldTextLines.js';
 import { generateDdsLineWithIndicatorsUI } from './modules/ui/generateDdsLineWithIndicators.js';
@@ -791,8 +792,7 @@ import { applyIndicatorChangesToFieldUI } from './modules/ui/applyIndicatorChang
                 field: targetField,
                 Logger,
                 getCurrentDocument: () => currentDocument,
-                getCurrentRecord: () => currentRecord,
-                parseDspfForPreview,
+                readFieldFromSource,
                 getFields: () => fields,
                 updateFieldAtIndex: (index, updatedField) => { fields[index] = updatedField; }
             }),
@@ -987,7 +987,7 @@ import { applyIndicatorChangesToFieldUI } from './modules/ui/applyIndicatorChang
             }
 
             // Track record boundaries using explicit record definitions only
-            const recordMatch = trimmedLine.match(/^.{0,5}A\s+R\s+(\w+)/);
+            const recordMatch = trimmedLine.match(/^.{0,5}A\s+R\s+([\w@#$]+)/);
             if (recordMatch) {
                 const foundRecord = recordMatch[1];
 
@@ -1455,8 +1455,8 @@ import { applyIndicatorChangesToFieldUI } from './modules/ui/applyIndicatorChang
             }
             
 			// Check for record definition line
-			if (trimmedLine.match(/^.{0,5}A\s+R\s+\w+/)) {
-				const match = trimmedLine.match(/R\s+(\w+)/);
+			if (trimmedLine.match(/^.{0,5}A\s+R\s+[\w@#$]+/)) {
+				const match = trimmedLine.match(/R\s+([\w@#$]+)/);
 				if (match) {
 					currentRecordName = match[1];
 					// If no target record specified, use the first non-subfile record found
@@ -1576,7 +1576,8 @@ import { applyIndicatorChangesToFieldUI } from './modules/ui/applyIndicatorChang
                         startIndex: index,
                         field,
                         contextLabel: 'PREVIEW',
-                        attributeRegex: /COLOR\(|DSPATR\(|EDTCDE\(|EDTWRD\(|EDTMSK\(|DFTVAL\(|DFT\(|VALUES\(|CNTFLD\(|ERRMSG\(|MSGID\(|REFFLD\(/
+                        continuationLines: skipNextLines,
+                        attributeRegex: /COLOR\(|DSPATR\(|EDTCDE\(|EDTWRD\(|EDTMSK\(|DFTVAL\(|DFT\(|VALUES\(|CNTFLD\(|ERRMSG\(|(?<![A-Z])MSGID\(|REFFLD\(/
                     });
                     
                     Logger.debug(`Parsed preview field: ${field.name} (${field.type}) at ${field.row},${field.col} for record ${currentRecordName}`);
@@ -1613,8 +1614,8 @@ import { applyIndicatorChangesToFieldUI } from './modules/ui/applyIndicatorChang
                     }
                     
                     // Check for record definition start
-                    if (trimmedLine.match(/^.{0,5}A\s+R\s+\w+/)) {
-                        const match = trimmedLine.match(/R\s+(\w+)/);
+                    if (trimmedLine.match(/^.{0,5}A\s+R\s+[\w@#$]+/)) {
+                        const match = trimmedLine.match(/R\s+([\w@#$]+)/);
                         if (match) {
                             companionRecordName = match[1];
                             inCompanionRecord = (subfileRel.companionRecord === companionRecordName);
@@ -1660,8 +1661,9 @@ import { applyIndicatorChangesToFieldUI } from './modules/ui/applyIndicatorChang
                                 startIndex: index,
                                 field,
                                 contextLabel: 'PREVIEW-COMPANION',
+                                continuationLines: skipNextLines,
                                 includeDftval: true,
-                                attributeRegex: /COLOR\(|DSPATR\(|EDTCDE\(|EDTWRD\(|EDTMSK\(|DFTVAL\(|DFT\(|VALUES\(|CNTFLD\(|ERRMSG\(|MSGID\(|REFFLD\(/,
+                                attributeRegex: /COLOR\(|DSPATR\(|EDTCDE\(|EDTWRD\(|EDTMSK\(|DFTVAL\(|DFT\(|VALUES\(|CNTFLD\(|ERRMSG\(|(?<![A-Z])MSGID\(|REFFLD\(/,
                                 stopOnFieldKeywordsRegex: /(PSHBTN(FLD|CHC)|RANGE\()/
 
                             });
@@ -1798,59 +1800,51 @@ import { applyIndicatorChangesToFieldUI } from './modules/ui/applyIndicatorChang
     // extractColorWithIndicator removed - COLOR now uses unified indicator system in scanAttributeLinesAfterField
     // extractCheckOptions and applyCheckOptionsFromCodes removed - CHECK now uses unified indicator system like COLOR/DFTVAL
 
-    // When opening a document in edit mode, convert any relative +NN coordinates to absolute
-    // values so that the edit pipeline (findFieldBlockInDds, updateFieldInDds, etc.) can locate
-    // and update fields reliably by their absolute row/col.
+    // When opening a document in edit mode, convert relative +NN coordinates to absolute values.
+    // They count from the end of the element before. If its length on the screen is not certain
+    // (referenced or edited fields), the coordinates stay relative: a guess would end up in the source.
     // Returns { content: string, modified: boolean }.
     function resolveRelativeCoordinatesInDocument(content) {
         const lines = content.split('\n');
-        const posContext = { previousPosition: null };
         let modified = false;
+        let previous = null; // { row, end }; end is null if unknown
 
-        for (let i = 0; i < lines.length; i++) {
-            const line = lines[i];
-            const trimmed = line.trim();
-
-            if (!trimmed || trimmed.startsWith('A*')) { continue; }
-
-            // Reset position context at each record boundary
-            if (/^.{0,5}A\s+R\s+\w+/.test(trimmed)) {
-                posContext.previousPosition = null;
-                continue;
+        readDdsElements(lines).forEach(element => {
+            if (element.isRecord) {
+                previous = null;
+                return;
+            }
+            if (!element.position) {
+                return;
             }
 
-            if (line.length <= 5 || line[5] !== 'A') { continue; }
-
-            // DDS columnar format: coordinates live in fixed columns.
-            // We only inspect the coordinate region to avoid false positives in keyword args.
-            const coordArea = line.length > 38 ? line.substring(38, 46) : '';
-            const hasRelativeToken = /\+\d{1,3}/.test(coordArea);
-
-            if (!hasRelativeToken) {
-                // No relative token in coord area: parse to keep posContext current
-                parseFieldLineForDesigner(line, posContext);
-                continue;
+            let { row, col } = element.position;
+            if (element.position.isRelative) {
+                row = row === null && previous ? previous.row : row;
+                col = previous && previous.end !== null ? previous.end + col : null;
+                if (row !== null && col !== null) {
+                    const newLines = changeElement({ lines, element, position: { row, col } });
+                    lines[element.main.index] = newLines[element.main.index - element.start];
+                    modified = true;
+                    Logger.parse(`Resolved relative coordinate on line ${element.main.index + 1}: ${row},${col}`);
+                }
             }
-
-            // Parse with context to resolve absolute coordinates
-            const field = parseFieldLineForDesigner(line, posContext);
-            if (!field) { continue; }
-
-            // Write absolute coordinates into the fixed DDS coordinate slot to keep
-            // all fields aligned in the same column layout.
-            // Fixed slot used elsewhere in parser: line.substring(39, 44)
-            const paddedLine = line.length < 44 ? line.padEnd(44, ' ') : line;
-            const fixedCoords = field.row.toString().padStart(2, ' ') + field.col.toString().padStart(3, ' ');
-            const newLine = paddedLine.substring(0, 39) + fixedCoords + paddedLine.substring(44);
-
-            if (newLine !== line) {
-                lines[i] = newLine;
-                modified = true;
-                Logger.parse(`Resolved relative coordinate on line ${i + 1}: "${trimmed.substring(0, 60)}"`);
-            }
-        }
+            const length = getLengthOnScreen(lines, element);
+            previous = { row, end: col !== null && length !== null ? col + length : null };
+        });
 
         return { content: lines.join('\n'), modified };
+    }
+
+    // Length of an element on the screen, or null if the source does not tell for certain.
+    function getLengthOnScreen(lines, element) {
+        if (element.kind !== 'field') {
+            return getConstantLength(element);
+        }
+        const context = { previousPosition: { row: 0, col: 0, length: 0 } };
+        const field = parseDesignerField(lines, element.main.index, null, context);
+        const definition = field && fieldReferences.getDisplayField(field);
+        return definition && definition.dataType === 'character' && definition.length > 0 ? definition.length : null;
     }
 
     // Generate HTML for a single field
@@ -1933,159 +1927,27 @@ import { applyIndicatorChangesToFieldUI } from './modules/ui/applyIndicatorChang
     // Add a single field to DDS without regenerating everything
     function addFieldToDds(field) {
         const lines = currentDocument.split('\n');
-        const ddsLine = generateDdsLine(field);
-        captureDesignerHistorySnapshot('add-field');
-        
-        // Find the current record boundaries - CRITICAL for WINDOW records
-        let recordStartIndex = -1;
-        let recordEndIndex = lines.length;
-        let inTargetRecord = false;
-        
-        for (let i = 0; i < lines.length; i++) {
-            const trimmedLine = lines[i].trim();
-            
-            // Check for record definition: A          R RECORDNAME
-            if (trimmedLine.match(/^.{0,5}A\s+R\s+(\w+)/)) {
-                const match = trimmedLine.match(/^.{0,5}A\s+R\s+(\w+)/);
-                if (match) {
-                    const recordName = match[1];
-                    
-                    // If we find our target record, mark the start
-                    if (recordName === currentRecord) {
-                        recordStartIndex = i;
-                        inTargetRecord = true;
-                        Logger.dds(`Found record ${currentRecord} at line ${i + 1}`);
-                    }
-                    // If we were in the target record and found a new one, mark the end
-                    else if (inTargetRecord) {
-                        recordEndIndex = i;
-                        Logger.dds(`Record ${currentRecord} ends at line ${recordEndIndex + 1}, next record is ${recordName}`);
-                        break;
-                    }
-                }
-            }
-        }
-        
-        if (recordStartIndex === -1) {
+        const range = findRecordRange(lines, currentRecord);
+        if (!range) {
             Logger.error(`Record ${currentRecord} not found`);
             return;
         }
-        
-        Logger.dds(`Record boundaries: ${recordStartIndex + 1} to ${recordEndIndex}`);
-        
-        // Find the correct position to insert within the current record
-        let insertIndex = recordStartIndex + 1; // Default to first line after record header
-        
-        // Search within the record boundaries for where to insert by row/col ordering
-        for (let i = recordEndIndex - 1; i > recordStartIndex; i--) {
-            const line = lines[i];
-            const trimmedLine = line.trim();
-            
-            // Skip empty lines and comments
-            if (!trimmedLine || trimmedLine.startsWith('A*')) {
-                continue;
-            }
-            
-            // Skip attribute-only lines (EDTCDE, COLOR, DSPATR, etc. without row/col)
-            // Check if line has attributes starting from column 44 (index 43)
-            const contentAfter44 = line.length > 43 ? line.substring(43) : '';
-            const isAttributeLine = trimmedLine.startsWith('A ') && attributeContentRegex.test(contentAfter44);
-            
-            if (isAttributeLine) {
-                continue;
-            }
-            
-            // Skip multiline constant continuation lines (no row/col, but has quotes)
-            // These are A-lines with text in quotes but no row/col position
-            const isContinuationLine = trimmedLine.startsWith('A') && trimmedLine.includes("'") && !trimmedLine.match(/^A\s+\d+\s+\d+/);
-            if (isContinuationLine) {
-                Logger.dds(`Skipping continuation line during search at line ${i + 1}`);
-                continue;
-            }
-            
-            // Parse existing field position (check from column 38 onwards for row/col coordinates)
-            const contentAfter38 = line.length > 38 ? line.substring(38) : '';
-            const posMatch = contentAfter38.match(/^\s*(\d+)\s+(\d+)/);
-            if (posMatch) {
-                const existingRow = parseInt(posMatch[1]);
-                const existingCol = parseInt(posMatch[2]);
-                
-                // If new field should come after this one, insert after it
-                if (field.row > existingRow || (field.row === existingRow && field.col > existingCol)) {
-                    // Insert after this field AND any attribute/continuation lines that follow it
-                    insertIndex = i + 1;
-                    Logger.dds(`New field row=${field.row} col=${field.col} comes after existing field at row=${existingRow} col=${existingCol}`);
-                    
-                    // Skip any attribute lines, comments, unknown keywords, and continuation lines that follow this field
-                    while (insertIndex < recordEndIndex) {
-                        const nextLine = lines[insertIndex];
-                        const nextLineTrim = nextLine.trim();
-                        
-                        // Check for comments
-                        const isComment = (nextLine.length > 6 && nextLine[5] === 'A' && nextLine[6] === '*') || 
-                                         nextLineTrim.startsWith('A*') || 
-                                         nextLineTrim.startsWith('*') || 
-                                         nextLineTrim.startsWith('-');
-                        
-                        if (isComment) {
-                            Logger.dds(`Skipping comment line at ${insertIndex + 1}`);
-                            insertIndex++;
-                            continue;
-                        }
-                        
-                        // Stop on blank lines
-                        if (!nextLineTrim || nextLineTrim === 'A') {
-                            break;
-                        }
-                        
-                        const nextLineContentAfter44 = nextLine.length > 43 ? nextLine.substring(43) : '';
-                        const isNextAttr = nextLineTrim.startsWith('A ') && attributeContentRegex.test(nextLineContentAfter44);
-                        
-                        // Check if next line is a multiline constant continuation (A-line with quotes, no row/col)
-                        const isNextContinuation = nextLineTrim.startsWith('A') && nextLineTrim.includes("'") && !nextLineTrim.match(/^A\s+\d+\s+\d+/);
-                        
-                        // Check if next line has only indicators (no coordinates, no keywords)
-                        // Format: "A  06 43" or "AO 03" with nothing after column 18
-                        const contentAfter18 = nextLine.length > 18 ? nextLine.substring(18).trim() : '';
-                        const contentAfter38ForCoords = nextLine.length > 38 ? nextLine.substring(38) : '';
-                        const hasCoordinatesInPosition = /^\s*\d+\s+\d+/.test(contentAfter38ForCoords);
-                        const isIndicatorOnlyLine = nextLineTrim.startsWith('A') && 
-                                                    !hasCoordinatesInPosition && 
-                                                    contentAfter18 === '' &&
-                                                    nextLineTrim.length > 1;
-                        
-                        // Check if line has unknown keywords (content after column 44 that's not a known attribute)
-                        const contentAfter43 = nextLine.length > 43 ? nextLine.substring(43).trim() : '';
-                        const hasUnknownKeyword = contentAfter43.length > 0 && !attributeContentRegex.test(contentAfter44);
-                        
-                        if (isNextAttr) {
-                            Logger.dds(`Skipping attribute line at ${insertIndex + 1}`);
-                            insertIndex++;
-                        } else if (isNextContinuation) {
-                            Logger.dds(`Skipping continuation line at ${insertIndex + 1}: ${nextLineTrim.substring(0, 50)}...`);
-                            insertIndex++;
-                        } else if (isIndicatorOnlyLine) {
-                            Logger.dds(`Skipping indicator-only line at ${insertIndex + 1}`);
-                            insertIndex++;
-                        } else if (hasUnknownKeyword) {
-                            Logger.dds(`Skipping unknown keyword line at ${insertIndex + 1}: ${contentAfter43.substring(0, 30)}...`);
-                            insertIndex++;
-                        } else {
-                            break;
-                        }
-                    }
-                    break;
-                } else {
-                    Logger.dds(`New field row=${field.row} col=${field.col} comes before existing field at row=${existingRow} col=${existingCol}`);
-                }
-            }
+
+        // Before the first element that comes later on the screen, otherwise at the end of the record.
+        const elements = readDdsElements(lines, range.start, range.end);
+        const previous = elements.filter(({ position }) => position && !position.isRelative
+            && (position.row < field.row || (position.row === field.row && position.col <= field.col))).pop();
+        const next = elements.find(({ position }) => position);
+        let insertIndex = elements[elements.length - 1].end + 1;
+        if (previous) {
+            insertIndex = previous.end + 1;
+        } else if (next) {
+            insertIndex = next.start;
         }
-        
-        Logger.dds(`Inserting field ${field.name} at line ${insertIndex + 1} within record boundaries ${recordStartIndex + 1}-${recordEndIndex}`);
-        
-        // Insert the new line(s) - ddsLine may contain multiple lines for long constants
-        const linesToInsert = ddsLine.split('\n');
-        lines.splice(insertIndex, 0, ...linesToInsert);
+
+        captureDesignerHistorySnapshot('add-field');
+        const cr = lines[range.start].endsWith('\r') ? '\r' : '';
+        lines.splice(insertIndex, 0, ...generateDdsLine(field).split('\n').map(line => line + cr));
         currentDocument = lines.join('\n');
         
         Logger.dds(`✅ Added field ${field.name} to record ${currentRecord} at line ${insertIndex + 1}`);
@@ -2146,1099 +2008,134 @@ import { applyIndicatorChangesToFieldUI } from './modules/ui/applyIndicatorChang
         };
     }
     
-    // Remove a field from DDS. After update with updateFieldInDds.
-    function findFieldBlockInDds(field, recordStartLine, recordEndLine) {
+    // The source element that a field was read from, with its lines: { range, elements, element }.
+    function findSourceElement(lines, field) {
+        const recordName = field.recordName || currentRecord;
+        const range = (recordName && findRecordRange(lines, recordName)) || { start: 0, end: lines.length };
+        const elements = readDdsElements(lines, range.start, range.end);
+        const kind = field.type === 'keyword' || field.isKeyword ? 'keyword' : (field.type === 'constant' ? 'constant' : 'field');
+        const isAtPosition = (element) => element.position
+            && !element.position.isRelative
+            && element.position.row === field.row
+            && element.position.col === field.col;
+
+        let candidates = elements.filter(element => element.kind === kind && (
+            kind === 'field' ? element.name === field.name
+                : kind === 'keyword' ? element.main.keywords[0].name === field.name
+                    : true));
+        const isSame = (element) => isAtPosition(element) || (kind === 'field' && candidates.length === 1);
+        const isRelative = (element) => element.position && element.position.isRelative;
+        candidates = candidates.filter(element => isSame(element) || isRelative(element));
+
+        // Several texts can be at the same position, each shown under its own condition.
+        const score = (element) => {
+            const source = parseSourceElement(lines, element, field);
+            return (isSame(element) ? 1 : 0)
+                + (kind === 'constant' && source && source.value === field.value ? 8 : 0)
+                + (element.main.index === field.sourceLine ? 4 : 0)
+                + (source && JSON.stringify(source.indicators) === JSON.stringify(field.indicators) ? 2 : 0);
+        };
+        const best = candidates
+            .map(element => ({ element, score: candidates.length > 1 || isRelative(element) ? score(element) : 1 }))
+            .reduce((found, entry) => entry.score > (found ? found.score : 0) ? entry : found, null);
+        return { range, elements, element: best ? best.element : null };
+    }
+
+    // The field as the designer reads it from the source, without changes that are not written yet.
+    function parseSourceElement(lines, element, field) {
+        // A position like +5 needs the element before it. Only the rest of the field is used here.
+        const context = { previousPosition: { row: field.row, col: 0, length: 0 } };
+        return parseDesignerField(lines, element.main.index, field.recordName || currentRecord, context);
+    }
+
+    // The current state of a field in the source, or null if it is not there (any more).
+    function readFieldFromSource(field) {
         const lines = currentDocument.split('\n');
-        const targetRecord = field.recordName || currentRecord;
-        
-        Logger.dds(`findFieldBlockInDds: searching for field ${field.name} (row=${field.row}, col=${field.col}, type=${field.type}) in record ${targetRecord}`);
-        
-        // Find record boundaries if not provided
-        if (recordStartLine === undefined || recordEndLine === undefined) {
-            recordStartLine = -1;
-            recordEndLine = lines.length;
-            
-            if (targetRecord) {
-                for (let i = 0; i < lines.length; i++) {
-                    const line = lines[i];
-                    const recordMatch = line.match(/^.{0,5}A\s+R\s+(\w+)/);
-                    if (recordMatch && recordMatch[1] === targetRecord) {
-                        recordStartLine = i;
-                    }
-                    if (recordStartLine >= 0 && i > recordStartLine && line.match(/^.{0,5}A\s+R\s+\w+/)) {
-                        recordEndLine = i;
-                        break;
-                    }
-                }
-            }
-        }
-        
-        const startSearch = recordStartLine >= 0 ? recordStartLine : 0;
-        let endSearch = recordEndLine;
-        
-        // Find the field's main line
-        let fieldLineIndex = -1;
-        
-        if (field.type === 'keyword' || field.isKeyword) {
-            const rowStr = field.row.toString();
-            const colStr = field.col.toString();
-            
-            for (let i = startSearch; i < endSearch; i++) {
-                const line = lines[i];
-                // Match keywords with OR without indicators (columns 7-18 can have indicators or spaces)
-                // Format: "     A  03                            19 11DATE" or "     AO 05                            19 11DATE"
-                // We look for the position+keyword pattern regardless of what's in columns 7-18
-                // Extract content after column 18 (position starts around column 39)
-                const contentAfter18 = line.substring(18);
-                const parsedKeyword = parseKeywordPosition(contentAfter18);
-                
-                if (parsedKeyword && parsedKeyword.keyword === field.name && 
-                    parsedKeyword.row === rowStr && parsedKeyword.col === colStr) {
-                    fieldLineIndex = i;
-                    break;
-                }
-            }
-        } else if (field.type === 'constant') {
-            const rowStr = field.row.toString();
-            const colStr = field.col.toString();
-            
-            for (let i = startSearch; i < endSearch; i++) {
-                const line = lines[i];
-                // Search in content after column 18 to handle indicators in columns 7-18
-                // Format: "     A  03                            19 11'TEXT'" (spaced)
-                // Format: "     A                                      1911'TEXT'" (compact)
-                const contentAfter18 = line.substring(18);
-                const constMatch = contentAfter18.match(/(\d{1,2})\s+(\d{1,3})'/) ||
-                                    contentAfter18.match(/^(\d{1,2})(\d{3})'/);
-                
-                if (constMatch && constMatch[1] === rowStr && constMatch[2] === colStr) {
-                    fieldLineIndex = i;
-                    break;
-                }
-            }
-        } else {
-            // Regular field
-            const rowStr = field.row.toString();
-            const colStr = field.col.toString();
-            
-            for (let i = startSearch; i < endSearch; i++) {
-                const line = lines[i];
-                const isConstantLine = line.match(/\d+\s+\d+'/);
-                if (line.includes(field.name) && line.includes(rowStr) && line.includes(colStr) && !isConstantLine) {
-                    fieldLineIndex = i;
-                    break;
-                }
-            }
-        }
-        
-        if (fieldLineIndex === -1) {
-            Logger.dds(`  ❌ Field ${field.name} NOT FOUND at coordinates (${field.row}, ${field.col})`);
+        const { element } = findSourceElement(lines, field);
+        const source = element && parseSourceElement(lines, element, field);
+        if (!source) {
             return null;
         }
-        
-        Logger.dds(`  ✅ Found field at line ${fieldLineIndex + 1}`);
-        
-        // Scan BACKWARD for indicator-only lines before the field
-        // USE SAME LOGIC AS scanIndicatorsBackward for consistency
-        let blockStartIndex = fieldLineIndex;
-        let j = fieldLineIndex - 1;
-        
-        while (j >= startSearch) {
-            const prevLine = lines[j];
-            const prevTrim = prevLine.trim();
-            
-            // Stop on blank lines or non-A lines
-            if (prevTrim === '' || prevTrim === 'A' || !prevTrim.startsWith('A')) {
-                break;
-            }
-            
-            // Check if this is a different field/record/constant definition
-            const hasConstant = prevTrim.match(/\d+\s+\d+'/);
-            const isRecordDef = prevTrim.match(/^.{0,5}A\s+R\s+\w+/);
-            const hasFieldName = isFieldDefinitionLine(prevLine)
-                || (prevLine.length >= 28 && /^[A-Z_][A-Z0-9_]*$/i.test(prevLine.substring(18, 28).trim()));
-            
-            if (isRecordDef || hasConstant || hasFieldName) {
-                // This is a different field - stop
-                break;
-            }
-
-            // Check for attribute keywords or comments that might be part of previous field
-            // Attributes are positioned from column 44 onwards (index 43)
-            const prevContentAfter44 = prevLine.length > 43 ? prevLine.substring(43).trim() : '';
-            const hasAttribute = prevContentAfter44.length > 0 && /^[A-Z]+\s*\(/.test(prevContentAfter44);
-            const isComment = (prevLine.length > 6 && prevLine[5] === 'A' && prevLine[6] === '*') || prevTrim.startsWith('A*');
-            
-            if (hasAttribute || isComment) {
-                // This belongs to a previous field - stop
-                break;
-            }
-
-
-            // Check if this is an indicator-only line
-            // USE SAME LOGIC AS scanIndicatorsBackward for consistency
-            const prevContentAfter18 = prevLine.substring(18).trim();
-            const hasFieldNameAfter18 = /^[A-Z][A-Z0-9_]{2,}\s+\d+/i.test(prevContentAfter18);
-            const indicatorAreaContent = prevLine.substring(6, 18).trim();
-            const hasIndicatorPattern = /^O?\s*[N\d\s]+$/.test(indicatorAreaContent);
-            const isIndicatorOnlyLine = !hasFieldNameAfter18 && hasIndicatorPattern && indicatorAreaContent.length > 0;
-            
-            if (isIndicatorOnlyLine) {
-                // Include this indicator line in the block
-                blockStartIndex = j;
-                j--;
-                continue;
-            }
-            
-            // Unrecognized line - stop
-            break;
+        // The position can be relative in the source.
+        source.row = field.row;
+        source.col = field.col;
+        if (field.isBackgroundRecord) {
+            source.isBackgroundRecord = true;
         }
-        
-        if (blockStartIndex < fieldLineIndex) {
-            Logger.dds(`  ⬆️ Found ${fieldLineIndex - blockStartIndex} indicator line(s) before field`);
-        }
-        
-        // Now find all associated lines (including comments and unknown keywords)
-        let blockEndIndex = fieldLineIndex;
-        let i = fieldLineIndex + 1;
-        
-        while (i < lines.length && i < endSearch) {
-            const nextLine = lines[i];
-            const nextTrim = nextLine.trim();
-            const parsedNextKeyword = parseKeywordPosition(nextLine.substring(18));
-            
-            // Check for comments
-            const isComment = (nextLine.length > 6 && nextLine[5] === 'A' && nextLine[6] === '*') || 
-                             nextTrim.startsWith('A*') || 
-                             nextTrim.startsWith('*') || 
-                             nextTrim.startsWith('-');
-            
-            if (isComment) {
-                blockEndIndex = i;
-                i++;
-                continue;
-            }
-            
-            // Stop on blank lines
-            if (nextTrim === '' || nextTrim === 'A') {
-                break;
-            }
-            
-            // If it doesn't start with 'A', stop
-            if (!nextTrim.startsWith('A')) {
-                break;
-            }
-            
-            // Check if line has a field/constant/record definition
-            const hasConstant = nextTrim.match(/\d+\s+\d+'/);
-            const isRecordDef = nextTrim.match(/^.{0,5}A\s+R\s+\w+/);
-            
-            if (isRecordDef || hasConstant || parsedNextKeyword || isFieldDefinitionLine(nextLine)) {
-                break;
-            }
-            
-            // Check if this line has a field name in columns 19-28 (DDS field name area)
-            // Field names are alphanumeric and typically followed by type specification
-            const fieldNameArea = nextLine.length >= 28 ? nextLine.substring(18, 28).trim() : '';
-            const hasFieldName = fieldNameArea.length > 0 && /^[A-Z_][A-Z0-9_]*$/i.test(fieldNameArea);
-            
-            // If there's a field name AND it's followed by type spec or coordinates, it's a new field
-            if (hasFieldName) {
-                const contentAfter28 = nextLine.length > 28 ? nextLine.substring(28).trim() : '';
-                // Check for type spec pattern (like "10A", "2F 0", etc.) or coordinates
-                const hasTypeOrCoordinates = /^\d+[A-Z]?/.test(contentAfter28) || /^\d+\s+[IOB]?\s*\d+\s+\d+/.test(contentAfter28);
-                if (hasTypeOrCoordinates) {
-                    // This is a new field definition - stop scanning
-                    break;
-                }
-            }
-            
-            // Check for indicator-only lines (lines with indicators but no keyword)
-            // These are lines like "A  01 02 03" or "AO 50" with nothing in columns 19-80
-            const contentAfter18 = nextLine.substring(18).trim();
-            const hasOnlyIndicators = /^A[O\s]\s*[N\d\s]+$/.test(nextTrim) && contentAfter18 === '';
-            
-            if (hasOnlyIndicators) {
-                // This is an indicator-only line - include it in the block
-                blockEndIndex = i;
-                i++;
-                continue;
-            }
-            
-            // Check for content at column 44+ (attributes, unknown keywords)
-            const contentAfter43 = nextLine.length > 43 ? nextLine.substring(43).trim() : '';
-            
-            // Check for known attribute keywords (DSPATR, COLOR, CHECK, DFTVAL, etc.)
-            const knownKeywordMatch = contentAfter43.match(/^([A-Z0-9_]+)\s*\(/i);
-            const hasKnownKeyword = knownKeywordMatch
-                ? ATTRIBUTE_KEYWORDS_SET.has(knownKeywordMatch[1].toUpperCase())
-                : false;
-            
-            if (contentAfter43.length > 0 || hasKnownKeyword) {
-                // This is an attribute or keyword line - include it in the block
-                blockEndIndex = i;
-                i++;
-                continue;
-            }
-            
-            // Unrecognized line type - stop
-            break;
-        }
-        
-        Logger.dds(`  Block found: lines ${blockStartIndex + 1} to ${blockEndIndex + 1} (${blockEndIndex - blockStartIndex + 1} lines total)`);
-        
-        return {
-            startLine: blockStartIndex,
-            endLine: blockEndIndex,
-            count: blockEndIndex - blockStartIndex + 1
-        };
+        return source;
+    }
+
+    // What generateDdsLine() writes for a field, split into its parts.
+    function generateSourceElement(field) {
+        const lines = generateDdsLine(field).split('\n').filter(line => line.length > 0);
+        return { lines, element: readDdsElements(lines)[0] };
     }
 
     // Borra el campo del archivo source
     function removeFieldFromDds(field) {
         const lines = currentDocument.split('\n');
-        captureDesignerHistorySnapshot('remove-field');
-        
-        // Use the field's recordName if available, otherwise fall back to currentRecord
-        const targetRecord = field.recordName || currentRecord;
-        
-        Logger.debug('Searching for field to remove:', field, 'in record:', targetRecord);
-        
-        // Find record boundaries first
-        let recordStartLine = -1;
-        let recordEndLine = lines.length;
-        
-        if (targetRecord) {
-            for (let i = 0; i < lines.length; i++) {
-                const line = lines[i];
-                //Primero busca el número de línea del record que contiene el campo
-                const recordMatch = line.match(/^.{0,5}A\s+R\s+(\w+)/);
-                if (recordMatch && recordMatch[1] === targetRecord) {
-                    recordStartLine = i;
-                    Logger.parse('Found record start at line', i + 1);
-                }
-                // Check if we found a different record after finding ours
-                if (recordStartLine >= 0 && i > recordStartLine && line.match(/^.{0,5}A\s+R\s+\w+/)) {
-                    recordEndLine = i;
-                    Logger.parse('Found record end at line', i);
-                    break;
-                }
-            }
-        }
-        
-        const startSearch = recordStartLine >= 0 ? recordStartLine : 0;
-        let endSearch = recordEndLine;
-        
-        if (field.type === 'keyword' || field.isKeyword) {
-            // For keywords: match by name AND position
-            const rowStr = field.row.toString();
-            const colStr = field.col.toString();
-            
-            Logger.debug(`Looking for keyword "${field.name}" at row=${rowStr} col=${colStr}`);
-            
-            for (let i = startSearch; i < endSearch; i++) {
-                const line = lines[i];
-                // Match keywords with OR without indicators (SAME AS findFieldBlockInDds)
-                // Format: "     A  03                            19 11DATE" or "     AO 05                            19 11DATE"
-                // Extract content after column 18 (position starts around column 39)
-                const contentAfter18 = line.substring(18);
-                const parsedKeyword = parseKeywordPosition(contentAfter18);
-                
-                if (parsedKeyword && parsedKeyword.keyword === field.name && 
-                    parsedKeyword.row === rowStr && parsedKeyword.col === colStr) {
-                    
-                    // SCAN BACKWARD for indicator-only lines before keyword (SAME AS VARIABLES)
-                    let indicatorLinesToRemove = [];
-                    Logger.dds('Scanning backward for indicator-only lines before keyword...');
-                    
-                    for (let j = i - 1; j >= startSearch; j--) {
-                        const prevLine = lines[j];
-                        const prevTrim = prevLine.trim();
-                        
-                        // Skip blank lines
-                        if (prevTrim === '' || prevTrim === 'A') {
-                            continue;
-                        }
-                        
-                        // Skip comments
-                        const isComment = (prevLine.length > 6 && prevLine[5] === 'A' && prevLine[6] === '*') || 
-                                         prevTrim.startsWith('A*') || 
-                                         prevTrim.startsWith('*');
-                        if (isComment) {
-                            continue;
-                        }
-                        
-                        // Check if this is an indicator-only line (no keyword/field name, just indicators)
-                        // Format: "A  11 42 54" or "AON03 51 43" or "AO 17"
-                        // BUT NOT: "AO 02 43     FLD002" or "A  03                            19 11DATE"
-                        
-                        // Check if line has a keyword or field name
-                        const hasKeywordOrField = /DATE|TIME|SYSNAME|USER/.test(prevLine) || 
-                                                 (prevLine.length > 15 && /[A-Z_][A-Z0-9_]+/.test(prevLine.substring(15)));
-                        
-                        if (hasKeywordOrField) {
-                            // This line has a field/keyword definition, stop scanning
-                            Logger.dds(`  Stopped at line ${j}: has field/keyword`);
-                            break;
-                        }
-                        
-                        // Now check if it's an indicator-only line
-                        const indicatorMatch = prevTrim.match(/^A\s*(O|N\d{2}|AND|\s)*\s*(?:N?\d{2}\s*)*$/);
-                        
-                        if (indicatorMatch) {
-                            Logger.dds(`  Found indicator line at ${j}: "${prevTrim}"`);
-                            indicatorLinesToRemove.push(j);
-                        } else {
-                            // Not an indicator line, stop scanning backward
-                            Logger.dds(`  Stopped at line ${j}: not an indicator line`);
-                            break;
-                        }
-                    }
-                    
-                    // Remove indicator lines (they're already in reverse order from the backward scan)
-                    let keywordLineIndex = i; // Track where the keyword line is
-                    if (indicatorLinesToRemove.length > 0) {
-                        // DON'T reverse - array is already bottom-to-top
-                        for (const idx of indicatorLinesToRemove) {
-                            Logger.dds(`  Removing indicator line at index ${idx}`);
-                            lines.splice(idx, 1);
-                            keywordLineIndex--; // Adjust keyword line index since we removed lines before it
-                            endSearch--; // Adjust end boundary
-                        }
-                        Logger.dds(`Removed ${indicatorLinesToRemove.length} indicator line(s) before keyword`);
-                    }
-                    
-                    let linesToRemove = 1;
-                    
-                    // Special handling for DATE keyword
-                    if (field.name === 'DATE') {
-                        // Check if next line is EDTCDE (at adjusted index)
-                        if (keywordLineIndex + 1 < lines.length && lines[keywordLineIndex + 1].match(/EDTCDE\(/)) {
-                            linesToRemove = 2; // Remove DATE + EDTCDE
-                            Logger.debug('Removing EDTCDE line for DATE keyword');
-                            
-                            // Check if line after EDTCDE has COLOR
-                            if (keywordLineIndex + 2 < lines.length && lines[keywordLineIndex + 2].match(/COLOR\(/)) {
-                                linesToRemove = 3; // Remove DATE + EDTCDE + COLOR
-                                Logger.dds('Removing COLOR line after EDTCDE');
-                            }
-                        }
-                    } else {
-                        // For other keywords, check if next line has COLOR
-                        if (keywordLineIndex + 1 < lines.length && lines[keywordLineIndex + 1].match(/COLOR\(/)) {
-                            linesToRemove = 2; // Remove keyword + COLOR line
-                            Logger.debug('Removing COLOR line');
-                        }
-                    }
-                    
-                    Logger.dds(`Removing ${linesToRemove} keyword line(s) starting at adjusted index ${keywordLineIndex}`);
-                    lines.splice(keywordLineIndex, linesToRemove);
-                    let removedCount = linesToRemove + indicatorLinesToRemove.length;
-                    endSearch--; // Adjust end boundary after removing keyword
-                    
-                    // Set i to the adjusted position for comment/keyword cleanup
-                    i = keywordLineIndex;
-                    
-                    // Remove comments and unknown keywords after the keyword (same as variables)
-                    Logger.dds(`Starting comment/keyword cleanup at index ${i}, endSearch=${endSearch}, lines.length=${lines.length}`);
-                    while (i < lines.length && i < endSearch) {
-                        const nextLine = lines[i];
-                        const nextTrim = nextLine.trim();
-                        const parsedNextKeyword = parseKeywordPosition(nextLine.substring(18));
-                        
-                        Logger.dds(`  Checking line ${i}: "${nextTrim}"`);
-                        
-                        // Check for comments
-                        const isComment = (nextLine.length > 6 && nextLine[5] === 'A' && nextLine[6] === '*') || 
-                                         nextTrim.startsWith('A*') || 
-                                         nextTrim.startsWith('*') || 
-                                         nextTrim.startsWith('-');
-                        
-                        if (isComment) {
-                            Logger.dds(`   Removing comment line: ${nextTrim.substring(0, 60)}...`);
-                            lines.splice(i, 1);
-                            removedCount++;
-                            endSearch--;
-                            continue;
-                        }
-                        
-                        // Stop on blank lines
-                        if (nextTrim === '' || nextTrim === 'A') {
-                            Logger.dds(`   Stopping: blank line`);
-                            break;
-                        }
-                        
-                        // If it doesn't start with 'A', stop
-                        if (!nextTrim.startsWith('A')) {
-                            Logger.dds(`   Stopping: doesn't start with A`);
-                            break;
-                        }
-                        
-                        // Check if line has a field/constant/record definition
-                        const hasConstant = nextTrim.match(/\d+\s+\d+'/);
-                        const isRecordDef = nextTrim.match(/^.{0,5}A\s+R\s+\w+/);
-                        
-                        if (isRecordDef || hasConstant || parsedNextKeyword) {
-                            Logger.dds(`   Stopping: found record def or constant`);
-                            break;
-                        }
-                        
-                        // Check for coordinates (new field)
-                        const coordinateArea = nextLine.length > 39 ? nextLine.substring(39).trim() : '';
-                        const hasCoordinates = /^\d{1,2}\s\d{1,2}/.test(coordinateArea) || /^\d{1,2}\s\d\D/.test(coordinateArea);
-                        Logger.dds(`   Coordinates check: "${coordinateArea.substring(0, 10)}", hasCoordinates=${hasCoordinates}`);
-                        if (hasCoordinates) {
-                            Logger.dds(`   Stopping: found new field with coordinates`);
-                            break;
-                        }
-                        
-                        // Check for content at column 44+ (attributes, unknown keywords)
-                        const contentAfter43 = nextLine.length > 43 ? nextLine.substring(43).trim() : '';
-                        
-                        Logger.dds(`   contentAfter43: "${contentAfter43}", length: ${contentAfter43.length}`);
-                        
-                        if (contentAfter43.length > 0) {
-                            // Unknown keyword or attribute - remove it
-                            Logger.dds(`   Removing unknown keyword/attribute line: ${nextTrim.substring(0, 60)}...`);
-                            lines.splice(i, 1);
-                            removedCount++;
-                            endSearch--;
-                            continue;
-                        }
-                        
-                        // If we get here, it's something we don't recognize, stop
-                        Logger.dds(`   Stopping: unrecognized line type`);
-                        break;
-                    }
-                    
-                    Logger.dds(`Removed keyword ${field.name} and ${removedCount - linesToRemove} associated line(s)`);
-                    break;
-                }
-            }
-        } else if (field.type === 'constant') {
-            // For constants: search by row + col in content after column 18 (to handle indicators)
-            const rowStr = field.row.toString();
-            const colStr = field.col.toString();
-            const valuePrefix = field.value.substring(0, Math.min(10, field.value.length));
-            
-            Logger.debug(`Looking for constant at row=${rowStr} col=${colStr} starting with "${valuePrefix}"`);
-            Logger.debug(`Searching within record boundaries: lines ${startSearch + 1} to ${endSearch}`);
-            
-            let constantLineIndex = -1;
-            let linesToRemove = 0;
-            
-            // Find the constant line
-            for (let i = startSearch; i < endSearch; i++) {
-                const line = lines[i];
-                
-                // Search in content after column 18
-                const contentAfter18 = line.substring(18);
-                const constMatch = contentAfter18.match(/(\d{1,2})\s+(\d{1,3})'/) ||
-                                    contentAfter18.match(/^(\d{1,2})(\d{3})'/);
-                
-                if (constMatch && constMatch[1] === rowStr && constMatch[2] === colStr) {
-                    // Verify value prefix after first quote
-                    const quoteIndex = line.indexOf("'");
-                    if (quoteIndex > 0) {
-                        const lineValue = line.substring(quoteIndex + 1);
-                        if (lineValue.startsWith(valuePrefix)) {
-                            constantLineIndex = i;
-                            linesToRemove = 1;
-                            
-                            // Multi-line: first line ends with '-'/'+' before closing quote
-                            if (line.match(/'[^']*[-+]\s*$/)) {
-                                let j = constantLineIndex + 1;
-                                while (j < endSearch) {
-                                    const cont = lines[j];
-                                    const contTrim = cont.trim();
-                                    // Stop at record header or new element
-                                    const isRecordHeader = /^.{0,5}A\s+R\s+\w+/.test(contTrim);
-                                    const isNewConstant = /\d+\s+\d+'/.test(contTrim);
-                                    const isNewField = /\b[A-Z][A-Z0-9_]{2,}\s+\d+[A-Z]/i.test(contTrim);
-                                    if (isRecordHeader || isNewConstant || isNewField) {break;}
-                                    
-                                    // Continuation line: 'A' start, has quote, no row/col
-                                    const isContinuation = contTrim.startsWith('A') && contTrim.includes("'") && !contTrim.match(/\d+\s+\d+'/);
-                                    if (!isContinuation) {break;}
-                                    
-                                    linesToRemove++;
-                                    j++;
-                                }
-                            }
-                            
-                            // Now scan backward for indicator-only lines before the constant
-                            const indicatorLinesToRemove = [];
-                            if (constantLineIndex > startSearch) {
-                                for (let k = constantLineIndex - 1; k >= startSearch; k--) {
-                                    const prevLine = lines[k];
-                                    const prevTrimmed = prevLine.trim();
-                                    
-                                    // Check if it's an indicator-only line
-                                    // Format: "     A  03" or "     AO 05" (no position, no field name, no keyword)
-                                    if (prevTrimmed.length < 10) {break;}
-                                    if (!prevTrimmed.startsWith('A')) {break;}
-                                    
-                                    // Check if line has indicators in columns 7-18
-                                    const hasIndicators = /^A(?:O)?\s*(?:N?\d{2}\s*)+$/.test(prevTrimmed);
-                                    if (!hasIndicators) {break;}
-                                    
-                                    // Check that there's NO position or field content after column 18
-                                    const contentAfter18 = prevLine.length > 18 ? prevLine.substring(18).trim() : '';
-                                    if (contentAfter18.length > 0) {break;}
-                                    
-                                    indicatorLinesToRemove.unshift(k); // Add to front to maintain order
-                                    Logger.debug(`Found indicator-only line before constant at line ${k + 1}: ${prevTrimmed}`);
-                                }
-                            }
-                            
-                            // Remove indicator lines first (in reverse order to avoid index shift)
-                            indicatorLinesToRemove.forEach(idx => {
-                                Logger.dds(`Removing indicator line at index ${idx}`);
-                                lines.splice(idx, 1);
-                                constantLineIndex--; // Adjust constant index
-                            });
-                            
-                            // Now remove the constant lines at adjusted index
-                            Logger.dds(`Removing ${linesToRemove} constant line(s) starting at adjusted index ${constantLineIndex}`);
-                            lines.splice(constantLineIndex, linesToRemove);
-                            let removedCount = linesToRemove + indicatorLinesToRemove.length;
-                            endSearch--; // Adjust end boundary after removing constant
-                            
-                            // Set cleanupIndex to the adjusted position for comment/keyword cleanup
-                            let cleanupIndex = constantLineIndex;
-                            
-                            // Remove comments and unknown keywords after the constant (same as variables)
-                            Logger.dds(`Starting comment/keyword cleanup at index ${cleanupIndex}, endSearch=${endSearch}, lines.length=${lines.length}`);
-                            while (cleanupIndex < lines.length && cleanupIndex < endSearch) {
-                                const nextLine = lines[cleanupIndex];
-                                const nextTrim = nextLine.trim();
-                                
-                                Logger.dds(`  Checking line ${cleanupIndex}: "${nextTrim}"`);
-                                
-                                // Check for comments
-                                const isComment = (nextLine.length > 6 && nextLine[5] === 'A' && nextLine[6] === '*') || 
-                                                 nextTrim.startsWith('A*') || 
-                                                 nextTrim.startsWith('*') || 
-                                                 nextTrim.startsWith('-');
-                                
-                                if (isComment) {
-                                    Logger.dds(`   Removing comment line: ${nextTrim.substring(0, 60)}...`);
-                                    lines.splice(cleanupIndex, 1);
-                                    removedCount++;
-                                    endSearch--;
-                                    continue;
-                                }
-                                
-                                // Stop on blank lines
-                                if (nextTrim === '' || nextTrim === 'A') {
-                                    Logger.dds(`   Stopping: blank line`);
-                                    break;
-                                }
-                                
-                                // If it doesn't start with 'A', stop
-                                if (!nextTrim.startsWith('A')) {
-                                    Logger.dds(`   Stopping: doesn't start with A`);
-                                    break;
-                                }
-                                
-                                // Check if line has a field/constant/record definition
-                                const hasConstant = nextTrim.match(/\d+\s+\d+'/);
-                                const isRecordDef = nextTrim.match(/^.{0,5}A\s+R\s+\w+/);
-                                
-                                if (isRecordDef || hasConstant) {
-                                    Logger.dds(`   Stopping: found record def or constant`);
-                                    break;
-                                }
-                                
-                                // Check for coordinates (new field)
-                                const coordinateArea = nextLine.length > 39 ? nextLine.substring(39).trim() : '';
-                                const hasCoordinates = /^\d{1,2}\s\d{1,2}/.test(coordinateArea) || /^\d{1,2}\s\d\D/.test(coordinateArea);
-                                Logger.dds(`   Coordinates check: "${coordinateArea.substring(0, 10)}", hasCoordinates=${hasCoordinates}`);
-                                if (hasCoordinates) {
-                                    Logger.dds(`   Stopping: found new field with coordinates`);
-                                    break;
-                                }
-                                
-                                // Check for content at column 44+ (attributes, unknown keywords)
-                                const contentAfter43 = nextLine.length > 43 ? nextLine.substring(43).trim() : '';
-                                
-                                Logger.dds(`   contentAfter43: "${contentAfter43}", length: ${contentAfter43.length}`);
-                                
-                                if (contentAfter43.length > 0) {
-                                    // Unknown keyword or attribute - remove it
-                                    Logger.dds(`   Removing unknown keyword/attribute line: ${nextTrim.substring(0, 60)}...`);
-                                    lines.splice(cleanupIndex, 1);
-                                    removedCount++;
-                                    endSearch--;
-                                    continue;
-                                }
-                                
-                                // If we get here, it's something we don't recognize, stop
-                                Logger.dds(`   Stopping: unrecognized line type`);
-                                break;
-                            }
-                            
-                            Logger.dds(`Removed constant and ${removedCount - linesToRemove} associated line(s)`);
-                            break;
-                        }
-                    }
-                }
-            }
-            
-            if (constantLineIndex === -1) {
-                Logger.error('Constant line not found in DDS');
-            }
-            
-        } else {
-            // For variables: search by field name + row + col
-            const rowStr = field.row.toString();
-            const colStr = field.col.toString();
-            
-            Logger.debug(`Looking for field "${field.name}" at row=${rowStr} col=${colStr}`);
-            Logger.debug(`Searching within record boundaries: lines ${startSearch + 1} to ${endSearch}`);
-            
-            for (let i = startSearch; i < endSearch; i++) {
-                const line = lines[i];
-                
-                // Match field name and position (must not be a constant line)
-                // Some field lines may include inline attributes like VALUES('A' 'B') which contain quotes.
-                // We should detect true constants (quote immediately after col) and avoid treating them as fields,
-                // but still match field lines that include quotes later (attributes).
-                Logger.debug(`Checking line ${i + 1}: includesName=${line.includes(field.name)}, includesRow=${line.includes(rowStr)}, includesCol=${line.includes(colStr)}, hasQuote=${line.includes("'")}`);
-                const isConstantLine = line.match(/\d+\s+\d+'/); // true constant (quotes immediately after col)
-                // Use includes for row/col to allow non-contiguous formatting (e.g., '2Y 0B 22 32')
-                if (line.includes(field.name) && line.includes(rowStr) && line.includes(colStr) && !isConstantLine) {
-                    Logger.dds('Found field line at index', i, ':', line);
-                    
-                    // SCAN BACKWARD for indicator-only lines before this field
-                    let indicatorLinesToRemove = [];
-                    Logger.dds('Scanning backward for indicator-only lines...');
-                    
-                    for (let j = i - 1; j >= startSearch; j--) {
-                        const prevLine = lines[j];
-                        const prevTrim = prevLine.trim();
-                        
-                        // Skip blank lines
-                        if (prevTrim === '' || prevTrim === 'A') {
-                            continue;
-                        }
-                        
-                        // Skip comments
-                        const isComment = (prevLine.length > 6 && prevLine[5] === 'A' && prevLine[6] === '*') || 
-                                         prevTrim.startsWith('A*') || 
-                                         prevTrim.startsWith('*');
-                        if (isComment) {
-                            continue;
-                        }
-                        
-                        // Check if this is an indicator-only line (no field name, just indicators)
-                        // Format: "A  11 42 54" or "AON03 51 43" or "AO 17"
-                        // BUT NOT: "AO 02 43     FLD002" (has field name after indicators)
-                        
-                        // First check if line has a field name (letters after column 15)
-                        const hasFieldName = prevLine.length > 15 && /[A-Z_][A-Z0-9_]+/.test(prevLine.substring(15));
-                        
-                        if (hasFieldName) {
-                            // This line has a field definition, stop scanning
-                            Logger.dds(`  Stopped at line ${j}: has field name`);
-                            break;
-                        }
-                        
-                        // Now check if it's an indicator-only line
-                        const indicatorMatch = prevTrim.match(/^A\s*(O|N\d{2}|AND|\s)*\s*(?:N?\d{2}\s*)*$/);
-                        
-                        if (indicatorMatch) {
-                            Logger.dds(`  Found indicator line at ${j}: "${prevTrim}"`);
-                            indicatorLinesToRemove.push(j);
-                        } else {
-                            // Not an indicator line, stop scanning backward
-                            Logger.dds(`  Stopped at line ${j}: not an indicator line`);
-                            break;
-                        }
-                    }
-                    
-                    // Remove indicator lines (they're already in reverse order from the backward scan)
-                    let fieldLineIndex = i; // Track where the field line is
-                    if (indicatorLinesToRemove.length > 0) {
-                        // DON'T reverse - array is already bottom-to-top (e.g., [337, 336, 335])
-                        for (const idx of indicatorLinesToRemove) {
-                            Logger.dds(`  Removing indicator line at index ${idx}`);
-                            lines.splice(idx, 1);
-                            fieldLineIndex--; // Adjust field line index since we removed lines before it
-                            endSearch--; // Adjust end boundary
-                        }
-                        Logger.dds(`Removed ${indicatorLinesToRemove.length} indicator line(s) before field`);
-                    }
-                    
-                    // Now remove the field line at the adjusted index
-                    Logger.dds(`Removing field line at adjusted index ${fieldLineIndex}: "${lines[fieldLineIndex]}"`);
-                    lines.splice(fieldLineIndex, 1);
-                    let removedCount = 1 + indicatorLinesToRemove.length;
-                    endSearch--; // Adjust end boundary after removing field
-                    
-                    // Set i to the adjusted position for attribute cleanup
-                    i = fieldLineIndex;
-                    
-                    // IMPROVED: Use single loop with same logic as scanAttributeLinesAfterField
-                    // Keep removing lines at position i (which now has the next line after field)
-                    Logger.dds(`Starting attribute cleanup at index ${i}, endSearch=${endSearch}, lines.length=${lines.length}`);
-                    while (i < lines.length && i < endSearch) {
-                        const nextLine = lines[i];
-                        const nextTrim = nextLine.trim();
-                        
-                        Logger.dds(`  Checking line ${i}: "${nextTrim}"`);
-                        
-                        // Check for comments (same logic as parser)
-                        const isComment = (nextLine.length > 6 && nextLine[5] === 'A' && nextLine[6] === '*') || 
-                                         nextTrim.startsWith('A*') || 
-                                         nextTrim.startsWith('*') || 
-                                         nextTrim.startsWith('-');
-                        
-                        if (isComment) {
-                            Logger.dds(`   Removing comment line: ${nextTrim.substring(0, 60)}...`);
-                            lines.splice(i, 1);
-                            removedCount++;
-                            endSearch--;
-                            continue; // Don't increment i, keep checking same position
-                        }
-                        
-                        // Stop on blank lines
-                        if (nextTrim === '' || nextTrim === 'A') {
-                            Logger.dds(`   Stopping: blank line`);
-                            break;
-                        }
-                        
-                        // If it doesn't start with 'A', stop
-                        if (!nextTrim.startsWith('A')) {
-                            Logger.dds(`   Stopping: doesn't start with A`);
-                            break;
-                        }
-                        
-                        // Check if line has a field/constant/record definition
-                        const hasConstant = nextTrim.match(/\d+\s+\d+'/);
-                        const isRecordDef = nextTrim.match(/^.{0,5}A\s+R\s+\w+/);
-                        
-                        // If there's a record definition or constant, stop
-                        if (isRecordDef || hasConstant) {
-                            Logger.dds(`   Stopping: found record def or constant`);
-                            break;
-                        }                        
-                        
-                        // CRITICAL: Check if this line has row/col coordinates in columns 38-43 (indices 37-42)
-                        // If it does, it's a NEW FIELD and we must stop
-                        // Example: "A                                 19 30DATE" has "19 30" starting around index 37
-                        const coordinateArea = nextLine.length > 39 ? nextLine.substring(39).trim() : '';
-                        const hasCoordinates = /^\d{1,2}\s\d{1,2}/.test(coordinateArea) || /^\d{1,2}\s\d\D/.test(coordinateArea);
-                        Logger.dds(`   Coordinates check (raw substring 37+): "${coordinateArea.substring(0, 10)}", hasCoordinates=${hasCoordinates}`);
-                        if (hasCoordinates) {
-                            Logger.dds(`   Stopping: found new field with coordinates: "${coordinateArea.substring(0, 10)}"`);
-                            break;
-                        }
-                        
-                        // Check for content at column 44+ (attributes, unknown keywords)
-                        const contentAfter43 = nextLine.length > 43 ? nextLine.substring(43).trim() : '';
-                        
-                        Logger.dds(`   contentAfter43: "${contentAfter43}", length: ${contentAfter43.length}`);
-                        
-                        if (contentAfter43.length > 0) {
-                            // This line has something in the attribute area - remove it
-                            // Could be: COLOR(WHT), DSPATR(RI), OVERLAY, KEEP, etc.
-                            Logger.dds(`   Removing attribute/keyword line: ${nextTrim.substring(0, 60)}...`);
-                            lines.splice(i, 1);
-                            removedCount++;
-                            endSearch--;
-                            continue;
-                        }
-
-                        //Validación para saber si la linea solo tienen indicadores
-                        const indicatorAreaContent = nextLine.substring(6, 18).trim();  
-                        const hasIndicatorPattern = /^O?\s*[N\d\s]+$/.test(indicatorAreaContent);
-                        const hasFieldNameAfter18 = nextLine.length >= 28 && /^[A-Z][A-Z0-9_]{2,}\s+\d+/i.test(nextLine.substring(18).trim());
-                        const isIndicatorOnlyLine = !hasFieldNameAfter18 && hasIndicatorPattern && indicatorAreaContent.length > 0;
-                
-                         // Si la línea solo tiene indicadores se debe validar la siguiente linea hasta encontrar una con un campo o atributo.
-                         // Si es un atributo debe continuar con el proceso de eliminacion ya que es parte de la variable que se esta borrando; 
-                         // Si es un campo  (tiene coordenadas) debe detenerse.
-                        if (isIndicatorOnlyLine) {                         
-                          if (i + 1 < lines.length) { 
-                            const lookaheadLine = lines[i + 1];
-                            const lookaheadCoordinatesArea = lookaheadLine.length > 39 ? lookaheadLine.substring(39).trim() : '';
-                            const lookaheadHasCoordinates = /^\d{1,2}\s\d{1,2}/.test(lookaheadCoordinatesArea) || /^\d{1,2}\s\d\D/.test(lookaheadCoordinatesArea);
-                            if (lookaheadHasCoordinates) {
-                              Logger.dds(`   Stopping: next line indicates new field with coordinates: "${lookaheadCoordinatesArea.substring(0, 10)}"`);
-                              break;
-                            } else {
-                               Logger.dds(`   Removing indicator-only line: ${nextTrim.substring(0, 60)}...`);
-                               lines.splice(i, 1);
-                               removedCount++;
-                               endSearch--;    
-                               continue;
-                            }
-                        }                                                      
-                    }
-                        // If we get here, it's something we don't recognize, stop
-                        Logger.dds(`   Stopping: unrecognized line type`);
-                        break;
-                    }
-                    
-                    Logger.dds(`Removed field ${field.name} and ${removedCount - 1} associated line(s)`);
-                    break;
-                }
-            }
-        }
-        
-        currentDocument = lines.join('\n');
-        Logger.parse('Document updated after removal');
-        updateDocumentInEditor();
-    }
-    
-    // Update a field in DDS (more efficient than remove + add) 
-    // Contantes y Keywords separado. Pendiente hacer merge 
-    function updateFieldInDds(field, oldField = null) {
-        const lines = currentDocument.split('\n');
-        
-        const newDdsLine = generateDdsLine(field);
-        let foundLine = false;
-        
-        // Use old field info for searching if provided
-        const searchField = oldField || field;
-        
-        // Use the field's recordName if available, otherwise fall back to currentRecord
-        const targetRecord = field.recordName || currentRecord;
-        
-        Logger.debug('Looking for field to update:', searchField.name, 'type:', searchField.type, 'in record:', targetRecord);
-        Logger.debug('New DDS line will be:', newDdsLine);
-        
-        // Find the target record boundaries first
-        let recordStartLine = -1;
-        let recordEndLine = lines.length;
-        
-        if (targetRecord) {
-            for (let i = 0; i < lines.length; i++) {
-                const line = lines[i];
-                // Check if this is the start of our record (exact match, not just includes)
-                // Match: "     A          R SUBFILE" but not "     A          R PANTALLA  SFLCTL(SUBFILE)"
-                const recordMatch = line.match(/^.{0,5}A\s+R\s+(\w+)/);
-                if (recordMatch && recordMatch[1] === targetRecord) {
-                    recordStartLine = i;
-                    Logger.parse('Found record start at line', i + 1);
-                    // Continue to find the end
-                }
-                // Check if we found a different record after finding ours
-                if (recordStartLine >= 0 && i > recordStartLine && line.match(/^.{0,5}A\s+R\s+\w+/)) {
-                    recordEndLine = i;
-                    Logger.parse('Found record end at line', i);
-                    break;
-                }
-            }
-        }
-        
-        Logger.debug(`Searching within record boundaries: lines ${recordStartLine + 1} to ${recordEndLine}`);
-        
-        // UNIFIED APPROACH: Use findFieldBlockInDds for ALL field types (variables, constants, keywords)
-        // This eliminates ~150 lines of duplicated detection logic
-        const fieldBlock = findFieldBlockInDds(searchField, recordStartLine, recordEndLine);
-        
-        if (fieldBlock) {
-            const fieldTypeLabel = searchField.type === 'constant' ? 'constant' : 
-                                  (searchField.type === 'keyword' || searchField.isKeyword) ? 'keyword' : 'field';
-            Logger.parse(`Found ${fieldTypeLabel} at line ${fieldBlock.startLine + 1}, block ends at line ${fieldBlock.endLine + 1}`);
-            Logger.dds(`${fieldTypeLabel} block contains ${fieldBlock.count} line(s)`);
-            
-            // Preserve only comments and UNKNOWN keywords (e.g., OVERLAY, KEEP) after the field
-            const blockLines = lines.slice(fieldBlock.startLine, fieldBlock.endLine + 1);
-            const preservedExtras = [];
-            const multilineKeywordContinuationLinesToSkip = new Set();
-
-            if (searchField && searchField.reffld && Array.isArray(searchField.reffld.rawLines) && searchField.reffld.rawLines.length > 1) {
-                const reffldRawLines = searchField.reffld.rawLines;
-                for (let i = 1; i < reffldRawLines.length; i++) {
-                    const continuationText = i === reffldRawLines.length - 1
-                        ? `${reffldRawLines[i]})`
-                        : reffldRawLines[i];
-                    multilineKeywordContinuationLinesToSkip.add((continuationText || '').trim());
-                }
-            }
-
-            if (searchField && searchField.msgid && Array.isArray(searchField.msgid.rawLines) && searchField.msgid.rawLines.length > 1) {
-                const msgidRawLines = searchField.msgid.rawLines;
-                for (let i = 1; i < msgidRawLines.length; i++) {
-                    const continuationText = i === msgidRawLines.length - 1
-                        ? `${msgidRawLines[i]})`
-                        : msgidRawLines[i];
-                    multilineKeywordContinuationLinesToSkip.add((continuationText || '').trim());
-                }
-            }
-
-            if (searchField && searchField.errmsg && Array.isArray(searchField.errmsg.rawLines) && searchField.errmsg.rawLines.length > 1) {
-                const errmsgRawLines = searchField.errmsg.rawLines;
-                for (let i = 1; i < errmsgRawLines.length; i++) {
-                    const continuationText = i === errmsgRawLines.length - 1
-                        ? `${errmsgRawLines[i]})`
-                        : errmsgRawLines[i];
-                    multilineKeywordContinuationLinesToSkip.add((continuationText || '').trim());
-                }
-            }
-
-            // Track whether we are inside a multi-line continuation block for a known
-            // regenerated keyword (VALUES, ERRMSG, MSGID, REFFLD). This is a robust fallback
-            // for when the exact-text skip list (multilineKeywordContinuationLinesToSkip) fails
-            // to match, which previously caused stray continuation text to be misidentified as
-            // an unknown-keyword line and incorrectly preserved, resulting in duplicated lines.
-            let insideKnownMultilineContinuation = false;
-            const MULTILINE_KEYWORD_NAMES = new Set(['VALUES', 'ERRMSG', 'MSGID', 'REFFLD']);
-            // Keep indicator-only lines pending until we know whether they belong to
-            // a preserved (non-regenerated) keyword line that follows.
-            let pendingIndicatorLines = [];
-
-            blockLines.forEach((line, idx) => {
-                // SKIP INDEX 0: that's the original field declaration that will be regenerated
-                if (idx === 0) {
-                    Logger.dds(`Skipping blockLines[0] (original field declaration at line ${fieldBlock.startLine + 1})`);
-                    return;
-                }
-
-                const globalIndex = fieldBlock.startLine + idx;
-                const trimmed = line.trim();
-                const contentAfter43 = line.length > 43 ? line.substring(43).trim() : '';
-                const contentAfter18 = line.length > 18 ? line.substring(18).trim() : '';
-
-                if (contentAfter43 && multilineKeywordContinuationLinesToSkip.has(contentAfter43)) {
-                    pendingIndicatorLines = [];
-                    insideKnownMultilineContinuation = /[+-]\s*$/.test(contentAfter43);
-                    Logger.dds(`Skipping multiline regenerated continuation line ${globalIndex + 1}: "${contentAfter43}"`);
-                    return;
-                }
-
-                // For constants: do NOT preserve continuation lines
-                if (searchField.type === 'constant') {
-                    const isContinuationLine = trimmed.startsWith('A') && trimmed.includes("'") && !trimmed.match(/\d+\s+\d+'/);
-                    if (isContinuationLine) {
-                        Logger.dds(`Skipping constant continuation line ${globalIndex + 1}`);
-                        return;
-                    }
-                }
-
-                // Always keep comments
-                const isComment = trimmed.startsWith('A*') || trimmed.startsWith('*');
-                if (isComment) {
-                    if (pendingIndicatorLines.length > 0) {
-                        preservedExtras.push(...pendingIndicatorLines);
-                        pendingIndicatorLines = [];
-                    }
-                    preservedExtras.push(line);
-                    Logger.dds(`Preserving comment line ${globalIndex + 1}`);
-                    return;
-                }
-
-                // Indicator-only lines can belong to the following keyword line.
-                // Buffer them first and decide preservation when we inspect next lines.
-                const indicatorAreaContent = line.length > 6 ? line.substring(6, 18).trim() : '';
-                const hasIndicatorPattern = /^O?\s*[N\d\s]+$/.test(indicatorAreaContent);
-                const hasFieldNameAfter18 = /^[A-Z][A-Z0-9_]{0,9}\s+\d+/i.test(contentAfter18);
-                const isIndicatorOnlyLine =
-                    line.length > 6 &&
-                    line[5] === 'A' &&
-                    hasIndicatorPattern &&
-                    indicatorAreaContent.length > 0 &&
-                    !hasFieldNameAfter18 &&
-                    contentAfter18 === '';
-
-                if (isIndicatorOnlyLine) {
-                    pendingIndicatorLines.push(line);
-                    Logger.dds(`Buffering indicator-only line ${globalIndex + 1}`);
-                    return;
-                }
-
-                // Detect known multi-line keyword openings (VALUES, ERRMSG, MSGID, REFFLD) and
-                // track continuation state generically.
-                // A continuation line is one whose DDS line ends with - or + before the newline.
-                const multilineOpenMatch = contentAfter43.match(/^([A-Z0-9_]+)\s*\(/i);
-                if (multilineOpenMatch && MULTILINE_KEYWORD_NAMES.has(multilineOpenMatch[1].toUpperCase())) {
-                    pendingIndicatorLines = [];
-                    insideKnownMultilineContinuation = /[+-]\s*$/.test(contentAfter43);
-                    Logger.dds(`Skipping known multiline keyword line ${globalIndex + 1} (${multilineOpenMatch[1].toUpperCase()}), continuation=${insideKnownMultilineContinuation}`);
-                    return; // regenerated by the corresponding generateField*Lines function
-                }
-
-                // Skip continuation lines that belong to a multi-line keyword block
-                if (insideKnownMultilineContinuation) {
-                    // A pure continuation line does not open a new keyword of its own.
-                    const looksLikeNewKeyword = /^[A-Z0-9_]+\s*\(/i.test(contentAfter43);
-                    if (!looksLikeNewKeyword) {
-                        pendingIndicatorLines = [];
-                        // If this line does NOT end with a continuation char, the block is closed
-                        insideKnownMultilineContinuation = /[+-]\s*$/.test(contentAfter43);
-                        Logger.dds(`Skipping multiline continuation line ${globalIndex + 1}, continuation=${insideKnownMultilineContinuation}`);
-                        return;
-                    }
-                    // If it looks like a new keyword, stop tracking
-                    insideKnownMultilineContinuation = false;
-                }
-
-                // Unknown keywords: keep them. Known attributes (COLOR, DSPATR, EDTCDE, etc.) are regenerated
-                if (contentAfter43.length > 0) {
-                    const keywordMatch = contentAfter43.match(/^([A-Z0-9_]+)\b/i);
-                    const keywordName = keywordMatch ? keywordMatch[1].toUpperCase() : '';
-                    const isKnown = REGENERATED_KEYWORDS_SET.has(keywordName);
-                    if (!isKnown) {
-                        if (pendingIndicatorLines.length > 0) {
-                            preservedExtras.push(...pendingIndicatorLines);
-                            pendingIndicatorLines = [];
-                        }
-                        preservedExtras.push(line);
-                        Logger.dds(`Preserving unknown keyword line ${globalIndex + 1}: "${contentAfter43}"`);
-                    } else {
-                        pendingIndicatorLines = [];
-                    }
-                    return;
-                }
-
-                // Fallback safety: preserve non-empty trailing lines that are not regenerated
-                // attributes to avoid dropping field-associated content due format variations.
-                if (trimmed.startsWith('A') && contentAfter18.length > 0) {
-                    if (pendingIndicatorLines.length > 0) {
-                        preservedExtras.push(...pendingIndicatorLines);
-                        pendingIndicatorLines = [];
-                    }
-                    preservedExtras.push(line);
-                    Logger.dds(`Preserving trailing associated line ${globalIndex + 1}: "${trimmed}"`);
-                    return;
-                }
-
-                // If line is empty/unrecognized within the block, do not carry pending indicators.
-                pendingIndicatorLines = [];
-            });
-
-            // Preserve dangling indicator-only lines if they reached end of block without
-            // a regenerated keyword to consume them.
-            if (pendingIndicatorLines.length > 0) {
-                preservedExtras.push(...pendingIndicatorLines);
-            }
-
-            // New block: regenerated field lines + preserved extras
-            const linesToInsert = newDdsLine.split('\n').filter(l => l.length > 0);
-            const finalBlock = [...linesToInsert, ...preservedExtras];
-            lines.splice(fieldBlock.startLine, fieldBlock.count, ...finalBlock);
-            Logger.dds(`Updated ${fieldTypeLabel}: replaced ${fieldBlock.count} lines with ${finalBlock.length} lines (${preservedExtras.length} preserved extras)`);
-            
-            foundLine = true;
-        }
-        
-        if (!foundLine) {
-            Logger.error('Could not find field/constant to update:', field.name);
-            Logger.debug('Available lines in document:');
-            lines.forEach((line, i) => {
-                if (line.trim() && !line.trim().startsWith('A*')) {
-                    Logger.debug(`  ${i + 1}: ${line}`);
-                }
-            });
+        const { element } = findSourceElement(lines, field);
+        if (!element) {
+            Logger.error('Could not find field/constant to remove:', field.name);
             return;
         }
 
-        captureDesignerHistorySnapshot('update-field');
-        
+        captureDesignerHistorySnapshot('remove-field');
+        lines.splice(element.start, element.end - element.start + 1);
         currentDocument = lines.join('\n');
+        Logger.dds(`Removed ${field.name}: lines ${element.start + 1} to ${element.end + 1}`);
+        updateDocumentInEditor();
+    }
+    
+    // Update a field in DDS (more efficient than remove + add).
+    // Only what changed is written; the rest of the field's lines stays exactly as it is.
+    function updateFieldInDds(field, oldField = null) {
+        const lines = currentDocument.split('\n');
+        const searchField = oldField || field;
+        const { element } = findSourceElement(lines, searchField);
+        if (!element) {
+            Logger.error('Could not find field/constant to update:', searchField.name);
+            return;
+        }
+
+        const position = element.position;
+        const hasNewPosition = position && (oldField
+            ? field.row !== oldField.row || field.col !== oldField.col
+            : !position.isRelative && (field.row !== position.row || field.col !== position.col));
+        // Lines that are not in the fixed columns, for example written by versions up to 2.9.0
+        const isMisaligned = element.kind === 'field' && ((position && !position.isAligned)
+            || (field.dataType === 'reference' && lines[element.main.index][28] !== 'R'));
+        const change = {
+            lines,
+            element,
+            position: hasNewPosition ? { row: field.row, col: field.col } : null,
+            rewriteDefinition: isMisaligned
+        };
+
+        // Moving changes the position only.
+        const isMoveOnly = !isMisaligned && oldField && Object.keys({ ...oldField, ...field })
+            .every(key => key === 'row' || key === 'col' || oldField[key] === field[key]);
+        if (!isMoveOnly) {
+            const sourceField = parseSourceElement(lines, element, searchField);
+            if (!sourceField) {
+                Logger.error('Could not read field/constant to update:', searchField.name);
+                return;
+            }
+            const pendingIndicators = indicatorConfigurations;
+            indicatorConfigurations = new Map();
+            try {
+                change.before = generateSourceElement({ ...sourceField, row: field.row, col: field.col });
+            } finally {
+                indicatorConfigurations = pendingIndicators;
+            }
+            change.after = generateSourceElement(field);
+        }
+
+        captureDesignerHistorySnapshot('update-field');
+        const newLines = changeElement(change);
+        lines.splice(element.start, element.end - element.start + 1, ...newLines);
+        currentDocument = lines.join('\n');
+        Logger.dds(`Updated ${field.name}: lines ${element.start + 1} to ${element.end + 1}, now ${newLines.length} line(s)`);
         updateDocumentInEditor();
     }
     
@@ -3561,13 +2458,13 @@ import { applyIndicatorChangesToFieldUI } from './modules/ui/applyIndicatorChang
                 lines.push(...fieldIndicatorLines);
             }
             
-            // Build keyword line with indicators (34 spaces = 12 for indicators + 22 for spacing)
-            // Format: "     A  03                            19 11DATE"
-            const spacingAfterIndicators = ' '.repeat(22); // 22 spaces to reach column 39
+            // Build keyword line with indicators: 12 columns for them, then blanks up to the position
+            // Format: "     A  03                                19 11DATE"
+            const spacingAfterIndicators = ' '.repeat(20);
             const keywordToken = field.name === 'DATE' && field.keywordArgs
                 ? `DATE(${field.keywordArgs})`
                 : field.name;
-            const keywordLine = `     A${indicatorPrefix}${spacingAfterIndicators}${rowStr}${rowColSeparator}${colStr}${keywordToken}`;
+            const keywordLine = `     A${indicatorPrefix}${spacingAfterIndicators}${formatPosition(field.row, field.col)}${keywordToken}`;
             lines.push(keywordLine);
             
             // Special handling for DATE keyword - add EDTCDE(Y)
@@ -3878,7 +2775,7 @@ import { applyIndicatorChangesToFieldUI } from './modules/ui/applyIndicatorChang
             const trimmedLine = line.trim();
             
             // Stop parsing file-level keywords once we hit a record definition
-            if (trimmedLine.match(/^.{0,5}A\s+R\s+\w+/)) {
+            if (trimmedLine.match(/^.{0,5}A\s+R\s+[\w@#$]+/)) {
                 Logger.parse('Reached first record definition, stopping file metadata parsing');
                 break;
             }
@@ -3897,6 +2794,122 @@ import { applyIndicatorChangesToFieldUI } from './modules/ui/applyIndicatorChang
         }
         
         return fileMetadata;
+    }
+
+    // Reads the field, constant or keyword (DATE, TIME, ...) that starts at a line, with its
+    // conditions and the keywords on the lines after it.
+    function parseDesignerField(lines, index, recordName, parseContext) {
+        const line = lines[index];
+        // Check if this is a multi-line constant (ends with '-' or '+' before end, allowing trailing spaces)
+        let fullLine = line;
+        let continuationLines = 0;
+        if (line.includes("'") && line.match(/'[^']*[-+]\s*$/)) {
+            Logger.parse(`Multi-line constant detected at line ${index + 1}`);
+            
+            // Use shared function to process continuation lines
+            const result = processMultiLineContinuation({
+                initialLine: line,
+                getNextLine: (idx) => idx < lines.length ? lines[idx] : null,
+                startIndex: index + 1,
+                context: 'DESIGNER'
+            });
+            
+            fullLine = result.fullLine;
+            continuationLines = result.linesConsumed;
+        }
+        
+        const field = parseFieldLineForDesigner(fullLine, parseContext);
+        if (!field) {
+            return null;
+        }
+        field.recordName = recordName; // Track which record this field belongs to
+        field.sourceLine = index;
+        
+        // Initialize indicator storage structures
+        field.attributeIndicators = {};
+        field.colorIndicators = {};
+        field.checkIndicators = {};
+        
+        // For all field types (variables, keywords, constants), scan backward to get field-level indicators from previous lines
+        const groups = [];
+        let hasOrLogic = false;
+        
+        // Scan backward for indicators in previous lines (if index > 0)
+        if (index > 0) {
+            let contextLabel = 'VARIABLE-BACKWARD';
+            if (field.type === 'keyword' || field.isKeyword) {
+                contextLabel = 'KEYWORD-BACKWARD';
+            } else if (field.type === 'constant') {
+                contextLabel = 'CONSTANT-BACKWARD';
+            }
+            const backwardScan = scanIndicatorsBackward(lines, 0, index, contextLabel);
+            
+            // scanIndicatorsBackward returns groups already properly merged:
+            // - Consecutive 'A' lines = one AND group
+            // - 'AO' line + following 'A' lines = one OR group
+            // Multiple groups = OR logic between groups
+            backwardScan.scannedLines.forEach(scannedLine => {
+                if (scannedLine.indicators && scannedLine.indicators.length > 0) {
+                    groups.push({ indicators: scannedLine.indicators });
+                    if (scannedLine.isOr) {
+                        hasOrLogic = true;
+                    }
+                }
+            });
+        }
+        
+        // Check for inline indicators (found during parsing in the same line as field)
+        // All field types (variables, keywords, constants) can have inline indicators
+        if (field._inlineIndicators && field._inlineIndicators.length > 0) {
+                const inlineIsOr = field._inlineIsOr || false;
+                
+                if (inlineIsOr) {
+                    // Inline indicators are from a line with 'AO' prefix - create new OR group
+                    groups.push({ indicators: field._inlineIndicators });
+                    hasOrLogic = true;
+                    Logger.parse(`${field.type} ${field.name}: Inline indicators are OR (from AO line), created separate group`);
+                } else {
+                    // Inline indicators from 'A' line - join the last group or create new one
+                    if (groups.length > 0) {
+                        groups[groups.length - 1].indicators.push(...field._inlineIndicators);
+                    } else {
+                        groups.push({ indicators: field._inlineIndicators });
+                    }
+                    Logger.parse(`${field.type} ${field.name}: Inline indicators are AND, merged with last group`);
+                }
+                
+            // Remove temporary storage
+            delete field._inlineIndicators;
+            delete field._inlineIsOr;
+        }
+        
+        // Set field-level indicators with groups structure
+        if (groups.length > 0) {
+            // Multiple groups = OR logic, single group = AND logic
+            field.indicators = {
+                groups: groups,
+                isOr: hasOrLogic || groups.length > 1
+            };
+            Logger.parse(`${field.type} ${field.name}: Found ${groups.length} field indicator group(s), isOr=${hasOrLogic || groups.length > 1}`);
+        }
+        
+        scanAttributeLinesAfterField({
+            lines,
+            startIndex: index,
+            field,
+            contextLabel: 'DESIGNER',
+            continuationLines,
+            includeChecks: true,
+            includeDftval: true,
+            attributeRegex: attributeContentRegex
+        });
+
+        if (field.dataType === 'reference') {
+            // A position like +5 after it depends on its length, which is known now that REFFLD is read.
+            const { length } = fieldReferences.getDisplayField(field);
+            updatePreviousPositionContext(parseContext, field.row, field.col, length);
+        }
+        return field;
     }
 
     // lee/parsea el DDS (texto -> objetos field) para renderizar en Designer/Preview.
@@ -3933,8 +2946,8 @@ import { applyIndicatorChangesToFieldUI } from './modules/ui/applyIndicatorChang
             }
             
 			// Check for record definition start
-			if (trimmedLine.match(/^.{0,5}A\s+R\s+\w+/)) {
-				const match = trimmedLine.match(/^.{0,5}A\s+R\s+(\w+)/);
+			if (trimmedLine.match(/^.{0,5}A\s+R\s+[\w@#$]+/)) {
+				const match = trimmedLine.match(/^.{0,5}A\s+R\s+([\w@#$]+)/);
 				if (match) {
 					currentRecordName = match[1];
 					// Don't auto-change currentRecord during normal parsing
@@ -3984,7 +2997,7 @@ import { applyIndicatorChangesToFieldUI } from './modules/ui/applyIndicatorChang
                 // keyword args (e.g. XXX 0001 inside MSGID(...)) as a field name pattern.
                 const hasFieldNameInLine = isFieldDefinitionLine(line) || /^[A-Z_][A-Z0-9_@#$]{0,9}\s+(?:\d+[A-Z]?|L|T|Z|R)\b/i.test(line.substring(18).trim());
                 const hasAttributeKeyword = attributeContentRegex.test(trimmedLine);
-                const isAttributeOnlyLine = !hasFieldNameInLine && hasAttributeKeyword;
+                const isAttributeOnlyLine = !hasFieldNameInLine && hasAttributeKeyword && !startsDdsElement(line);
                 const hasHiddenUsage = /\b(?:\d+[A-Z]?|L|T|Z|R)\s+(?:\d+H|H)(?:\s|$)/i.test(trimmedLine);
                 
                 const hasCompactFixedCoordinates = line.length > 44 && /^[ 0-9]{2}[ 0-9]{3}/.test(line.substring(39, 44));
@@ -3997,106 +3010,8 @@ import { applyIndicatorChangesToFieldUI } from './modules/ui/applyIndicatorChang
                 if (isFieldLine && inTargetRecord) {
                     Logger.parse(`Line ${index + 1} (${currentRecordName}): ${line}`);
                     
-                    // Check if this is a multi-line constant (ends with '-' or '+' before end, allowing trailing spaces)
-                    let fullLine = line;
-                    if (line.includes("'") && line.match(/'[^']*[-+]\s*$/)) {
-                        Logger.parse(`Multi-line constant detected at line ${index + 1}`);
-                        
-                        // Use shared function to process continuation lines
-                        const result = processMultiLineContinuation({
-                            initialLine: line,
-                            getNextLine: (idx) => idx < lines.length ? lines[idx] : null,
-                            startIndex: index + 1,
-                            context: 'DESIGNER'
-                        });
-                        
-                        fullLine = result.fullLine;
-                        // Note: linesConsumed is not used here as Designer doesn't need skipNextLines
-                    }
-                    
-                    const field = parseFieldLineForDesigner(fullLine, parsePositionContext);
+                    const field = parseDesignerField(lines, index, currentRecordName, parsePositionContext);
                     if (field) {
-                        field.recordName = currentRecordName; // Track which record this field belongs to
-                        
-                        // Initialize indicator storage structures
-                        field.attributeIndicators = {};
-                        field.colorIndicators = {};
-                        field.checkIndicators = {};
-                        
-                        // For all field types (variables, keywords, constants), scan backward to get field-level indicators from previous lines
-                        const groups = [];
-                        let hasOrLogic = false;
-                        
-                        // Scan backward for indicators in previous lines (if index > 0)
-                        if (index > 0) {
-                            let contextLabel = 'VARIABLE-BACKWARD';
-                            if (field.type === 'keyword' || field.isKeyword) {
-                                contextLabel = 'KEYWORD-BACKWARD';
-                            } else if (field.type === 'constant') {
-                                contextLabel = 'CONSTANT-BACKWARD';
-                            }
-                            const backwardScan = scanIndicatorsBackward(lines, 0, index, contextLabel);
-                            
-                            // scanIndicatorsBackward returns groups already properly merged:
-                            // - Consecutive 'A' lines = one AND group
-                            // - 'AO' line + following 'A' lines = one OR group
-                            // Multiple groups = OR logic between groups
-                            backwardScan.scannedLines.forEach(scannedLine => {
-                                if (scannedLine.indicators && scannedLine.indicators.length > 0) {
-                                    groups.push({ indicators: scannedLine.indicators });
-                                    if (scannedLine.isOr) {
-                                        hasOrLogic = true;
-                                    }
-                                }
-                            });
-                        }
-                        
-                        // Check for inline indicators (found during parsing in the same line as field)
-                        // All field types (variables, keywords, constants) can have inline indicators
-                        if (field._inlineIndicators && field._inlineIndicators.length > 0) {
-                                const inlineIsOr = field._inlineIsOr || false;
-                                
-                                if (inlineIsOr) {
-                                    // Inline indicators are from a line with 'AO' prefix - create new OR group
-                                    groups.push({ indicators: field._inlineIndicators });
-                                    hasOrLogic = true;
-                                    Logger.parse(`${field.type} ${field.name}: Inline indicators are OR (from AO line), created separate group`);
-                                } else {
-                                    // Inline indicators from 'A' line - join the last group or create new one
-                                    if (groups.length > 0) {
-                                        groups[groups.length - 1].indicators.push(...field._inlineIndicators);
-                                    } else {
-                                        groups.push({ indicators: field._inlineIndicators });
-                                    }
-                                    Logger.parse(`${field.type} ${field.name}: Inline indicators are AND, merged with last group`);
-                                }
-                                
-                            // Remove temporary storage
-                            delete field._inlineIndicators;
-                            delete field._inlineIsOr;
-                        }
-                        
-                        // Set field-level indicators with groups structure
-                        if (groups.length > 0) {
-                            // Multiple groups = OR logic, single group = AND logic
-                            field.indicators = {
-                                groups: groups,
-                                isOr: hasOrLogic || groups.length > 1
-                            };
-                            Logger.parse(`${field.type} ${field.name}: Found ${groups.length} field indicator group(s), isOr=${hasOrLogic || groups.length > 1}`);
-                        }
-                        
-                        scanAttributeLinesAfterField({
-                            lines,
-                            startIndex: index,
-                            field,
-                            contextLabel: 'DESIGNER',
-                            includeChecks: true,
-                            includeDftval: true,
-                            preserveOriginalSpacing: true,
-                            attributeRegex: attributeContentRegex
-                        });
-                        
                         Logger.parse(`Parsed field: ${field.name} (${field.type}) at ${field.row},${field.col} for record ${currentRecordName}`);
                         Logger.debug(`Final colorIndicators for ${field.name}:`, field.colorIndicators);
                         Logger.debug(`Final attributeIndicators for ${field.name}:`, field.attributeIndicators);
@@ -4129,8 +3044,8 @@ import { applyIndicatorChangesToFieldUI } from './modules/ui/applyIndicatorChang
                 }
                 
                 // Check for record definition start
-                if (trimmedLine.match(/^.{0,5}A\s+R\s+\w+/)) {
-                    const match = trimmedLine.match(/^.{0,5}A\s+R\s+(\w+)/);
+                if (trimmedLine.match(/^.{0,5}A\s+R\s+[\w@#$]+/)) {
+                    const match = trimmedLine.match(/^.{0,5}A\s+R\s+([\w@#$]+)/);
                     if (match) {
                         companionRecordName = match[1];
                         inCompanionRecord = (subfileRel.companionRecord === companionRecordName);
@@ -4160,36 +3075,19 @@ import { applyIndicatorChangesToFieldUI } from './modules/ui/applyIndicatorChang
                     
                     const hasFieldNameInLine = isFieldDefinitionLine(line) || /^[A-Z_][A-Z0-9_@#$]{0,9}\s+(?:\d+[A-Z]?|L|T|Z|R)\b/i.test(line.substring(18).trim());
                     const hasAttributeKeyword = attributeContentRegex.test(trimmedLine);
-                    const isAttributeOnlyLine = !hasFieldNameInLine && hasAttributeKeyword;
+                    const isAttributeOnlyLine = !hasFieldNameInLine && hasAttributeKeyword && !startsDdsElement(line);
                     const hasHiddenUsage = /\b(?:\d+[A-Z]?|L|T|Z|R)\s+(?:\d+H|H)(?:\s|$)/i.test(trimmedLine);
                     
                     const hasCompactFixedCoordinates = line.length > 44 && /^[ 0-9]{2}[ 0-9]{3}/.test(line.substring(39, 44));
-                    const isFieldLine = trimmedLine.startsWith('A ') &&
+                    const isFieldLine = line.length > 6 && line[5] === 'A' &&
                         (trimmedLine.includes("'") || /\d+\s+\d+/.test(trimmedLine) || /(^|\s)\+\d{1,3}(\s|$)/.test(trimmedLine) || /\d{4,5}(DATE|TIME|SYSNAME|USER)\b/.test(trimmedLine) || hasCompactFixedCoordinates || hasHiddenUsage) &&
                         !isKeywordOnlyLine && !isAttributeOnlyLine &&
                         !trimmedLine.includes('WINDOW(');
                     
                     if (isFieldLine) {
-                        // Check for multi-line constant (ends with '-' or '+' before quote)
-                        let fullLine = line;
-                        if (line.includes("'") && line.match(/'[^']*[-+]\s*$/)) {
-                            Logger.parse(`Designer: Multi-line constant in companion record detected at line ${index + 1}`);
-                            
-                            // Use shared function to process continuation lines
-                            const result = processMultiLineContinuation({
-                                initialLine: line,
-                                getNextLine: (idx) => idx < lines.length ? lines[idx] : null,
-                                startIndex: index + 1,
-                                context: 'DESIGNER-COMPANION'
-                            });
-                            
-                            fullLine = result.fullLine;
-                        }
-                        
-                        const field = parseFieldLineForDesigner(fullLine, companionParsePositionContext);
+                        const field = parseDesignerField(lines, index, companionRecordName, companionParsePositionContext);
                         if (field) {
                             field.isBackgroundRecord = true;  // Mark as companion/background record
-                            field.recordName = companionRecordName;
                             Logger.parse(`Parsed companion field: ${field.name} (${field.type}) at ${field.row},${field.col}`);
                             fields.push(field);
                         }
@@ -4444,10 +3342,9 @@ import { applyIndicatorChangesToFieldUI } from './modules/ui/applyIndicatorChang
         // First, find the record definition line with strict matching
         // Record definition format: "     A          R RECORDNAME" (after column 5)
         let recordLineIndex = -1;
-        const recordRegex = new RegExp(`^\\s*A\\s+R\\s+${currentRecord}\\s*(\\s|$)`);
         
         for (let i = 0; i < lines.length; i++) {
-            if (recordRegex.test(lines[i])) {
+            if (isRecordLine(lines[i], currentRecord)) {
                 recordLineIndex = i;
                 Logger.parse(`Found record definition '${currentRecord}' at line ${i}: ${lines[i].trim()}`);
                 break;
@@ -4470,7 +3367,7 @@ import { applyIndicatorChangesToFieldUI } from './modules/ui/applyIndicatorChang
         let nextRecordLineIndex = lines.length; // Default: search until end
         
         // Find the next record definition to limit search scope
-        const nextRecordRegex = /^.{0,5}A\s+R\s+\w+/;
+        const nextRecordRegex = /^.{0,5}A\s+R\s+[\w@#$]+/;
         for (let i = recordLineIndex + 1; i < lines.length; i++) {
             if (nextRecordRegex.test(lines[i])) {
                 nextRecordLineIndex = i;
@@ -4581,10 +3478,7 @@ import { applyIndicatorChangesToFieldUI } from './modules/ui/applyIndicatorChang
         // Indicators are in columns 7-18, position starts at column 39
         // Check if position 6 has 'O' (OR format)
         const keywordHasOrPrefix = line.length > 6 && line[6] === 'O';
-        const keywordStartPos = keywordHasOrPrefix ? 7 : 6;
         
-        // Extract indicator area (columns 7-18) and content after column 18
-        const indicatorArea = line.substring(keywordStartPos, 18).trim();
         const contentAfter18 = line.substring(18);
         
         // Check if content matches keyword pattern: row col KEYWORD
@@ -4598,19 +3492,7 @@ import { applyIndicatorChangesToFieldUI } from './modules/ui/applyIndicatorChang
             Logger.key(`Found keyword: ${keywordName} at ${row},${col}`);
             
             // Extract inline indicators if present (columns 7-18)
-            const inlineIndicators = [];
-            if (indicatorArea.length > 0) {
-                // Parse indicators from the indicator area
-                const indicatorAreaParts = indicatorArea.split(/\s+/).filter(p => p.length > 0);
-                for (const part of indicatorAreaParts) {
-                    if (/^N?\d{2}$/.test(part)) {
-                        const isNegative = part.startsWith('N');
-                        const number = isNegative ? part.substring(1) : part;
-                        inlineIndicators.push({ number: number.padStart(2, '0'), not: isNegative });
-                    }
-                }
-                Logger.debug(`Found ${inlineIndicators.length} inline indicators for keyword ${keywordName}`);
-            }
+            const inlineIndicators = IndicatorUtils.extractFromDdsLine(line);
             
             const fieldObj = {
                 id: generateId(),
@@ -4632,11 +3514,20 @@ import { applyIndicatorChangesToFieldUI } from './modules/ui/applyIndicatorChang
                 Logger.debug(`Stored ${inlineIndicators.length} inline indicators for keyword ${keywordName}, isOr=${keywordHasOrPrefix}`);
             }
 
-            updatePreviousPositionContext(parseContext, row, col, 0);
+            updatePreviousPositionContext(parseContext, row, col, getKeywordLength(keywordName) || 8);
             
             return fieldObj;
         }
         
+        // A text from a message file is not drawn, but a position like +5 after it counts from its end.
+        if (/^[ \d+]*MSGCON\(/i.test(contentAfter18)) {
+            const { position, keywordStart } = readDdsLine(line);
+            if (position && !position.isRelative) {
+                updatePreviousPositionContext(parseContext, position.row, position.col, getKeywordLength('MSGCON', line.substring(keywordStart)));
+            }
+            return null;
+        }
+
         // Check for constant (contains quotes) - WITH INDICATOR SUPPORT
         if (line.includes("'")) {
             // Constants can have indicators just like variables:
@@ -4646,10 +3537,7 @@ import { applyIndicatorChangesToFieldUI } from './modules/ui/applyIndicatorChang
             
             // Check if position 6 has 'O' (OR format)
             const constHasOrPrefix = line.length > 6 && line[6] === 'O';
-            const constStartPos = constHasOrPrefix ? 7 : 6;
             
-            // Extract indicator area (columns 7-18) and content after column 18
-            const constIndicatorArea = line.substring(constStartPos, 18).trim();
             const constContentAfter18 = line.substring(18).trim();
             
             // Match pattern: ROW COL'text' or ROW COL'text (without closing quote for multi-line)
@@ -4669,18 +3557,12 @@ import { applyIndicatorChangesToFieldUI } from './modules/ui/applyIndicatorChang
                 Logger.parse(`Parsed constant in Designer at (${row},${col}), value length: ${text.length}, value: "${text}"`);
                 
                 // Extract inline indicators if present (columns 7-18)
-                const constInlineIndicators = [];
-                if (constIndicatorArea.length > 0) {
-                    const constIndicatorParts = constIndicatorArea.split(/\s+/).filter(p => p.length > 0);
-                    for (const part of constIndicatorParts) {
-                        if (/^N?\d{2}$/.test(part)) {
-                            const isNegative = part.startsWith('N');
-                            const number = isNegative ? part.substring(1) : part;
-                            constInlineIndicators.push({ number: number.padStart(2, '0'), not: isNegative });
-                        }
-                    }
-                    Logger.debug(`Found ${constInlineIndicators.length} inline indicators for constant at (${row},${col})`);
-                }
+                const constInlineIndicators = IndicatorUtils.extractFromDdsLine(line);
+                
+                // Keywords on the same line, after the text
+                const inlineKeywords = line.substring(line.indexOf(positionMatch[0]) + positionMatch[0].length + 1);
+                const inlineColor = inlineKeywords.match(/COLOR\((\w+)\)/);
+                const inlineAttributes = extractAttributes(inlineKeywords, line);
                 
                 // Generate a more descriptive name based on content
                 let constantName = text
@@ -4705,8 +3587,8 @@ import { applyIndicatorChangesToFieldUI } from './modules/ui/applyIndicatorChang
                     col: col,
                     value: text,
                     length: text.length,
-                    attributes: extractAttributes(line),
-                    color: null,
+                    attributes: inlineAttributes.attrs,
+                    color: inlineColor ? inlineColor[1] : null,
                     indicators: { groups: [], isOr: false } // Will be populated by backward scan + inline merge
                 };
                 
@@ -4733,7 +3615,10 @@ import { applyIndicatorChangesToFieldUI } from './modules/ui/applyIndicatorChang
         // Check if position 6 has 'O' (OR format)
         const varHasOrPrefix = line.length > 6 && line[6] === 'O';
         const startPos = varHasOrPrefix ? 7 : 6; // Skip 'AO ' or 'A '
-        const content = separateReferenceFlag(line).substring(startPos).trim();
+        const fieldLine = separateReferenceFlag(line);
+        // Conditions can be written without blanks, for example 27N29.
+        const conditions = /^[N\d\s]*$/.test(line.substring(startPos, 18)) ? IndicatorUtils.extractFromDdsLine(line) : [];
+        const content = (conditions.length > 0 ? fieldLine.substring(18) : fieldLine.substring(startPos)).trim();
         Logger.debug(`Parsing content (hasOrPrefix=${varHasOrPrefix}): "${content}"`);
         
         // Split by whitespace and filter empty strings
@@ -4749,9 +3634,9 @@ import { applyIndicatorChangesToFieldUI } from './modules/ui/applyIndicatorChang
         // Indicators are 2-digit numbers (or N-prefixed for negative indicators)
         // Skip indicators and start with field name
         let partIndex = 0;
-        const indicatorsFound = [];
+        const indicatorsFound = conditions.map(({ number, not }) => (not ? 'N' : '') + number);
         
-        while (partIndex < parts.length - 3) { // Need at least 4 parts left: name, type, row, col
+        while (conditions.length === 0 && partIndex < parts.length - 3) { // Need at least 4 parts left: name, type, row, col
             const part = parts[partIndex];
             // Check if this looks like an indicator: 2 digits or N + 2 digits
             if (/^N?\d{2}$/.test(part)) {
@@ -4988,7 +3873,7 @@ import { applyIndicatorChangesToFieldUI } from './modules/ui/applyIndicatorChang
             Logger.parse(`Found inline CNTFLD(${fieldObj.cntfld.value}) for field ${fieldName}`);
         }
 
-        const msgidMatch = line.match(/MSGID\(([^)]*)\)/i);
+        const msgidMatch = line.match(/(?<![A-Z])MSGID\(([^)]*)\)/i);
         if (msgidMatch) {
             const rawMsgid = msgidMatch[1].trim().replace(/\s+/g, ' ');
             if (rawMsgid.length > 0) {
@@ -6117,6 +5002,8 @@ try {
         if (typeof applySflpagRepetition !== 'undefined') {window.__TESTS.applySflpagRepetition = applySflpagRepetition;}
         if (typeof parseFileMetadata !== 'undefined') {window.__TESTS.parseFileMetadata = parseFileMetadata;}
         if (typeof parseDspfFields !== 'undefined') {window.__TESTS.parseDspfFields = parseDspfFields;}
+        window.__TESTS.addFieldToDds = addFieldToDds;
+        window.__TESTS.readFieldFromSource = readFieldFromSource;
         window.__TESTS.fieldReferences = fieldReferences;
         window.__TESTS.generateFieldHtml = generateFieldHtml;
         window.__TESTS.getFields = __getFieldsForTests;

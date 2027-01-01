@@ -14,6 +14,19 @@ All notable changes to the "dspf-designer" extension will be documented in this 
 - Keywords such as `COLOR` and `EDTCDE` are no longer also applied to the reference fields before the field they belong to.
 - Reference fields with a name of 10 characters are shown.
 - The file name of a `REFFLD` that is continued with `-` on the next line is read correctly.
+- Moving a field only changes its position, and applying changes only writes what was changed. Before, all lines of the field were written anew, which could:
+  - remove keywords the designer does not know, such as `DUP` or `OVRATR`, and all but the last condition of an `AO` group;
+  - remove a conditioned `SFLDSP` or `SFLNXTCHG` before the first text of a subfile control record;
+  - remove the line before the field, or leave its old line in the source as a duplicate;
+  - overwrite another text at the same position that is shown under a different condition.
+- `DATE`, `TIME`, `USER` and `SYSNAME` are written in the correct columns. Lines written one column too far right by earlier versions are corrected when they are moved or changed.
+- `Apply Changes` no longer changes the type `Y` of a numeric field to `S` or blank, removes a blank from `VALUES`, removes `CHECK`, or adds a `MSGID` to a field with `ERRMSGID`.
+- The length of a numeric field without a type is written in the correct columns.
+- `MSGCON` texts are recognized. Their `COLOR` and `DSPATR` no longer affect the field before them.
+- Texts with `COLOR` or `DSPATR` on the same line are shown, and conditions without blanks between them, such as `27N29`, are read.
+- A position such as `+5` is only converted to a column if the length of the element before it is known for certain. After reference fields, a wrong column was saved.
+- A new field is no longer inserted between another field and its conditions or before the keywords of the record.
+- Records whose names start alike (`FMT1`, `FMT10`, `FMT1$`) are told apart, and names with `@`, `#` or `$` are read completely.
 
 ## [2.9.0] 2026-11-08
 ### ✨ Added

@@ -1,3 +1,4 @@
+import { isRecordLine } from '../utils/ddsLine.js';
 // Funciones para cargar y aplicar cambios en los subfile
 export function loadSubfileControl(options) {
     const {
@@ -32,12 +33,12 @@ export function loadSubfileControl(options) {
 
     for (let index = 0; index < lines.length; index++) {
         const line = lines[index];
-        if (line.includes(`R ${currentRecord}`) || line.includes(`R  ${currentRecord}`)) {
+        if (isRecordLine(line, currentRecord)) {
             inTargetRecord = true;
             continue;
         }
 
-        if (inTargetRecord && line.match(/^\s*A\s+R\s+\w+/)) {
+        if (inTargetRecord && line.match(/^\s*A\s+R\s+[\w@#$]+/)) {
             break;
         }
 
@@ -407,13 +408,13 @@ export function applySubfileControl(options) {
         for (let i = 0; i < lines.length; i++) {
             const trimmed = lines[i].trim();
 
-            if (trimmed.includes(`R ${currentRecord}`) || trimmed.includes(`R  ${currentRecord}`)) {
+            if (isRecordLine(trimmed, currentRecord)) {
                 recordStartIndex = i;
                 inTargetRecord = true;
                 continue;
             }
 
-            if (inTargetRecord && trimmed.match(/^A\s+R\s+\w+/)) {
+            if (inTargetRecord && trimmed.match(/^A\s+R\s+[\w@#$]+/)) {
                 recordEndIndex = i;
                 break;
             }
@@ -976,7 +977,7 @@ export function getSflpagValue(options) {
     for (let i = 0; i < lines.length; i++) {
         const trimmed = lines[i].trim();
 
-        if (trimmed.includes(`R ${sflctlRecordName}`) || trimmed.includes(`R  ${sflctlRecordName}`)) {
+        if (isRecordLine(trimmed, sflctlRecordName)) {
             if (trimmed.includes('SFLCTL(')) {
                 inSflctlRecord = true;
                 continue;
@@ -984,7 +985,7 @@ export function getSflpagValue(options) {
 
             for (let j = i + 1; j < lines.length; j++) {
                 const nextLine = lines[j].trim();
-                if (nextLine.match(/^A\s+R\s+\w+/)) {
+                if (nextLine.match(/^A\s+R\s+[\w@#$]+/)) {
                     break;
                 }
                 if (nextLine.includes('SFLCTL(')) {
@@ -995,7 +996,7 @@ export function getSflpagValue(options) {
             continue;
         }
 
-        if (inSflctlRecord && trimmed.match(/^A\s+R\s+\w+/)) {
+        if (inSflctlRecord && trimmed.match(/^A\s+R\s+[\w@#$]+/)) {
             break;
         }
 
@@ -1034,9 +1035,9 @@ export function getSubfileRelationship(options) {
     if (recordType === 'SFLCTL') {
         for (let i = 0; i < lines.length; i++) {
             const line = lines[i];
-            if (line.includes(`R ${recordName}`) || line.includes(`R  ${recordName}`)) {
+            if (isRecordLine(line, recordName)) {
                 if (line.includes('SFLCTL(')) {
-                    const match = line.match(/SFLCTL\((\w+)\)/);
+                    const match = line.match(/SFLCTL\(([\w@#$]+)\)/);
                     if (match) {
                         const sflRecord = match[1];
                         Logger.debug(`Found SFLCTL relationship (same line): ${recordName} controls ${sflRecord}`);
@@ -1050,11 +1051,11 @@ export function getSubfileRelationship(options) {
 
                 for (let j = i + 1; j < lines.length; j++) {
                     const nextLine = lines[j];
-                    if (nextLine.match(/^\s{5}A\s+R\s+\w+/)) {
+                    if (nextLine.match(/^\s{5}A\s+R\s+[\w@#$]+/)) {
                         break;
                     }
                     if (nextLine.includes('SFLCTL(')) {
-                        const match = nextLine.match(/SFLCTL\((\w+)\)/);
+                        const match = nextLine.match(/SFLCTL\(([\w@#$]+)\)/);
                         if (match) {
                             const sflRecord = match[1];
                             Logger.debug(`Found SFLCTL relationship (next line): ${recordName} controls ${sflRecord}`);
@@ -1074,11 +1075,11 @@ export function getSubfileRelationship(options) {
     if (recordType === 'SFL') {
         for (let i = 0; i < lines.length; i++) {
             const line = lines[i];
-            const recordMatch = line.match(/^\s{5}A\s+R\s+(\w+)/);
+            const recordMatch = line.match(/^\s{5}A\s+R\s+([\w@#$]+)/);
             if (recordMatch) {
                 const ctlRecordName = recordMatch[1];
 
-                const sflctlMatch = line.match(/SFLCTL\((\w+)\)/);
+                const sflctlMatch = line.match(/SFLCTL\(([\w@#$]+)\)/);
                 if (sflctlMatch && sflctlMatch[1] === recordName) {
                     Logger.debug(`Found SFL relationship (same line): ${recordName} is controlled by ${ctlRecordName}`);
                     return {
@@ -1090,10 +1091,10 @@ export function getSubfileRelationship(options) {
 
                 for (let j = i + 1; j < lines.length; j++) {
                     const nextLine = lines[j];
-                    if (nextLine.match(/^\s{5}A\s+R\s+\w+/)) {
+                    if (nextLine.match(/^\s{5}A\s+R\s+[\w@#$]+/)) {
                         break;
                     }
-                    const nextMatch = nextLine.match(/SFLCTL\((\w+)\)/);
+                    const nextMatch = nextLine.match(/SFLCTL\(([\w@#$]+)\)/);
                     if (nextMatch && nextMatch[1] === recordName) {
                         Logger.debug(`Found SFL relationship (next line): ${recordName} is controlled by ${ctlRecordName}`);
                         return {

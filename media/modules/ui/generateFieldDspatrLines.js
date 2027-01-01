@@ -30,12 +30,6 @@ export function generateFieldDspatrLinesUI({
 
             activeAttributes.forEach(attrName => generatedAttributes.add(attrName));
 
-            const groupIsUnchanged = activeAttributes.length === group.attributes.length;
-            if (group.originalLine && groupIsUnchanged && !field.attributeIndicatorsModified) {
-                lines.push(group.originalLine);
-                continue;
-            }
-
             const firstIndicatorData = getIndicatorData(activeAttributes[0]);
             const groupHasSharedIndicators = activeAttributes.every(attrName =>
                 indicatorSignature(getIndicatorData(attrName)) === indicatorSignature(firstIndicatorData));
@@ -93,18 +87,10 @@ export function generateFieldDspatrLinesUI({
         // Individual format: one DSPATR per line
         for (const [attrName, ddsCode] of Object.entries(DSPATR_ATTRIBUTE_MAP)) {
             if (field.attributes[attrName]) {
-                // Preserve original line(s) if indicators haven't changed (now an array)
-                if (field.originalAttrLines && field.originalAttrLines[attrName] && !field.attributeIndicatorsModified && Array.isArray(field.originalAttrLines[attrName])) {
-                    Logger.dds(`Preserving ${field.originalAttrLines[attrName].length} original DSPATR line(s) for ${attrName}`);
-                    lines.push(...field.originalAttrLines[attrName]);
-                } else {
-                    Logger.dds(`Generating new DSPATR line(s) for ${attrName}`);
-                    const indicatorData = field.attributeIndicators && field.attributeIndicators[attrName] ? field.attributeIndicators[attrName] : [];
-                    const generated = generateDdsLineWithIndicators(`DSPATR(${ddsCode})`, indicatorData);
-                    // Split by newline in case generateDdsLineWithIndicators returns multiple lines (OR groups)
-                    const generatedLines = generated.split('\n');
-                    lines.push(...generatedLines);
-                }
+                Logger.dds(`Generating DSPATR line(s) for ${attrName}`);
+                const indicatorData = field.attributeIndicators && field.attributeIndicators[attrName] ? field.attributeIndicators[attrName] : [];
+                // May be multiple lines if OR groups exist
+                lines.push(...generateDdsLineWithIndicators(`DSPATR(${ddsCode})`, indicatorData).split('\n'));
             }
         }
     }
